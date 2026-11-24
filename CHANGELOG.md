@@ -4,6 +4,22 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.1.31] - 2026-11-24
+
+### Added
+- **Gallery Slider**: Caption con overlay semitransparente sobre el pie de la imagen (`.gallery-slider-caption`), texto centrado en mayúsculas y espaciado mejorado.
+
+## [0.1.30] - 2026-11-24
+
+### Fixed
+- **Gallery Slider**: Loop sin cuadros negros/vacíos (`loopAddBlankSlides: false`, `loopAdditionalSlides`, buffer de slides en DOM).
+- **Gallery Slider**: Centrado activo (`centeredSlides: true`), ancho real de imagen por diapositiva (`width: auto`, `slidesPerView: auto`) y avance unitario.
+- **Bootstrap Carousel**: Revertido a carousel nativo Bootstrap 5 (1 item por vez, atributos `data-bs-*`, eliminado Swiper y `carousel-multiple`).
+
+### Added
+- **Gallery Slider**: Opción de ajustar imagen con `object-fit` (`cover`/`contain`) y altura configurable.
+- **Gallery Slider**: Efecto zoom `scale(1.05)` en hover con transición suave.
+
 ### Added
 - 2026-11-18: Nuevo bloque `bs-gallery-slider`: slider de imágenes con caption por imagen, reutilizando markup/estilos/JS de `bs-plantas-slider`; opción Fancybox, slides por viewport, flechas, paginación y loop.
 

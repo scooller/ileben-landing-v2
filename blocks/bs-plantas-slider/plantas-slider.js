@@ -30,12 +30,17 @@ export function initPlantasSlider() {
 
     const readNum = (v) => (v !== undefined && v !== '' && !Number.isNaN(Number(v)) ? Number(v) : undefined);
     const readBool = (v) => (v === 'true' ? true : v === 'false' ? false : undefined);
+    const readSlides = (v, fallback) => {
+      if (v === 'auto') return 'auto';
+      const n = Number(v);
+      return !Number.isNaN(n) && v !== '' && v !== undefined ? n : fallback;
+    };
 
     // Viewport-specific slides per view with fallback to globals
-    const baseSlides = readNum(ds.swiperSlides) ?? Number(globals.slidesPerView);
-    const mobileSlides = readNum(ds.swiperSlidesMobile) ?? baseSlides ?? 1;
-    const tabletSlides = readNum(ds.swiperSlidesTablet) ?? globals.breakpoints?.[768]?.slidesPerView ?? baseSlides ?? 1.5;
-    const desktopSlides = readNum(ds.swiperSlidesDesktop) ?? globals.breakpoints?.[1024]?.slidesPerView ?? baseSlides ?? 3;
+    const baseSlides = readSlides(ds.swiperSlides, Number(globals.slidesPerView) || 1);
+    const mobileSlides = readSlides(ds.swiperSlidesMobile, baseSlides);
+    const tabletSlides = readSlides(ds.swiperSlidesTablet, globals.breakpoints?.[768]?.slidesPerView ?? baseSlides);
+    const desktopSlides = readSlides(ds.swiperSlidesDesktop, globals.breakpoints?.[1024]?.slidesPerView ?? baseSlides);
 
     // Navigation and pagination with globals fallback
     const navArrows = readBool(ds.swiperNavArrows) ?? !!globals.enableNavigation;
@@ -53,9 +58,14 @@ export function initPlantasSlider() {
       slidesPerView: mobileSlides,
       spaceBetween,
       loop,
+      loopAddBlankSlides: false,
+      loopAdditionalSlides: loop ? 4 : 0,
+      loopPreventsSliding: false,
       speed,
       effect,
       centeredSlides: centered,
+      slidesPerGroup: 1,
+      watchSlidesProgress: true,
       preventClicks: false,
       preventClicksPropagation: false,
       allowTouchMove: true,

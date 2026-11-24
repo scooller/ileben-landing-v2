@@ -21,6 +21,7 @@ function bootstrap_theme_render_bs_gallery_slider($attributes, $content, $block)
     $pagination = sanitize_text_field($attributes['paginationType'] ?? 'bullets');
     $fancybox = !empty($attributes['fancybox']);
     $class = esc_attr($attributes['className'] ?? '');
+    $centered = !isset($attributes['centered']) || !empty($attributes['centered']);
 
     $fit_image = !isset($attributes['fitImage']) || !empty($attributes['fitImage']);
     $object_fit = sanitize_text_field($attributes['objectFit'] ?? 'cover');
@@ -35,7 +36,15 @@ function bootstrap_theme_render_bs_gallery_slider($attributes, $content, $block)
     $image_height = is_numeric($raw_height) ? $raw_height . 'px' : $raw_height;
 
     $img_class = 'w-100' . ($fit_image ? ' object-fit-' . esc_attr($object_fit) : '');
-    $img_style = $fit_image ? 'height: ' . esc_attr($image_height) . '; object-fit: ' . esc_attr($object_fit) . ';' : '';
+    $img_style = 'height: ' . esc_attr($image_height) . ';' . ($fit_image ? ' object-fit: ' . esc_attr($object_fit) . ';' : '');
+
+    $loop = !empty($attributes['loop']);
+    $display_images = $images;
+    if ($loop && count($images) > 1 && count($images) < 8) {
+        while (count($display_images) < 8) {
+            $display_images = array_merge($display_images, $images);
+        }
+    }
 
     ob_start();
 ?>
@@ -44,22 +53,23 @@ function bootstrap_theme_render_bs_gallery_slider($attributes, $content, $block)
             data-swiper-slides-mobile="<?php echo $num('slidesPerViewMobile', 1); ?>"
             data-swiper-slides-tablet="<?php echo $num('slidesPerViewTablet', 2); ?>"
             data-swiper-slides-desktop="<?php echo $num('slidesPerViewDesktop', 3); ?>"
+            data-swiper-centered="<?php echo $centered ? 'true' : 'false'; ?>"
             data-swiper-nav-arrows="<?php echo $bool('navigationArrows'); ?>"
             data-swiper-pagination-type="<?php echo esc_attr($pagination); ?>"
             data-swiper-loop="<?php echo $bool('loop'); ?>">
             <div class="swiper-wrapper">
-                <?php foreach ($images as $img) :
+                <?php foreach ($display_images as $img) :
                     $caption = trim((string)($img['caption'] ?? ''));
                     $tag = $fancybox ? 'a' : 'div';
                     $attrs = $fancybox ? ' href="' . esc_url($img['url']) . '" data-fancybox="' . esc_attr($id) . '" data-caption="' . esc_attr($caption) . '"' : '';
                 ?>
                     <figure class="swiper-slide m-0">
-                        <<?php echo $tag . $attrs; ?> class="d-block w-100">
-                            <img src="<?php echo esc_url($img['url']); ?>" alt="<?php echo esc_attr($img['alt'] ?? $caption); ?>" class="<?php echo esc_attr($img_class); ?>" <?php if ($fit_image) : ?>style="<?php echo esc_attr($img_style); ?>"<?php endif; ?> loading="lazy">
+                        <<?php echo $tag . $attrs; ?> class="d-block w-100 overflow-hidden position-relative">
+                            <img src="<?php echo esc_url($img['url']); ?>" alt="<?php echo esc_attr($img['alt'] ?? $caption); ?>" class="<?php echo esc_attr($img_class); ?>" style="<?php echo esc_attr($img_style); ?>" loading="lazy">
+                            <?php if ($caption !== '') : ?>
+                                <figcaption class="gallery-slider-caption"><?php echo esc_html($caption); ?></figcaption>
+                            <?php endif; ?>
                         </<?php echo $tag; ?>>
-                        <?php if ($caption !== '') : ?>
-                            <figcaption class="text-center mt-2"><?php echo esc_html($caption); ?></figcaption>
-                        <?php endif; ?>
                     </figure>
                 <?php endforeach; ?>
             </div>
@@ -88,6 +98,7 @@ function bootstrap_theme_register_bs_gallery_slider()
             'slidesPerViewMobile' => array('type' => 'string', 'default' => '1'),
             'slidesPerViewTablet' => array('type' => 'string', 'default' => '2'),
             'slidesPerViewDesktop' => array('type' => 'string', 'default' => '3'),
+            'centered' => array('type' => 'boolean', 'default' => true),
             'navigationArrows' => array('type' => 'boolean', 'default' => true),
             'paginationType' => array('type' => 'string', 'default' => 'bullets'),
             'loop' => array('type' => 'boolean', 'default' => true),
