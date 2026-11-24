@@ -23,12 +23,19 @@
             navigationArrows: { type: 'boolean', default: true },
             paginationType: { type: 'string', default: 'bullets' },
             loop: { type: 'boolean', default: true },
-            fancybox: { type: 'boolean', default: true }
+            fancybox: { type: 'boolean', default: true },
+            fitImage: { type: 'boolean', default: true },
+            objectFit: { type: 'string', default: 'cover' },
+            imageHeight: { type: 'string', default: '350px' }
         },
 
         edit: function ({ attributes, setAttributes }) {
             const blockProps = useBlockProps();
             const images = attributes.images || [];
+            const fitImage = attributes.fitImage !== undefined ? attributes.fitImage : true;
+            const objectFit = attributes.objectFit || 'cover';
+            const imageHeight = attributes.imageHeight || '350px';
+
             const setImages = (list) => setAttributes({ images: list });
             const update = (i, patch) => setImages(images.map((img, n) => (n === i ? { ...img, ...patch } : img)));
             const pick = (media) => setImages(media.map((m) => {
@@ -68,6 +75,31 @@
                                 { label: __('Ninguna', 'ileben-landing'), value: 'none' }
                             ],
                             onChange: (v) => setAttributes({ paginationType: v })
+                        }),
+                        h(ToggleControl, {
+                            label: __('Ajustar imagen', 'ileben-landing'),
+                            help: __('Aplica object-fit y altura uniforme para evitar que se vea desordenado', 'ileben-landing'),
+                            checked: fitImage,
+                            onChange: (v) => setAttributes({ fitImage: v })
+                        }),
+                        fitImage && h(SelectControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('Ajuste (object-fit)', 'ileben-landing'),
+                            value: objectFit,
+                            options: [
+                                { label: __('Cover (recortar y llenar)', 'ileben-landing'), value: 'cover' },
+                                { label: __('Contain (ajustar sin recortar)', 'ileben-landing'), value: 'contain' },
+                                { label: __('Fill (estirar)', 'ileben-landing'), value: 'fill' },
+                                { label: __('Scale down (reducir si sobrepasa)', 'ileben-landing'), value: 'scale-down' }
+                            ],
+                            onChange: (v) => setAttributes({ objectFit: v })
+                        }),
+                        fitImage && h(TextControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('Altura de imagen', 'ileben-landing'),
+                            help: __('Ejemplo: 350px, 400px o 25rem', 'ileben-landing'),
+                            value: attributes.imageHeight || '350px',
+                            onChange: (v) => setAttributes({ imageHeight: v })
                         })
                     )
                 ),
@@ -83,7 +115,7 @@
                     ),
                     h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 } },
                         images.map((img, i) => h('figure', { key: img.id || i, style: { margin: 0, width: 140 } },
-                            h('img', { src: img.url, alt: img.alt, style: { width: '100%', height: 100, objectFit: 'cover' } }),
+                            h('img', { src: img.url, alt: img.alt, style: { width: '100%', height: fitImage ? '100px' : 'auto', objectFit: fitImage ? objectFit : 'unset' } }),
                             img.caption && h('figcaption', { style: { fontSize: 12 } }, img.caption)
                         ))
                     )

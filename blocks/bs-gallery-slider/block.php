@@ -22,6 +22,21 @@ function bootstrap_theme_render_bs_gallery_slider($attributes, $content, $block)
     $fancybox = !empty($attributes['fancybox']);
     $class = esc_attr($attributes['className'] ?? '');
 
+    $fit_image = !isset($attributes['fitImage']) || !empty($attributes['fitImage']);
+    $object_fit = sanitize_text_field($attributes['objectFit'] ?? 'cover');
+    $allowed_fits = ['cover', 'contain', 'fill', 'scale-down', 'none'];
+    if (!in_array($object_fit, $allowed_fits, true)) {
+        $object_fit = 'cover';
+    }
+    $raw_height = trim((string)($attributes['imageHeight'] ?? '350px'));
+    if ($raw_height === '') {
+        $raw_height = '350px';
+    }
+    $image_height = is_numeric($raw_height) ? $raw_height . 'px' : $raw_height;
+
+    $img_class = 'w-100' . ($fit_image ? ' object-fit-' . esc_attr($object_fit) : '');
+    $img_style = $fit_image ? 'height: ' . esc_attr($image_height) . '; object-fit: ' . esc_attr($object_fit) . ';' : '';
+
     ob_start();
 ?>
     <div class="bs-plantas-slider-container bs-gallery-slider <?php echo $class; ?>">
@@ -39,8 +54,8 @@ function bootstrap_theme_render_bs_gallery_slider($attributes, $content, $block)
                     $attrs = $fancybox ? ' href="' . esc_url($img['url']) . '" data-fancybox="' . esc_attr($id) . '" data-caption="' . esc_attr($caption) . '"' : '';
                 ?>
                     <figure class="swiper-slide m-0">
-                        <<?php echo $tag . $attrs; ?> class="d-block">
-                            <img src="<?php echo esc_url($img['url']); ?>" alt="<?php echo esc_attr($img['alt'] ?? $caption); ?>" class="w-100 object-fit-cover" loading="lazy">
+                        <<?php echo $tag . $attrs; ?> class="d-block w-100">
+                            <img src="<?php echo esc_url($img['url']); ?>" alt="<?php echo esc_attr($img['alt'] ?? $caption); ?>" class="<?php echo esc_attr($img_class); ?>" <?php if ($fit_image) : ?>style="<?php echo esc_attr($img_style); ?>"<?php endif; ?> loading="lazy">
                         </<?php echo $tag; ?>>
                         <?php if ($caption !== '') : ?>
                             <figcaption class="text-center mt-2"><?php echo esc_html($caption); ?></figcaption>
@@ -77,6 +92,9 @@ function bootstrap_theme_register_bs_gallery_slider()
             'paginationType' => array('type' => 'string', 'default' => 'bullets'),
             'loop' => array('type' => 'boolean', 'default' => true),
             'fancybox' => array('type' => 'boolean', 'default' => true),
+            'fitImage' => array('type' => 'boolean', 'default' => true),
+            'objectFit' => array('type' => 'string', 'default' => 'cover'),
+            'imageHeight' => array('type' => 'string', 'default' => '350px'),
             'className' => array('type' => 'string', 'default' => ''),
         ),
     ));

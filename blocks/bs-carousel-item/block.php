@@ -25,7 +25,7 @@ function bootstrap_theme_render_bs_carousel_item_block($attributes, $content)
     $fancybox = !empty($attributes['fancybox']);
     $className = $attributes['className'] ?? '';
 
-    $classes = array('wp-block-bootstrap-theme-bs-carousel-item', 'carousel-item', 'swiper-slide');
+    $classes = array('wp-block-bootstrap-theme-bs-carousel-item', 'carousel-item');
     if ($active) {
         $classes[] = 'active';
     }

@@ -14,44 +14,34 @@ function bootstrap_theme_add_custom_classes($classes, $attributes, $block) { ret
 require __DIR__ . '/../blocks/bs-carousel/block.php';
 
 bootstrap_theme_register_bs_carousel_block();
-if (!isset($GLOBALS['block_settings']['attributes']['items']) || $GLOBALS['block_settings']['attributes']['items']['default'] !== 1) {
-    throw new RuntimeException('Items attribute must default to 1.');
-}
 
 $content = '<div class="carousel-item active">Slide 1</div><div class="carousel-item">Slide 2</div>';
 
-// Test default items = 1
-$default_render = bootstrap_theme_render_bs_carousel_block([], $content, []);
-if (strpos($default_render, 'carousel-multiple') !== false || strpos($default_render, 'data-bs-items') !== false) {
-    throw new RuntimeException('Default items = 1 should not have carousel-multiple or data-bs-items.');
+// Test render: standard Bootstrap carousel
+$render = bootstrap_theme_render_bs_carousel_block([], $content, []);
+
+if (strpos($render, 'carousel slide') === false) {
+    throw new RuntimeException('Carousel must have "carousel slide" classes.');
+}
+if (strpos($render, 'data-bs-ride="carousel"') === false) {
+    throw new RuntimeException('Carousel must have data-bs-ride attribute.');
+}
+if (strpos($render, 'carousel-inner') === false) {
+    throw new RuntimeException('Carousel must have carousel-inner container.');
+}
+if (strpos($render, 'carousel-multiple') !== false || strpos($render, 'swiper') !== false || strpos($render, 'js-swiper') !== false) {
+    throw new RuntimeException('Carousel must not contain swiper or multiple items logic.');
 }
 
-// Test multiple items = 3 (Swiper-powered)
-$multi_render = bootstrap_theme_render_bs_carousel_block(['items' => 3], $content, []);
-if (strpos($multi_render, 'carousel-multiple') === false || 
-    strpos($multi_render, 'carousel-items-3') === false || 
-    strpos($multi_render, 'swiper') === false || 
-    strpos($multi_render, 'js-swiper') === false ||
-    strpos($multi_render, 'swiper-wrapper') === false ||
-    strpos($multi_render, 'data-swiper-slides-desktop="3"') === false) {
-    throw new RuntimeException('Items = 3 should include Swiper classes and attributes.');
+// Test fade effect
+$fade_render = bootstrap_theme_render_bs_carousel_block(['fade' => true], $content, []);
+if (strpos($fade_render, 'carousel-fade') === false) {
+    throw new RuntimeException('Carousel with fade must have carousel-fade class.');
 }
 
-// Test fancybox option
-$fancy_render = bootstrap_theme_render_bs_carousel_block(['items' => 3, 'fancybox' => true], $content, []);
-if (strpos($fancy_render, 'has-fancybox') === false || strpos($fancy_render, 'data-fancybox-gallery') === false) {
-    throw new RuntimeException('Fancybox option should include has-fancybox and data-fancybox-gallery.');
-}
-
-// Test clamping
-$clamped_max = bootstrap_theme_render_bs_carousel_block(['items' => 10], $content, []);
-if (strpos($clamped_max, 'carousel-items-4') === false) {
-    throw new RuntimeException('Items > 4 should be clamped to 4.');
-}
-
-$clamped_min = bootstrap_theme_render_bs_carousel_block(['items' => 0], $content, []);
-if (strpos($clamped_min, 'carousel-multiple') !== false) {
-    throw new RuntimeException('Items < 1 should be clamped to 1 and not have carousel-multiple.');
+// Test controls and indicators
+if (strpos($render, 'carousel-indicators') === false || strpos($render, 'carousel-control-prev') === false || strpos($render, 'carousel-control-next') === false) {
+    throw new RuntimeException('Carousel controls/indicators missing.');
 }
 
 echo "All bs-carousel tests passed successfully.\n";

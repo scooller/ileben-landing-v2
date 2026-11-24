@@ -32,21 +32,13 @@ function bootstrap_theme_render_bs_carousel_block($attributes, $content, $block)
     $wrap = $to_bool($attributes['wrap'] ?? null, true);
     $fade = $to_bool($attributes['fade'] ?? null, false);
     $touch = $to_bool($attributes['touch'] ?? null, true);
-    $items = isset($attributes['items']) ? max(1, min(4, intval($attributes['items']))) : 1;
     $fancybox = $to_bool($attributes['fancybox'] ?? null, false);
 
     // Build carousel classes
     $classes = array('carousel', 'slide');
 
-    if ($fade && $items === 1) {
+    if ($fade) {
         $classes[] = 'carousel-fade';
-    }
-
-    if ($items > 1) {
-        $classes[] = 'carousel-multiple';
-        $classes[] = 'carousel-items-' . $items;
-        $classes[] = 'swiper';
-        $classes[] = 'js-swiper';
     }
 
     if ($fancybox) {
@@ -58,32 +50,15 @@ function bootstrap_theme_render_bs_carousel_block($attributes, $content, $block)
 
     $class_string = implode(' ', array_unique($classes));
 
-    $carousel_data = array();
-
-    if ($items > 1) {
-        // Swiper configuration for multi-item slider (reusing plantas-slider pattern)
-        $carousel_data['data-slider-id'] = $carouselId;
-        $carousel_data['data-swiper-slides'] = (string)$items;
-        $carousel_data['data-swiper-slides-mobile'] = '1';
-        $carousel_data['data-swiper-slides-desktop'] = (string)$items;
-        $carousel_data['data-swiper-loop'] = $wrap ? 'true' : 'false';
-        $carousel_data['data-swiper-navigation'] = $controls ? 'true' : 'false';
-        $carousel_data['data-swiper-pagination'] = $indicators ? 'true' : 'false';
-        $carousel_data['data-swiper-autoplay'] = $ride === 'carousel' ? 'true' : 'false';
-        $carousel_data['data-swiper-autoplay-delay'] = (string)$interval;
-        if ($fancybox) {
-            $carousel_data['data-carousel-fancybox'] = 'true';
-            $carousel_data['data-fancybox-gallery'] = $carouselId;
-        }
-    } else {
-        $carousel_data['data-bs-ride'] = $ride;
-        $carousel_data['data-bs-interval'] = $interval;
-        $carousel_data['data-bs-wrap'] = $wrap ? 'true' : 'false';
-        $carousel_data['data-bs-touch'] = $touch ? 'true' : 'false';
-        if ($fancybox) {
-            $carousel_data['data-carousel-fancybox'] = 'true';
-            $carousel_data['data-fancybox-gallery'] = $carouselId;
-        }
+    $carousel_data = array(
+        'data-bs-ride'     => $ride,
+        'data-bs-interval' => $interval,
+        'data-bs-wrap'     => $wrap ? 'true' : 'false',
+        'data-bs-touch'    => $touch ? 'true' : 'false',
+    );
+    if ($fancybox) {
+        $carousel_data['data-carousel-fancybox'] = 'true';
+        $carousel_data['data-fancybox-gallery'] = $carouselId;
     }
 
     $data_attrs = '';
@@ -97,6 +72,10 @@ function bootstrap_theme_render_bs_carousel_block($attributes, $content, $block)
     if (!empty($content)) {
         $item_count = preg_match_all('/carousel-item(?:\s|"|\')/', $content);
         $has_active = strpos($content, 'carousel-item active') !== false;
+        if (!$has_active && $item_count > 0) {
+            $content = preg_replace('/class="([^"]*\bcarousel-item\b[^"]*)"/', 'class="$1 active"', $content, 1);
+            $has_active = true;
+        }
     }
 
     ob_start();
@@ -106,19 +85,12 @@ function bootstrap_theme_render_bs_carousel_block($attributes, $content, $block)
         <?php if ($indicators && $item_count > 0) : ?>
             <div class="carousel-indicators">
                 <?php for ($i = 0; $i < $item_count; $i++) : ?>
-                    <button type="button" data-bs-target="#<?php echo esc_attr($carouselId); ?>" data-bs-slide-to="<?php echo $i; ?>" <?php echo ($i === 0 && !$has_active) || ($i === 0 && $has_active) ? ' class="active" aria-current="true"' : ''; ?> aria-label="Slide <?php echo $i + 1; ?>"></button>
+                    <button type="button" data-bs-target="#<?php echo esc_attr($carouselId); ?>" data-bs-slide-to="<?php echo $i; ?>" <?php echo $i === 0 ? ' class="active" aria-current="true"' : ''; ?> aria-label="Slide <?php echo $i + 1; ?>"></button>
                 <?php endfor; ?>
             </div>
         <?php endif; ?>
 
-        <?php
-        $inner_classes = array('carousel-inner', 'h-100');
-        if ($items > 1) {
-            $inner_classes[] = 'swiper-wrapper';
-        }
-        $inner_class_string = implode(' ', $inner_classes);
-        ?>
-        <div class="<?php echo esc_attr($inner_class_string); ?>">
+        <div class="carousel-inner h-100">
             <?php if (!empty($content)) : ?>
                 <?php echo $content; ?>
             <?php else : ?>
@@ -159,10 +131,6 @@ function bootstrap_theme_register_bs_carousel_block()
             'html' => true,
         ),
         'attributes' => array(
-            'items' => array(
-                'type' => 'number',
-                'default' => 1
-            ),
             'fancybox' => array(
                 'type' => 'boolean',
                 'default' => false
