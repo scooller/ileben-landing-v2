@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.1.32] - 2026-12-02
+
+### Changed
+- 2026-12-02: Indicador de pasos CF7 en mobile: fila horizontal compacta con conectores (antes columna vertical); solo el paso actual muestra su label. Desktop sin cambios.
+
 ## [0.1.31] - 2026-11-24
 
 ### Added

@@ -88,9 +88,7 @@
     margin: 0;
     width: 100%;
     @include media-breakpoint-down(md) {
-      flex-wrap: wrap;
-      flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
   }
 
@@ -100,18 +98,13 @@
     gap: 8px;
     font-weight: 600;
     color: inherit;
-    @include media-breakpoint-down(md) {
-      width: 100%;
-    }
-
     .cf7-step-label {
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       @include media-breakpoint-down(md) {
-        font-size: 0.9rem;
-        width: 80%;
+        font-size: 0.8rem;
       }
     }
   }
@@ -128,8 +121,14 @@
     transition: all 0.6s ease;
   }
 
+  // Mobile: compact row, only the current step shows its label
+  @include media-breakpoint-down(md) {
+    .cf7-step-indicator-item:not(.is-current) .cf7-step-label { display: none; }
+  }
+
   .cf7-step-connector {
     flex: 1;
+    min-width: 12px;
     height: 2px;
     background: var(--bs-border-color, rgba(0, 0, 0, 0.08));
 
