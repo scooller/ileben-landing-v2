@@ -30,7 +30,12 @@ function bootstrap_theme_render_bs_carousel_item_block($attributes, $content)
         $classes[] = 'active';
     }
     if ($className) {
-        $classes[] = $className;
+        $extra_classes = preg_split('/\s+/', trim($className), -1, PREG_SPLIT_NO_EMPTY);
+        foreach ($extra_classes as $cls) {
+            if ($cls !== 'active') {
+                $classes[] = $cls;
+            }
+        }
     }
     $class_string = implode(' ', array_unique($classes));
 

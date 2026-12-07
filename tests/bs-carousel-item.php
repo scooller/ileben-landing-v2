@@ -40,4 +40,13 @@ if (strpos($fancy_item, 'data-fancybox="carousel-gallery"') === false) {
     throw new RuntimeException('Item with fancybox enabled must render data-fancybox link.');
 }
 
+// Test className containing duplicate classes and stray "active"
+$dirty_item = bootstrap_theme_render_bs_carousel_item_block([
+    'active' => false,
+    'className' => 'wp-block-bootstrap-theme-bs-carousel-item carousel-item active custom-slide'
+], '');
+if (strpos($dirty_item, 'class="wp-block-bootstrap-theme-bs-carousel-item carousel-item custom-slide"') === false) {
+    throw new RuntimeException('Dirty className must strip stray active and deduplicate classes.');
+}
+
 echo "Carousel caption and fancybox checks passed.\n";

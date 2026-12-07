@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.1.33] - 2026-12-07
+
+### Fixed
+- **Bootstrap Carousel / Item**: Sanitizado `className` en `bs-carousel-item` (elimina clase `active` residual y duplicados) y forzado exactamente un `.carousel-item.active` en `bs-carousel` (también corrige conteo de indicadores ignorando `.carousel-item-link`), resolviendo fallos de clic en botón "siguiente".
+
 ## [0.1.32] - 2026-12-02
 
 ### Changed

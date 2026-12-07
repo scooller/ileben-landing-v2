@@ -66,15 +66,25 @@ function bootstrap_theme_render_bs_carousel_block($attributes, $content, $block)
         $data_attrs .= ' ' . esc_attr($key) . '="' . esc_attr($value) . '"';
     }
 
-    // Count carousel items from rendered content to generate indicators
+    // Count carousel items and enforce exactly one active slide
     $item_count = 0;
-    $has_active = false;
     if (!empty($content)) {
-        $item_count = preg_match_all('/carousel-item(?:\s|"|\')/', $content);
-        $has_active = strpos($content, 'carousel-item active') !== false;
-        if (!$has_active && $item_count > 0) {
-            $content = preg_replace('/class="([^"]*\bcarousel-item\b[^"]*)"/', 'class="$1 active"', $content, 1);
-            $has_active = true;
+        $found_active = false;
+        $content = preg_replace_callback('/class="([^"]*(?<![\w-])carousel-item(?![\w-])[^"]*)"/', function ($matches) use (&$item_count, &$found_active) {
+            $item_count++;
+            $tokens = preg_split('/\s+/', trim($matches[1]), -1, PREG_SPLIT_NO_EMPTY);
+            if (in_array('active', $tokens, true)) {
+                if ($found_active) {
+                    $tokens = array_values(array_diff($tokens, array('active')));
+                } else {
+                    $found_active = true;
+                }
+            }
+            return 'class="' . implode(' ', array_unique($tokens)) . '"';
+        }, $content);
+
+        if (!$found_active && $item_count > 0) {
+            $content = preg_replace('/class="([^"]*(?<![\w-])carousel-item(?![\w-])[^"]*)"/', 'class="$1 active"', $content, 1);
         }
     }
 

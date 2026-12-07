@@ -44,4 +44,16 @@ if (strpos($render, 'carousel-indicators') === false || strpos($render, 'carouse
     throw new RuntimeException('Carousel controls/indicators missing.');
 }
 
+// Test multiple active slides collapsed to a single active slide & carousel-item-link ignored
+$multi_active = '<div class="wp-block-bootstrap-theme-bs-carousel-item carousel-item active"><a class="carousel-item-link" href="#">1</a></div>'
+    . '<div class="wp-block-bootstrap-theme-bs-carousel-item carousel-item active"><a class="carousel-item-link" href="#">2</a></div>'
+    . '<div class="wp-block-bootstrap-theme-bs-carousel-item carousel-item active"><a class="carousel-item-link" href="#">3</a></div>';
+$multi_render = bootstrap_theme_render_bs_carousel_block([], $multi_active, []);
+if (preg_match_all('/class="[^"]*\bcarousel-item\b[^"]*\bactive\b[^"]*"/', $multi_render) !== 1) {
+    throw new RuntimeException('Carousel must enforce exactly one active slide.');
+}
+if (substr_count($multi_render, 'data-bs-slide-to=') !== 3) {
+    throw new RuntimeException('Carousel indicators must match slide count and ignore carousel-item-link.');
+}
+
 echo "All bs-carousel tests passed successfully.\n";
