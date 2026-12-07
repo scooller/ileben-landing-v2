@@ -107,6 +107,7 @@ function bootstrap_theme_block_editor_assets()
         'bs-image',
         'bs-plantas-slider',
         'bs-plantas-showcase',
+        'bs-plug-and-play',
         'bs-cf7',
         'bs-entorno',
         'bs-entorno-category',

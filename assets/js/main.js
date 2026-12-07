@@ -15,6 +15,7 @@ import { initSliders } from './sliders';
 import { initPlantasSlider } from '../../blocks/bs-plantas-slider/plantas-slider';
 import { initPlantasFilter } from './plantas-filter';
 import '../../blocks/bs-plantas-showcase/showcase.js';
+import { initPlugAndPlay } from '../../blocks/bs-plug-and-play/plug-and-play';
 import { initFancybox } from './fancybox';
 import { initNav } from './nav';
 import { initRutValidation } from './rut';
@@ -39,6 +40,7 @@ async function init() {
   initLazyload();
   initFacade();
   initNav();
+  initPlugAndPlay();
   
   // Load Font Awesome asynchronously for non-critical icons
   initFontLoader();

@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+### Added
+- **Plug & Play (`bs-plug-and-play`)**: Nuevo bloque Gutenberg con barra de 7 íconos SVG (presets de Baum) y plano arquitectónico SVG inline interactivo; hover en desktop y tap/click en mobile resaltan la sección correspondiente con color adaptable (`--bs-primary` por defecto o color configurable), además de título/texto opcionales y toggles por ítem.
+
 ## [0.1.33] - 2026-12-07
 
 ### Fixed
