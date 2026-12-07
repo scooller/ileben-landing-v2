@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+
+### Fixed
+- **CF7 (`cf7-bootstrap.js`)**: Deshabilitado el botón de envío (`disabled` y `aria-busy="true"`) al disparar `wpcf7beforesubmit` y rehabilitado al recibir respuesta del formulario (`wpcf7submit`, `wpcf7invalid`, `wpcf7spam`, `wpcf7mailfailed`, `wpcf7mailsent`, `wpcf7reset`), evitando envíos duplicados.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added

@@ -496,8 +496,22 @@ function applyCf7Enhancements() {
     initCf7Multistep();
 }
 
-// add Class info on sending
+function setCf7SubmitDisabled(target, disabled) {
+    if (!target || !target.querySelectorAll) return;
+    target.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((btn) => {
+        btn.disabled = disabled;
+        btn.setAttribute('aria-busy', disabled ? 'true' : 'false');
+    });
+}
+
+function handleCf7SubmissionEnd(event) {
+    setCf7SubmitDisabled(event.target, false);
+    applyCf7Enhancements();
+}
+
+// Disable submit and add Class info on sending
 document.addEventListener('wpcf7beforesubmit', function (event) {
+    setCf7SubmitDisabled(event.target, true);
     const output = event.target.querySelector('.wpcf7-response-output');
     if (output) {
         output.classList.add('alert', 'alert-info');
@@ -514,12 +528,13 @@ if (document.readyState !== 'loading') {
     applyCf7Enhancements();
 }
 
-// Apply after CF7 AJAX submissions
-document.addEventListener('wpcf7submit', applyCf7Enhancements);
-document.addEventListener('wpcf7invalid', applyCf7Enhancements);
-document.addEventListener('wpcf7spam', applyCf7Enhancements);
-document.addEventListener('wpcf7mailfailed', applyCf7Enhancements);
-document.addEventListener('wpcf7mailsent', applyCf7Enhancements);
+// Re-enable submit and apply enhancements after CF7 AJAX responses
+document.addEventListener('wpcf7submit', handleCf7SubmissionEnd);
+document.addEventListener('wpcf7invalid', handleCf7SubmissionEnd);
+document.addEventListener('wpcf7spam', handleCf7SubmissionEnd);
+document.addEventListener('wpcf7mailfailed', handleCf7SubmissionEnd);
+document.addEventListener('wpcf7mailsent', handleCf7SubmissionEnd);
+document.addEventListener('wpcf7reset', handleCf7SubmissionEnd);
 
 // Add blur event listener to CF7 form inputs for validation feedback
 document.addEventListener('DOMContentLoaded', function () {
