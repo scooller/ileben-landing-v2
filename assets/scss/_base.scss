@@ -46,6 +46,10 @@ strong {
   font-weight: bolder;
 }
 
+figure {
+  margin: 0 !important;
+}
+
 :root {
   --swiper-theme-color: var(--bs-primary);
   --swiper-pagination-bullet-border-radius: var(--bs-border-radius-pill);
