@@ -206,7 +206,7 @@ function ileben_admin_custom_css()
     ob_start();
     ?>
     <style>
-        #side-sortables {
+        .postbox-container #side-sortables {
             position: fixed;
         }
     </style>

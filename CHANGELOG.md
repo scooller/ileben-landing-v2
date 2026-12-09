@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-09
+
+### Fixed
+- **Admin CSS (`functions.php`)**: Acotado el selector `#side-sortables` a `.postbox-container #side-sortables` para evitar afectar otros contenedores en el administrador.
+
 ## [0.2.4] - 2026-12-09
 
 ### Added
