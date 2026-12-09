@@ -2,78 +2,142 @@
    Utilities
    ===================================================================== */
 
-.blurry { filter: blur(10px); }
-.glass-bg { backdrop-filter: blur(10px); }
+.blurry {
+  filter: blur(10px);
+}
+
+.glass-bg {
+  backdrop-filter: blur(10px);
+}
 
 /* Object-fit helpers */
-.object-fit-contain { img,video{ object-fit: contain; width: 100%; height: 100%; } }
-.object-fit-cover   { img,video{ object-fit: cover;   width: 100%; height: 100%; } }
-.object-fit-fill    { img,video{ object-fit: fill;    width: 100%; height: 100%; } }
-.object-fit-scale   { img,video{ object-fit: scale-down; width: 100%; height: 100%; } }
-.object-fit-none    { img,video{ object-fit: none;    width: auto;  height: auto; } }
+.object-fit-contain {
+
+  img,
+  video {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.object-fit-cover {
+
+  img,
+  video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.object-fit-fill {
+
+  img,
+  video {
+    object-fit: fill;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.object-fit-scale {
+
+  img,
+  video {
+    object-fit: scale-down;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.object-fit-none {
+
+  img,
+  video {
+    object-fit: none;
+    width: auto;
+    height: auto;
+  }
+}
 
 //for spacing utilities
 $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
+
 @each $size in $sizes {
   .m-#{$size} {
     margin: #{$size} !important;
   }
+
   .mt-#{$size} {
     margin-top: #{$size} !important;
   }
+
   .mb-#{$size} {
     margin-bottom: #{$size} !important;
   }
+
   .ml-#{$size} {
     margin-left: #{$size} !important;
   }
+
   .mr-#{$size} {
     margin-right: #{$size} !important;
   }
+
   .mx-#{$size} {
     margin-left: #{$size} !important;
     margin-right: #{$size} !important;
   }
+
   .my-#{$size} {
     margin-top: #{$size} !important;
     margin-bottom: #{$size} !important;
   }
+
   .p-#{$size} {
     --bs-gutter-x: #{$size} !important;
     --bs-gutter-y: #{$size} !important;
     padding: var(--bs-gutter-y) var(--bs-gutter-x) !important;
   }
+
   .pt-#{$size} {
     padding-top: #{$size} !important;
   }
+
   .pb-#{$size} {
     padding-bottom: #{$size} !important;
   }
+
   .pl-#{$size} {
     padding-left: #{$size} !important;
   }
+
   .pr-#{$size} {
     padding-right: #{$size} !important;
   }
+
   .px-#{$size} {
     --bs-gutter-x: #{$size} !important;
     padding-left: var(--bs-gutter-x);
     padding-right: var(--bs-gutter-x);
   }
+
   .py-#{$size} {
     --bs-gutter-y: #{$size} !important;
     padding-top: var(--bs-gutter-y);
     padding-bottom: var(--bs-gutter-y);
   }
 }
+
 // only desktop
-$widths: 25, 50, 75, 100;
 @include media-breakpoint-up(md) {
-  @each $width in $widths {
-    .w-md-#{$width} {
-      width: $width * 1% !important;
+  @for $i from 1 through 20 {
+    .w-md-#{$i * 5} {
+      width: ($i * 5%) !important;
     }
   }
+
   .w-md-auto {
     width: auto !important;
   }
@@ -84,51 +148,78 @@ $widths: 25, 50, 75, 100;
 }
 
 [data-bs-theme=light] {
-  .d-dark { display: none; }
-  .text-muted { color: var(--bs-secondary) !important; }
+  .d-dark {
+    display: none;
+  }
+
+  .text-muted {
+    color: var(--bs-secondary) !important;
+  }
+
   .dropdown-menu {
     --bs-nav-link-color: var(--bs-dark);
   }
-  .form-control{
+
+  .form-control {
     color: var(--bs-black);
+
     &::placeholder {
       color: var(--bs-secondary) !important;
     }
   }
-  .form-select{
+
+  .form-select {
     color: var(--bs-black);
   }
-  .text-color-invert{
+
+  .text-color-invert {
     color: var(--bs-white) !important;
     --bs-heading-color: var(--bs-white) !important;
   }
 }
+
 [data-bs-theme=dark] {
-  .d-light { display: none; }
-  .text-muted { color: var(--bs-tertiary-color) !important; }
-  .form-control{
+  .d-light {
+    display: none;
+  }
+
+  .text-muted {
+    color: var(--bs-tertiary-color) !important;
+  }
+
+  .form-control {
     color: var(--bs-white);
+
     &::placeholder {
       color: var(--bs-secondary-bg) !important;
     }
   }
-  .form-select{
+
+  .form-select {
     color: var(--bs-white);
   }
-  .text-color-invert{
+
+  .text-color-invert {
     color: var(--bs-black) !important;
     --bs-heading-color: var(--bs-black) !important;
   }
 }
-.bg-img{
+
+.bg-img {
   position: relative;
-  > div{
+
+  >div {
     position: relative;
     z-index: 2;
   }
-  &::before{
+
+  &::before {
     content: '';
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -136,18 +227,32 @@ $widths: 25, 50, 75, 100;
     background: linear-gradient(180deg, rgba(var(--bs-theme-bg-rgb), 0) 0%, rgba(var(--bs-theme-bg-rgb), 0.5) 10%, rgba(var(--bs-theme-bg-rgb), 1) 100%);
   }
 }
-.bg-vide{
+
+.bg-vide {
   position: relative;
-  > div{
+
+  >div {
     position: relative;
     z-index: 2;
   }
-  video{
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+
+  video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
   }
-  &::before{
+
+  &::before {
     content: '';
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -155,59 +260,85 @@ $widths: 25, 50, 75, 100;
     background: linear-gradient(180deg, rgba(var(--bs-theme-bg-rgb), 0) 0%, rgba(var(--bs-theme-bg-rgb), 0.5) 10%, rgba(var(--bs-theme-bg-rgb), 1) 100%);
   }
 }
+
 /* Image gradient overlay */
 .img-gradient {
   position: relative;
   overflow: hidden;
-  h2,p,div { position: relative; z-index: 2; }
+
+  h2,
+  p,
+  div {
+    position: relative;
+    z-index: 2;
+  }
+
   &::before {
     content: '';
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: linear-gradient(180deg, rgba(var(--bs-body-bg-rgb), 0.6) 0%, rgba(var(--bs-body-bg-rgb), 0) 100%);
     pointer-events: none;
     z-index: 1;
   }
+
   &.invert-gradient::before {
     background: linear-gradient(180deg, rgba(var(--bs-body-color-rgb), 0.6) 0%, rgba(var(--bs-body-color-rgb), 0) 100%);
   }
 }
+
 .black-gradient-carrousel {
   position: relative;
+
   .d-flex.h-100 {
     position: relative;
+
     .carousel-caption {
       position: relative;
       z-index: 2;
     }
+
     &::before {
       content: '';
-      position: absolute; top: 0; left: 0;
-      width: 100%; height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(180deg, rgba(var(--bs-black-rgb), 0.6) 0%, rgba(var(--bs-black-rgb), 0) 100%);
       pointer-events: none;
       z-index: 1;
     }
   }
 }
-.text-white{
+
+.text-white {
   --bs-body-color: rgba(var(--bs-white-rgb), var(--bs-text-opacity)) !important;
 }
-.text-black{
+
+.text-black {
   --bs-body-color: rgba(var(--bs-black-rgb), var(--bs-text-opacity)) !important;
 }
-.box-shadow-1{
+
+.box-shadow-1 {
   box-shadow: rgba(var(--bs-black-rgb), 0.35) 0px 5px 15px;
 }
-.box-shadow-2{
+
+.box-shadow-2 {
   box-shadow: rgba(var(--bs-black-rgb), 0.25) 0px 54px 55px, rgba(var(--bs-black-rgb), 0.12) 0px -12px 30px, rgba(var(--bs-black-rgb), 0.12) 0px 4px 6px, rgba(var(--bs-black-rgb), 0.17) 0px 12px 13px, rgba(var(--bs-black-rgb), 0.09) 0px -3px 5px;
 }
-.box-shadow-3{
+
+.box-shadow-3 {
   box-shadow: rgba(var(--bs-white-rgb), 0.1) 0px 1px 1px 0px inset, rgba(var(--bs-black-rgb), 0.25) 0px 50px 100px -20px, rgba(var(--bs-black-rgb), 0.3) 0px 30px 60px -30px;
 }
-.box-shadow-4{
+
+.box-shadow-4 {
   box-shadow: rgba(var(--bs-black-rgb), 0.25) 0px 50px 100px -20px, rgba(var(--bs-black-rgb), 0.3) 0px 30px 60px -30px;
 }
-.box-shadow-5{
+
+.box-shadow-5 {
   box-shadow: rgba(var(--bs-black-rgb), 0.45) 0px 25px 20px -20px;
 }

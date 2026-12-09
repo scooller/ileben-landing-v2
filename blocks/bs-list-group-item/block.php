@@ -41,8 +41,8 @@ function bootstrap_theme_render_bs_list_group_item_block($attributes, $content, 
     $rel = ($actionable && $openInNewTab) ? 'noopener noreferrer' : '';
     $target = ($actionable && $openInNewTab) ? '_blank' : '';
 
-    // Render inner content if present (hasContent)
-    if ($hasContent && !empty($block->inner_blocks)) {
+    // Render inner content if present
+    if (!empty($block->inner_blocks)) {
         $inner_html = '';
         foreach ($block->inner_blocks as $child) {
             $inner_html .= $child->render();
@@ -72,7 +72,7 @@ function bootstrap_theme_register_bs_list_group_item_block()
             'actionable' => array('type' => 'boolean', 'default' => false),
             'href' => array('type' => 'string', 'default' => '#'),
             'openInNewTab' => array('type' => 'boolean', 'default' => false),
-            'hasContent' => array('type' => 'boolean', 'default' => false),
+            'hasContent' => array('type' => 'boolean', 'default' => true),
             'className' => array('type' => 'string', 'default' => ''),
             // Animation attributes
             'animationType' => array('type' => 'string'),

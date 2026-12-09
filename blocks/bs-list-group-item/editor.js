@@ -49,7 +49,7 @@
             },
             hasContent: {
                 type: 'boolean',
-                default: false
+                default: true
             },
             // Animation attributes
             animationType: {
@@ -263,8 +263,8 @@
                             onChange: (value) => setAttributes({ openInNewTab: value })
                         }),
                         createElement(ToggleControl, {
-                            label: __('Complex Content', 'ileben-landing'),
-                            help: __('Enable rich content instead of simple text', 'ileben-landing'),
+                            label: __('Contenido con bloques', 'ileben-landing'),
+                            help: __('Permite insertar texto, encabezado e imagen dentro del ítem', 'ileben-landing'),
                             checked: attributes.hasContent,
                             onChange: (value) => setAttributes({ hasContent: value })
                         })
@@ -354,14 +354,11 @@
                     }, dataAttrs),
                     attributes.hasContent ?
                         createElement(InnerBlocks, {
-                            placeholder: __('Add list item content...', 'ileben-landing'),
+                            allowedBlocks: ['core/paragraph', 'core/heading', 'core/image'],
+                            placeholder: __('Agrega texto, encabezado o imagen...', 'ileben-landing'),
                             template: [
-                                ['core/heading', { 
-                                    content: __('List item heading', 'ileben-landing'),
-                                    level: 5
-                                }],
-                                ['core/paragraph', { 
-                                    content: __('Some additional content for this list item.', 'ileben-landing')
+                                ['core/paragraph', {
+                                    placeholder: __('Escribe texto o agrega encabezado/imagen...', 'ileben-landing')
                                 }]
                             ]
                         }) :
@@ -423,7 +420,85 @@
                         value: attributes.text
                     })
             );
-        }
+        },
+
+        deprecated: [
+            {
+                attributes: {
+                    text: { type: 'string', default: 'List item' },
+                    variant: { type: 'string', default: '' },
+                    active: { type: 'boolean', default: false },
+                    disabled: { type: 'boolean', default: false },
+                    actionable: { type: 'boolean', default: false },
+                    href: { type: 'string', default: '#' },
+                    openInNewTab: { type: 'boolean', default: false },
+                    hasContent: { type: 'boolean', default: false },
+                    animationType: { type: 'string' },
+                    animationTrigger: { type: 'string', default: 'on-scroll' },
+                    animationDuration: { type: 'number', default: 0.8 },
+                    animationScrollStart: { type: 'string', default: 'top 70%' },
+                    animationScrollEnd: { type: 'string', default: 'top 10%' },
+                    animationScrollMarkers: { type: 'boolean', default: false },
+                    animationDelay: { type: 'number', default: 0 },
+                    animationEase: { type: 'string' },
+                    animationRepeat: { type: 'number' },
+                    animationRepeatDelay: { type: 'number', default: 0 },
+                    animationYoyo: { type: 'boolean' },
+                    animationDistance: { type: 'string' },
+                    animationRotation: { type: 'number' },
+                    animationScale: { type: 'string' },
+                    animationParallaxSpeed: { type: 'number' },
+                    animationHoverEffect: { type: 'string' },
+                    animationMobileEnabled: { type: 'boolean' }
+                },
+                migrate: function(attributes) {
+                    return Object.assign({}, attributes, { hasContent: !!attributes.hasContent });
+                },
+                save: function(props) {
+                    const { attributes } = props;
+                    const blockProps = useBlockProps.save();
+                    const itemClasses = [
+                        'list-group-item',
+                        attributes.variant ? `list-group-item-${attributes.variant}` : '',
+                        attributes.active ? 'active' : '',
+                        attributes.disabled ? 'disabled' : '',
+                        attributes.actionable ? 'list-group-item-action' : ''
+                    ].filter(Boolean).join(' ');
+                    const TagName = attributes.actionable ? 'a' : 'li';
+                    const dataAttrs = {};
+                    if (attributes.animationType) {
+                        dataAttrs['data-animate-type'] = attributes.animationType;
+                        dataAttrs['data-animate-trigger'] = attributes.animationTrigger || 'on-scroll';
+                        dataAttrs['data-animate-duration'] = attributes.animationDuration || 0.6;
+                        dataAttrs['data-animate-delay'] = attributes.animationDelay || 0;
+                        dataAttrs['data-animate-ease'] = attributes.animationEase || 'power2.inOut';
+                        if (attributes.animationRepeat != null) dataAttrs['data-animate-repeat'] = attributes.animationRepeat;
+                        if (attributes.animationRepeatDelay != null) dataAttrs['data-animate-repeat-delay'] = attributes.animationRepeatDelay;
+                        if (attributes.animationYoyo) dataAttrs['data-animate-yoyo'] = 'true';
+                        if (attributes.animationDistance) dataAttrs['data-animate-distance'] = attributes.animationDistance;
+                        if (attributes.animationRotation != null) dataAttrs['data-animate-rotation'] = attributes.animationRotation;
+                        if (attributes.animationScale) dataAttrs['data-animate-scale'] = attributes.animationScale;
+                        if (attributes.animationParallaxSpeed != null) dataAttrs['data-animate-parallax-speed'] = attributes.animationParallaxSpeed;
+                        if (attributes.animationHoverEffect) dataAttrs['data-animate-hover-effect'] = attributes.animationHoverEffect;
+                        if (attributes.animationMobileEnabled != null) dataAttrs['data-animate-mobile'] = attributes.animationMobileEnabled ? '1' : '0';
+                    }
+                    return createElement(TagName,
+                        Object.assign({}, blockProps, {
+                            className: [blockProps.className, itemClasses].filter(Boolean).join(' '),
+                            href: attributes.actionable ? attributes.href : undefined,
+                            target: (attributes.actionable && attributes.openInNewTab) ? '_blank' : undefined,
+                            rel: (attributes.actionable && attributes.openInNewTab) ? 'noopener noreferrer' : undefined
+                        }, dataAttrs),
+                        attributes.hasContent ?
+                            createElement(InnerBlocks.Content) :
+                            createElement(RichText.Content, {
+                                tagName: 'span',
+                                value: attributes.text
+                            })
+                    );
+                }
+            }
+        ]
     });
 
 })(window.wp);

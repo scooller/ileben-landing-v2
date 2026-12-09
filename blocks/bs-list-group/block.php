@@ -17,6 +17,7 @@ function bootstrap_theme_render_bs_list_group_block($attributes, $content, $bloc
 {
     $flush = $attributes['flush'] ?? false;
     $border = $attributes['border'] ?? true;
+    $vertical_border = $attributes['verticalBorder'] ?? false;
     $numbered = $attributes['numbered'] ?? false;
     $horizontal = $attributes['horizontal'] ?? '';
 
@@ -29,6 +30,10 @@ function bootstrap_theme_render_bs_list_group_block($attributes, $content, $bloc
 
     if (!$border) {
         $classes[] = 'list-group-borderless';
+    }
+
+    if ($vertical_border) {
+        $classes[] = 'list-group-vertical-border';
     }
 
     if ($numbered) {
@@ -82,6 +87,10 @@ function bootstrap_theme_register_bs_list_group_block()
             'border' => array(
                 'type' => 'boolean',
                 'default' => true
+            ),
+            'verticalBorder' => array(
+                'type' => 'boolean',
+                'default' => false
             ),
             'numbered' => array(
                 'type' => 'boolean',

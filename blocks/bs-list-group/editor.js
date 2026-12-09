@@ -26,6 +26,10 @@
                 type: 'boolean',
                 default: true
             },
+            verticalBorder: {
+                type: 'boolean',
+                default: false
+            },
             horizontal: {
                 type: 'string',
                 default: ''
@@ -68,6 +72,7 @@
                 'list-group',
                 attributes.flush ? 'list-group-flush' : '',
                 attributes.border === false ? 'list-group-borderless' : '',
+                attributes.verticalBorder ? 'list-group-vertical-border' : '',
                 attributes.horizontal ? `list-group-${attributes.horizontal}` : '',
                 attributes.numbered ? 'list-group-numbered' : ''
             ].filter(Boolean).join(' ');
@@ -90,6 +95,12 @@
                             checked: attributes.border !== false,
                             onChange: (value) => setAttributes({ border: value })
                         }),
+                        createElement(ToggleControl, {
+                            label: __('Divisor vertical', 'ileben-landing'),
+                            help: __('Agrega la clase list-group-vertical-border (requiere Flush)', 'ileben-landing'),
+                            checked: !!attributes.verticalBorder,
+                            onChange: (value) => setAttributes({ verticalBorder: value })
+                        }),
                         createElement(SelectControl, {
                             __next40pxDefaultSize: true, label: __('Layout', 'ileben-landing'),
                             value: attributes.horizontal,
@@ -111,9 +122,9 @@
                     createElement(InnerBlocks, {
                         allowedBlocks: ['bootstrap-theme/bs-list-group-item'],
                         template: [
-                            ['bootstrap-theme/bs-list-group-item', { text: 'First item' }],
-                            ['bootstrap-theme/bs-list-group-item', { text: 'Second item' }],
-                            ['bootstrap-theme/bs-list-group-item', { text: 'Third item' }]
+                            ['bootstrap-theme/bs-list-group-item'],
+                            ['bootstrap-theme/bs-list-group-item'],
+                            ['bootstrap-theme/bs-list-group-item']
                         ],
                         placeholder: __('Add list group items...', 'ileben-landing')
                     })

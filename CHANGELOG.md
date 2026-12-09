@@ -4,6 +4,15 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-09
+
+### Added
+- **Bootstrap List Group (`bs-list-group`)**: Nuevo toggle "Divisor vertical" (`verticalBorder`) en el inspector para aplicar la clase `list-group-vertical-border`.
+- **Bootstrap List Group Item (`bs-list-group-item`)**: Habilitado `InnerBlocks` por defecto con `allowedBlocks` para texto (`core/paragraph`), encabezado (`core/heading`) e imagen (`core/image`), manteniendo retrocompatibilidad con ítems existentes vía `deprecated`.
+
+### Changed
+- **Utilities SCSS (`assets/scss/_utilities.scss`)**: Reemplazado `$widths` por bucle `@for` de `5%` a `100%` en incrementos de `5%` (`.w-md-5` .. `.w-md-100`).
+
 ## [0.2.3] - 2026-12-09
 
 ### Added
