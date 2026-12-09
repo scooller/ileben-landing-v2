@@ -170,26 +170,30 @@ function bootstrap_theme_render_bs_menu_block($attributes, $content, $block) {
 
         $item_class_str = implode(' ', array_unique($current_item_classes));
         $link_class_str = implode(' ', array_unique($current_link_classes));
+
+        $image_html = function_exists('ileben_get_menu_item_image_html') ? ileben_get_menu_item_image_html($item) : '';
+        if ($image_html !== '') {
+            $label_html = $image_html;
+        } else {
+            $icon_html = '';
+            if (!empty($icon)) {
+                $icon_class = strpos($icon, 'fa-') === 0 ? $icon : 'fa-' . $icon;
+                $icon_html = '<svg class="icon me-2"><use xlink:href="#' . esc_attr($icon_class) . '"></use></svg>';
+            }
+            $label_html = $icon_html . esc_html($title);
+        }
         ?>
 
         <?php if ($style === 'nav') : ?>
             <li class="<?php echo esc_attr($item_class_str); ?>">
                 <a href="<?php echo esc_url($url); ?>" class="<?php echo esc_attr($link_class_str); ?>">
-                    <?php if (!empty($icon)) : ?>
-                        <?php $icon_class = strpos($icon, 'fa-') === 0 ? $icon : 'fa-' . $icon; ?>
-                        <svg class="icon me-2"><use xlink:href="#<?php echo esc_attr($icon_class); ?>"></use></svg>
-                    <?php endif; ?>
-                    <?php echo esc_html($title); ?>
+                    <?php echo $label_html; ?>
                 </a>
             </li>
         <?php elseif ($style === 'list-group') : ?>
             <?php $all_classes = trim((!empty($item_class_str) ? $item_class_str . ' ' : '') . $link_class_str); ?>
             <a href="<?php echo esc_url($url); ?>" class="<?php echo esc_attr($all_classes); ?>">
-                <?php if (!empty($icon)) : ?>
-                    <?php $icon_class = strpos($icon, 'fa-') === 0 ? $icon : 'fa-' . $icon; ?>
-                    <svg class="icon me-2"><use xlink:href="#<?php echo esc_attr($icon_class); ?>"></use></svg>
-                <?php endif; ?>
-                <?php echo esc_html($title); ?>
+                <?php echo $label_html; ?>
             </a>
 
             <?php if ($dividers && $item !== end($menu_items)) : ?>
@@ -197,11 +201,7 @@ function bootstrap_theme_render_bs_menu_block($attributes, $content, $block) {
             <?php endif; ?>
         <?php else : ?>
             <a href="<?php echo esc_url($url); ?>" class="<?php echo esc_attr($link_class_str); ?>">
-                <?php if (!empty($icon)) : ?>
-                    <?php $icon_class = strpos($icon, 'fa-') === 0 ? $icon : 'fa-' . $icon; ?>
-                    <svg class="icon me-2"><use xlink:href="#<?php echo esc_attr($icon_class); ?>"></use></svg>
-                <?php endif; ?>
-                <?php echo esc_html($title); ?>
+                <?php echo $label_html; ?>
             </a>
         <?php endif; ?>
     <?php endforeach; ?>

@@ -1,0 +1,76 @@
+{
+    "key": "group_menu_item_image",
+    "title": "Ítem de Menú - Imagen",
+    "fields": [
+        {
+            "key": "field_menu_item_image",
+            "label": "Imagen",
+            "name": "menu_item_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Si seleccionas una imagen, reemplazará el texto del enlace (el título del ítem se usa como atributo alt).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_menu_item_image_class",
+            "label": "Clase CSS de la imagen",
+            "name": "menu_item_image_class",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Clases CSS opcionales para el tag <img> (ej: logo).",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_menu_item_image",
+                        "operator": "!=empty"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "logo",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "nav_menu_item",
+                "operator": "==",
+                "value": "all"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Permite mostrar una imagen de la biblioteca de medios en lugar del texto en ítems de menú.",
+    "show_in_rest": 0
+}

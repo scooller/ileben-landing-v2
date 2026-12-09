@@ -5,6 +5,28 @@
  * @package Bootstrap_Theme
  */
 
+if (!function_exists('ileben_get_menu_item_image_html')) {
+    /**
+     * Devuelve el tag <img> si el ítem de menú tiene una imagen ACF configurada.
+     */
+    function ileben_get_menu_item_image_html($item) {
+        if (!function_exists('get_field') || empty($item->ID)) {
+            return '';
+        }
+
+        $image_url = (string) get_field('menu_item_image', $item->ID);
+        if ($image_url === '') {
+            return '';
+        }
+
+        $img_class  = trim((string) get_field('menu_item_image_class', $item->ID));
+        $class_attr = $img_class !== '' ? ' class="' . esc_attr($img_class) . '"' : '';
+        $alt_attr   = ' alt="' . esc_attr(wp_strip_all_tags($item->title ?? '')) . '"';
+
+        return '<img src="' . esc_url($image_url) . '"' . $class_attr . $alt_attr . '>';
+    }
+}
+
 if (!class_exists('WP_Bootstrap_Navwalker')) {
     
     class WP_Bootstrap_Navwalker extends Walker_Nav_Menu {
@@ -94,11 +116,16 @@ if (!class_exists('WP_Bootstrap_Navwalker')) {
             $link_class = ' class="' . implode(' ', array_unique($link_classes)) . '"';
             $item_output = isset($args->before) ? $args->before : '';
             $item_output .= '<a' . $attributes . $link_class . '>';
-            if ($icon) {
-                $icon_class = strpos($icon, 'fa-') === 0 ? $icon : 'fa-' . $icon;
-                $item_output .= '<i class="fas ' . esc_attr($icon_class) . ' me-1"></i>';
+            $image_html = ileben_get_menu_item_image_html($item);
+            if ($image_html !== '') {
+                $item_output .= (isset($args->link_before) ? $args->link_before : '') . $image_html . (isset($args->link_after) ? $args->link_after : '');
+            } else {
+                if ($icon) {
+                    $icon_class = strpos($icon, 'fa-') === 0 ? $icon : 'fa-' . $icon;
+                    $item_output .= '<i class="fas ' . esc_attr($icon_class) . ' me-1"></i>';
+                }
+                $item_output .= (isset($args->link_before) ? $args->link_before : '') . apply_filters('the_title', $item->title, $item->ID) . (isset($args->link_after) ? $args->link_after : '');
             }
-            $item_output .= (isset($args->link_before) ? $args->link_before : '') . apply_filters('the_title', $item->title, $item->ID) . (isset($args->link_after) ? $args->link_after : '');
             $item_output .= '</a>';
             $item_output .= isset($args->after) ? $args->after : '';
             

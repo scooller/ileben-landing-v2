@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-09
+
+### Added
+- **Menús con Imagen (ACF)**: Nuevo grupo de campos ACF (`acf-json/group_menu_item_image.json`) para ítems de menú (`nav_menu_item`) con selector de imagen desde la Biblioteca de Medios y clase CSS opcional (vacía por defecto). Al seleccionar imagen, reemplaza el texto del enlace usando el título como `alt` tanto en `WP_Bootstrap_Navwalker` como en el bloque `bs-menu`.
+
 ## [0.2.2] - 2026-12-09
 
 ### Changed
