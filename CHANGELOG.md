@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-09
+
+### Fixed
+- **List Group Vertical Border (`assets/scss/_components.scss`)**: Cambiado `background-color` de `rgba(var(--bs-white-rgb), .1)` a `var(--bs-border-color)` para que el divisor vertical sea visible tanto en modo claro como oscuro.
+
 ## [0.2.5] - 2026-12-09
 
 ### Fixed

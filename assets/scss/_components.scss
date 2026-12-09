@@ -312,7 +312,7 @@ body.glass-active[data-bs-theme="dark"] {
       content: '';
       display: block;
       height: 100%;
-      background-color: rgba(var(--bs-white-rgb), .1);
+      background-color: var(--bs-border-color);
       width: 1px;
       right: 0;
       top: 0;
