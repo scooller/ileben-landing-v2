@@ -52,6 +52,32 @@ add_filter('acf/load_field/name=planta_bano', function ($field) {
 });
 
 /**
+ * Si el plugin API Leben (ileben_api) está activo, desactivar el tab "API iLeben"
+ * y sus campos/hooks en Opciones del Tema, ya que el plugin gestiona la API.
+ */
+if (function_exists('ileben_is_api_plugin_active') && ileben_is_api_plugin_active()) {
+    add_filter('acf/prepare_field', function ($field) {
+        static $api_field_keys = [
+            'tab_api',
+            'field_api_url',
+            'field_api_token',
+            'field_api_timeout',
+            'field_api_proyecto_actual',
+            'field_api_cotiza_url',
+            'field_api_sync_plugin',
+        ];
+
+        if (isset($field['key']) && in_array($field['key'], $api_field_keys, true)) {
+            return false;
+        }
+
+        return $field;
+    });
+
+    return;
+}
+
+/**
  * Populate Proyecto Actual choices from cached API data
  * IMPORTANTE: Solo lee del transient, NUNCA llama get_field() ni hace HTTP.
  * Llamar get_field('api_proyecto_actual') aquí causa recursión infinita.

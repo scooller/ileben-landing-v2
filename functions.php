@@ -52,6 +52,14 @@ function ileben_init_constants()
 }
 add_action('after_setup_theme', 'ileben_init_constants', 1);
 
+/**
+ * Check if the API Leben (ileben_api) plugin is active.
+ */
+function ileben_is_api_plugin_active()
+{
+    return defined('ILEBEN_API_VERSION') || class_exists('Ileben_Api_Plugin') || class_exists('Ileben_Api_Client');
+}
+
 $theme_includes = [
     '/inc/cache-optimization.php', // Load caching first to benefit all modules
     '/inc/setup.php',

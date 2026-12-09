@@ -87,16 +87,15 @@ function ileben_get_plantas_data($options = array()) {
     $button_label          = isset($options['button_label']) && $options['button_label'] !== '' ? $options['button_label'] : __('Cotizar', 'ileben-landing');
     $disabled_button_label = isset($options['disabled_button_label']) && $options['disabled_button_label'] !== '' ? $options['disabled_button_label'] : __('No disponible', 'ileben-landing');
 
-    $global_cotiza_url = function_exists('get_field') ? (string) get_field('api_cotiza_url', 'option') : '';
-    if (empty($global_cotiza_url)) {
-        $global_cotiza_url = (string) get_option('options_api_cotiza_url', '');
+    $plugin_settings = get_option('ileben_api_settings', []);
+    $plugin_cotiza   = !empty($plugin_settings['cotiza_url']) ? (string) $plugin_settings['cotiza_url'] : '';
+    $theme_cotiza    = function_exists('get_field') ? (string) get_field('api_cotiza_url', 'option') : '';
+    if ($theme_cotiza === '') {
+        $theme_cotiza = (string) get_option('options_api_cotiza_url', '');
     }
-    if (empty($global_cotiza_url)) {
-        $plugin_settings = get_option('ileben_api_settings', []);
-        if (!empty($plugin_settings['cotiza_url'])) {
-            $global_cotiza_url = (string) $plugin_settings['cotiza_url'];
-        }
-    }
+    $global_cotiza_url = (function_exists('ileben_is_api_plugin_active') && ileben_is_api_plugin_active())
+        ? ($plugin_cotiza !== '' ? $plugin_cotiza : $theme_cotiza)
+        : ($theme_cotiza !== '' ? $theme_cotiza : $plugin_cotiza);
 
     // 1. Intentar CPT 'plantas'
     $args = array(

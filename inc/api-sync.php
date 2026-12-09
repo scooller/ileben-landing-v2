@@ -13,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Si el plugin API Leben (ileben_api) está activo, el plugin gestiona la API.
+if (function_exists('ileben_is_api_plugin_active') && ileben_is_api_plugin_active()) {
+    return;
+}
+
 /**
  * Devuelve la configuración de API desde las opciones del tema (ACF).
  *

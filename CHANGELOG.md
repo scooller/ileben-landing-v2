@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
+### Changed
+- **API iLeben (`ileben_api`)**: Cuando el plugin **API Leben** (`ileben-api` / `ileben_api`) está activo, se desactiva automáticamente el tab **API iLeben** y todos sus campos y hooks de sincronización en Opciones del Tema (`functions.php`, `inc/acf-hooks.php`, `inc/api-sync.php`), y `ileben_get_plantas_data()` prioriza `cotiza_url` desde la configuración del plugin (`ileben_api_settings`).
+
 ## [0.2.1] - 2026-12-07
 
 ### Fixed
