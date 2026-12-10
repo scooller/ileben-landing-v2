@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
+### Added
+- **CF7 `[selectx]` / `[selectx*]` (`inc/cf7.php`)**: Portado form-tag custom con soporte de atributos `data-*` en `<select>` (`data-key:val`) y en cada `<option>` (`"Valor::data-key=val"`), clase Bootstrap `.form-select`, `first_as_label`, `include_blank`, `multiple` y validación SWV (`wpcf7_swv_create_schema`) + fallback clásico (`wpcf7_validate_selectx*`).
+
 ## [0.3.0] - 2026-12-10
 
 ### Added

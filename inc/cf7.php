@@ -155,7 +155,7 @@ function ileben_cf7_bootstrap_classes($tag)
     }
 
     // Selects
-    if ($basetype === 'select') {
+    if (in_array($basetype, ['select', 'selectx'], true)) {
         $add_class('form-select');
     }
 
@@ -591,3 +591,136 @@ function ileben_process_input_group_match($matches, $extract_element, $type)
   </div>';
     }
 }
+
+/**
+ * Custom CF7 form tags [selectx] and [selectx*] supporting data-* attributes
+ * on both <select> (data-key:value) and <option> ("Value::data-key=val").
+ */
+add_action('wpcf7_init', function () {
+    if (!function_exists('wpcf7_add_form_tag')) {
+        return;
+    }
+    wpcf7_add_form_tag(
+        ['selectx', 'selectx*'],
+        'ileben_cf7_selectx_tag_handler',
+        ['name-attr' => true, 'selectable-values' => true]
+    );
+});
+
+function ileben_cf7_selectx_tag_handler($tag)
+{
+    if (empty($tag->name)) {
+        return '';
+    }
+
+    $validation_error = wpcf7_get_validation_error($tag->name);
+    $class = wpcf7_form_controls_class($tag->type) . ' form-select' . ($validation_error ? ' wpcf7-not-valid' : '');
+
+    $atts = [
+        'class' => $tag->get_class_option($class),
+        'id'    => $tag->get_id_option(),
+        'name'  => $tag->name . ($tag->has_option('multiple') ? '[]' : ''),
+    ];
+
+    if ($tag->is_required()) {
+        $atts['aria-required'] = 'true';
+    }
+    if ($validation_error) {
+        $atts['aria-invalid'] = 'true';
+    }
+    if ($tag->has_option('multiple')) {
+        $atts['multiple'] = 'multiple';
+    }
+
+    foreach ($tag->options as $option) {
+        if (preg_match('/^data-([a-zA-Z0-9_\-]+):(.+)$/', $option, $m)) {
+            $atts['data-' . $m[1]] = trim($m[2]);
+        } elseif ($option === 'disabled') {
+            $atts['disabled'] = 'disabled';
+        }
+    }
+
+    $html_options = '';
+    if ($tag->has_option('include_blank')) {
+        $html_options .= '<option value="">---</option>';
+    }
+
+    $first_as_label = $tag->has_option('first_as_label');
+    $posted_raw = isset($_POST[$tag->name]) ? wp_unslash($_POST[$tag->name]) : '';
+    $posted_values = is_array($posted_raw) ? array_map('strval', $posted_raw) : [(string) $posted_raw];
+
+    foreach ((array) $tag->values as $index => $raw_value) {
+        $opt_atts = [];
+        $option_text = isset($tag->labels[$index]) ? $tag->labels[$index] : $raw_value;
+        $option_value = $raw_value;
+
+        if (strpos($raw_value, '::') !== false) {
+            list($clean_val, $extra_data) = explode('::', $raw_value, 2);
+            $option_value = trim($clean_val);
+            $option_text  = trim($clean_val);
+            if (preg_match_all('/(data-[a-zA-Z0-9_\-]+)=["\']?([^"\']+)["\']?/', $extra_data, $m, PREG_SET_ORDER)) {
+                foreach ($m as $match) {
+                    $opt_atts[$match[1]] = trim($match[2]);
+                }
+            }
+        }
+
+        if ($index === 0 && $first_as_label) {
+            $opt_atts['value'] = '';
+            $opt_atts['disabled'] = 'disabled';
+            $opt_atts['selected'] = 'selected';
+        } else {
+            $opt_atts['value'] = $option_value;
+            if ($posted_raw !== '' && in_array((string) $option_value, $posted_values, true)) {
+                $opt_atts['selected'] = 'selected';
+            }
+        }
+
+        $opt_atts_str = '';
+        foreach ($opt_atts as $k => $v) {
+            $opt_atts_str .= sprintf(' %s="%s"', esc_attr($k), esc_attr($v));
+        }
+        $html_options .= sprintf('<option%s>%s</option>', $opt_atts_str, esc_html($option_text));
+    }
+
+    $select_atts = '';
+    foreach ($atts as $k => $v) {
+        if ($v !== '' && $v !== null) {
+            $select_atts .= sprintf(' %s="%s"', esc_attr($k), esc_attr($v));
+        }
+    }
+
+    return sprintf(
+        '<span class="wpcf7-form-control-wrap" data-name="%1$s"><select%2$s>%3$s</select>%4$s</span>',
+        esc_attr($tag->name),
+        $select_atts,
+        $html_options,
+        $validation_error
+    );
+}
+
+// SWV validation (CF7 5.7+) and classic fallback for [selectx*]
+add_action('wpcf7_swv_create_schema', function ($schema, $contact_form) {
+    $tags = $contact_form->scan_form_tags(['type' => ['selectx*']]);
+    foreach ($tags as $tag) {
+        if (function_exists('wpcf7_swv_create_rule')) {
+            $schema->add_rule(
+                wpcf7_swv_create_rule('required', [
+                    'field' => $tag->name,
+                    'error' => $contact_form->filter_message(__('Por favor completa este campo.', 'ileben-landing')),
+                ])
+            );
+        }
+    }
+}, 10, 2);
+
+add_filter('wpcf7_validate_selectx*', function ($result, $tag) {
+    $tag = new WPCF7_FormTag($tag);
+    $name = $tag->name;
+    $raw = isset($_POST[$name]) ? wp_unslash($_POST[$name]) : '';
+    $is_empty = is_array($raw) ? empty(array_filter($raw, static fn($v) => trim((string) $v) !== '')) : trim((string) $raw) === '';
+    if ($tag->is_required() && $is_empty) {
+        $result->invalidate($tag, wpcf7_get_message('invalid_required'));
+    }
+    return $result;
+}, 10, 2);
