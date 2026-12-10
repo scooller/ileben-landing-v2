@@ -630,3 +630,60 @@
         margin-left: auto;
     }
 }
+
+/* Latest Posts Block (bs-latest-posts) */
+.bs-latest-posts {
+    .bs-latest-posts-swiper {
+        -webkit-mask-image: none;
+        mask-image: none;
+        overscroll-behavior-x: contain;
+    }
+
+    .bs-latest-posts-media img {
+        @media (prefers-reduced-motion: no-preference) {
+            transition: transform 0.35s ease;
+        }
+    }
+
+    .card:hover .bs-latest-posts-media img {
+        @media (prefers-reduced-motion: no-preference) {
+            transform: scale(1.03);
+        }
+    }
+
+    .bs-latest-posts-slider {
+        .swiper-button-prev,
+        .swiper-button-next {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 0;
+            border-radius: 50%;
+            background-color: rgba(var(--bs-secondary-rgb), 0.35);
+            color: #fff;
+            touch-action: manipulation;
+            --swiper-navigation-size: 1rem;
+
+            &:hover {
+                background-color: rgba(var(--bs-secondary-rgb), 0.55);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--bs-primary);
+                outline-offset: 2px;
+            }
+        }
+
+        .swiper-button-prev {
+            left: var(--swiper-navigation-sides-offset, -3rem);
+        }
+
+        .swiper-button-next {
+            right: var(--swiper-navigation-sides-offset, -3rem);
+        }
+
+        .swiper-pagination {
+            position: relative;
+            margin-top: 1rem;
+        }
+    }
+}

@@ -119,7 +119,8 @@ function bootstrap_theme_block_editor_assets()
         'bs-construction-progress-v2',
         'bs-construction-stage',
         'bs-counter-card',
-        'bs-card-group'
+        'bs-card-group',
+        'bs-latest-posts'
     ];
 
     // Add WooCommerce blocks only if WooCommerce is active
@@ -179,6 +180,14 @@ function bootstrap_theme_block_editor_assets()
                     'dorms' => $build_choices('dormitorios'),
                     'banos' => $build_choices('banos'),
                 ]) . ';', 'before');
+            }
+
+            if ($block_name === 'bs-latest-posts' && function_exists('bootstrap_theme_get_latest_posts_editor_data')) {
+                wp_add_inline_script(
+                    $handle,
+                    'window.BOOTSTRAP_THEME_LATEST_POSTS = ' . wp_json_encode(bootstrap_theme_get_latest_posts_editor_data()) . ';',
+                    'before'
+                );
             }
         }
     }

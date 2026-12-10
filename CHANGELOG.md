@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- **Últimas Entradas (`bs-latest-posts`)**: Nuevo bloque Gutenberg independiente para mostrar las últimas `X` entradas con selección de `post_type`, filtro multi-categoría/taxonomía, ordenamiento (`date`, `title`, `menu_order`), cambio automático de grilla Bootstrap (`row-cols-*`) a carousel Swiper cuando las entradas superan las columnas de desktop, proporción de imagen Bootstrap configurable (`ratio`), recorte de extracto/contenido por palabras (`wp_trim_words`), enlace opcional en imagen y título, y filtros instantáneos en frontend por categoría y orden (`blocks/bs-latest-posts/`, `tests/bs-latest-posts.php`).
+
 ## [0.2.7] - 2026-12-10
 
 ### Changed

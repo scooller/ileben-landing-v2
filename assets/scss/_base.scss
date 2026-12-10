@@ -86,3 +86,11 @@ figure {
   --bs-theme-bg: var(--bs-white);
   --bs-theme-bg-rgb: var(--bs-white-rgb);
 }
+
+/* RESET */
+
+.wp-block-cover .wp-block-cover__inner-container,
+.wp-block-cover-image .wp-block-cover__inner-container {
+  position: static !important;
+  z-index: 1;
+}

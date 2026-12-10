@@ -50,6 +50,11 @@ async function init() {
     initSliders();
     initPlantasSlider();
     initPlantasFilter();
+    if (document.querySelector('.bs-latest-posts')) {
+      import('../../blocks/bs-latest-posts/latest-posts').then(({ initLatestPosts }) => {
+        initLatestPosts();
+      });
+    }
     initRutValidation();
     applyBootstrapClasses();
     initRouter();
