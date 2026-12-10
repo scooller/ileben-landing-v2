@@ -1,13 +1,14 @@
 /**
- * Parallax Styles — Layered GSAP ScrollTrigger
+ * Parallax Styles — CSS Scroll-Driven Animations (with JS fallback)
  * Background layer moves at different speed than content layer.
  */
 
-/* Container — clips overflow, establishes positioning context */
+/* Container — clips overflow without creating a scroll container (overflow: clip) */
 .bs-parallax-container,
 [data-parallax="true"] {
     position: relative;
     overflow: hidden;
+    overflow: clip;
 }
 
 /* Background layer — oversized top/bottom for parallax movement room */
@@ -55,6 +56,67 @@
 [data-parallax-content="true"] {
     position: relative;
     z-index: 2;
+}
+
+/* Native CSS Scroll-Driven Animations (desktop + reduced-motion safe) */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes bs-parallax-bg-move {
+            from {
+                transform: translateY(clamp(-14%, calc(-14% * var(--parallax-speed, 0.5)), 0%));
+            }
+            to {
+                transform: translateY(clamp(0%, calc(14% * var(--parallax-speed, 0.5)), 14%));
+            }
+        }
+
+        @keyframes bs-parallax-content-move {
+            from {
+                transform: translateY(clamp(-15%, calc(-10% * var(--parallax-speed, 0.5)), 0%));
+            }
+            to {
+                transform: translateY(clamp(0%, calc(10% * var(--parallax-speed, 0.5)), 15%));
+            }
+        }
+
+        @keyframes bs-parallax-blur {
+            0%,
+            100% {
+                filter: blur(8px);
+            }
+            50% {
+                filter: blur(0px);
+            }
+        }
+
+        [data-parallax="true"] {
+            view-timeline: --bs-parallax-view block;
+        }
+
+        [data-parallax="true"] > [data-parallax-bg="true"] {
+            animation: bs-parallax-bg-move linear both;
+            animation-timeline: --bs-parallax-view;
+            animation-range: cover;
+        }
+
+        [data-parallax="true"][data-parallax-blur="true"] > [data-parallax-bg="true"] {
+            animation:
+                bs-parallax-bg-move linear both,
+                bs-parallax-blur linear both;
+            animation-timeline: --bs-parallax-view;
+            animation-range: cover;
+        }
+
+        [data-parallax="true"][data-parallax-blur="true"] .bs-parallax-image.has-blur {
+            filter: none;
+        }
+
+        [data-parallax="true"] > [data-parallax-content-move="true"] {
+            animation: bs-parallax-content-move linear both;
+            animation-timeline: --bs-parallax-view;
+            animation-range: cover;
+        }
+    }
 }
 
 /* Optimize for mobile */

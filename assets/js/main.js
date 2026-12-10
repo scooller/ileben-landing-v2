@@ -57,8 +57,11 @@ async function init() {
     // Defer analytics signaling to idle/after load
     deferAnalytics();
 
-    // Load parallax module only when GSAP core + ScrollTrigger are enabled
-    if (gsapEnabled && scrollTriggerEnabled && document.querySelector('[data-parallax="true"]')) {
+    // Load parallax JS fallback only when CSS Scroll-Driven Animations are unsupported
+    const supportsScrollDriven =
+      typeof CSS !== 'undefined' &&
+      CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+    if (!supportsScrollDriven && document.querySelector('[data-parallax="true"]')) {
       import('./parallax');
     }
 

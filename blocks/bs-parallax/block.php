@@ -57,8 +57,11 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
         $classes[] = $attributes['className'];
     }
 
-    // Build inline height style
+    // Build inline height style and CSS speed custom property for scroll-driven animations
     $container_style = 'height:' . esc_attr($min_height) . 'dvh;';
+    if ($enable_parallax) {
+        $container_style .= '--parallax-speed:' . esc_attr((string) floatval($parallax_speed)) . ';';
+    }
 
     // Background image inline style
     $bg_image_style = 'background-image:url(\'' . esc_url($bg_image_url) . '\');background-size:' . esc_attr($bg_size) . ';background-position:' . esc_attr($bg_position) . ';background-repeat:no-repeat;';

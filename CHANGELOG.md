@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-10
+
+### Changed
+- **Bootstrap Parallax (`bs-parallax`)**: Migrado a CSS Scroll-Driven Animations nativo (`view-timeline`, `animation-timeline`, `animation-range`) en `assets/scss/_parallax.scss` con `overflow: clip`, `@supports ((animation-timeline: view()) and (animation-range: entry))`, `@media (prefers-reduced-motion: no-preference)` y custom property `--parallax-speed` en `blocks/bs-parallax/block.php`.
+- **Parallax Fallback (`assets/js/parallax.js`, `assets/js/main.js`)**: Eliminada la dependencia de GSAP ScrollTrigger para parallax; `main.js` carga `parallax.js` solo cuando el navegador no soporta CSS Scroll-Driven Animations, usando un fallback ligero basado en `IntersectionObserver` + scroll pasivo.
+
 ## [0.2.6] - 2026-12-09
 
 ### Fixed
