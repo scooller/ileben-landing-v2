@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-10
+
+### Changed
+- **CF7 (`inc/cf7.php`)**: Desactivada la inserción automática de `<p>` y `<br>` en Contact Form 7 mediante `wpcf7_autop_or_not` (`__return_false`).
+
 ## [0.3.1] - 2026-12-10
 
 ### Added
