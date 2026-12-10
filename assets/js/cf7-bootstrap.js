@@ -491,9 +491,101 @@ function initCf7Multistep() {
     });
 }
 
+function initCf7DependentSelects() {
+    document.querySelectorAll('.wpcf7-form').forEach((form) => {
+        // 1. Range -> Comuna (select[data-rango])
+        form.querySelectorAll('select[data-rango]').forEach((child) => {
+            if (child.dataset.cf7DepInit === 'true') return;
+            child.dataset.cf7DepInit = 'true';
+
+            const parentName = child.dataset.rango;
+            const parent = form.querySelector(`select[name="${parentName}"]`)
+                || (parentName === 'rango-renta' ? form.querySelector('select[name="rango"]') : null);
+            if (!parent) return;
+
+            const allOpts = Array.from(child.options);
+            const firstOpt = allOpts[0] || null;
+            const realOpts = allOpts.slice(1);
+
+            const syncFromRange = () => {
+                const val = parent.value;
+                if (!val) {
+                    child.replaceChildren(...(firstOpt ? [firstOpt] : []));
+                    child.value = '';
+                    child.dispatchEvent(new Event('change', { bubbles: true }));
+                    return;
+                }
+
+                const selectedOpt = parent.options[parent.selectedIndex];
+                const allowedRaw = selectedOpt ? (selectedOpt.getAttribute('data-comuna') || '') : '';
+                let visibleOpts = realOpts;
+
+                if (allowedRaw) {
+                    const allowed = allowedRaw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+                    visibleOpts = realOpts.filter((opt) => {
+                        const txt = (opt.textContent || '').toLowerCase();
+                        const optVal = (opt.value || '').toLowerCase();
+                        return allowed.some((p) => txt.includes(p) || optVal.includes(p));
+                    });
+                }
+
+                child.replaceChildren(...(firstOpt ? [firstOpt, ...visibleOpts] : visibleOpts));
+                child.value = '';
+                child.dispatchEvent(new Event('change', { bubbles: true }));
+            };
+
+            if (!parent.value) {
+                child.replaceChildren(...(firstOpt ? [firstOpt] : []));
+            }
+            parent.addEventListener('change', syncFromRange);
+        });
+
+        // 2. Comuna -> Proyecto (select[data-select])
+        form.querySelectorAll('select[data-select]').forEach((child) => {
+            if (child.dataset.cf7DepInit === 'true') return;
+            child.dataset.cf7DepInit = 'true';
+
+            const parentName = child.dataset.select;
+            const parent = form.querySelector(`select[name="${parentName}"]`);
+            if (!parent) return;
+
+            const allOpts = Array.from(child.options);
+            const firstOpt = allOpts[0] || null;
+            const realOpts = allOpts.slice(1);
+
+            const syncFromParent = () => {
+                const val = (parent.value || '').trim().toLowerCase();
+                if (!val) {
+                    child.replaceChildren(...(firstOpt ? [firstOpt] : []));
+                    child.value = '';
+                    child.disabled = true;
+                    return;
+                }
+
+                const matched = realOpts.filter((opt) => {
+                    const attr = (opt.getAttribute('data-comuna') || '').trim().toLowerCase();
+                    if (!attr) return false;
+                    return attr.split(',').map((s) => s.trim()).includes(val);
+                });
+
+                child.disabled = false;
+                child.replaceChildren(...(firstOpt ? [firstOpt, ...matched] : matched));
+                child.value = matched.length > 0 ? matched[0].value : '';
+            };
+
+            if (!parent.value) {
+                child.replaceChildren(...(firstOpt ? [firstOpt] : []));
+                child.disabled = true;
+            }
+            parent.addEventListener('change', syncFromParent);
+        });
+    });
+}
+
 function applyCf7Enhancements() {
     applyBootstrapClasses();
     initCf7Multistep();
+    initCf7DependentSelects();
 }
 
 function setCf7SubmitDisabled(target, disabled) {
