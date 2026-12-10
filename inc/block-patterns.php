@@ -50,17 +50,12 @@ function ileben_get_block_patterns()
         ],
         'ileben/page-hero' => [
             'title'       => __('Página con Hero', 'ileben-landing'),
-            'description' => __('Cabecera destacada de ancho completo seguida de contenido en container.', 'ileben-landing'),
+            'description' => __('Cabecera Hero con imagen destacada y título centrado seguida de contenido en container.', 'ileben-landing'),
             'categories'  => ['ileben-layouts'],
             'blockTypes'  => ['core/post-content'],
             'postTypes'   => ['page'],
             'content'     => implode("\n", [
-                '<!-- wp:bootstrap-theme/bs-container {"fluid":true,"padding":"py-5","backgroundColor":"bg-light"} -->',
-                '<!-- wp:bootstrap-theme/bs-container -->',
-                '<!-- wp:post-title {"level":1,"className":"mb-4"} /-->',
-                '<!-- wp:post-featured-image {"className":"rounded overflow-hidden"} /-->',
-                '<!-- /wp:bootstrap-theme/bs-container -->',
-                '<!-- /wp:bootstrap-theme/bs-container -->',
+                '<!-- wp:bootstrap-theme/bs-hero {"containerType":"container-fluid","height":"420px","titleSize":"l"} /-->',
                 '<!-- wp:bootstrap-theme/bs-container {"padding":"py-5"} -->',
                 '<!-- wp:paragraph {"placeholder":"' . esc_attr__('Escribe el contenido principal aquí...', 'ileben-landing') . '"} -->',
                 '<p></p>',
@@ -150,3 +145,26 @@ function ileben_default_post_block_template($args, $post_type)
     return $args;
 }
 add_filter('register_post_type_args', 'ileben_default_post_block_template', 10, 2);
+
+/**
+ * Add Bootstrap object-fit-cover and h-100 classes to <img> inside core/post-featured-image.
+ *
+ * @param string $block_content
+ * @return string
+ */
+function ileben_post_featured_image_classes($block_content)
+{
+    if (!$block_content || !class_exists('WP_HTML_Tag_Processor')) {
+        return $block_content;
+    }
+
+    $tags = new WP_HTML_Tag_Processor($block_content);
+    if ($tags->next_tag('IMG')) {
+        $tags->add_class('object-fit-cover');
+        $tags->add_class('h-100');
+        return $tags->get_updated_html();
+    }
+
+    return $block_content;
+}
+add_filter('render_block_core/post-featured-image', 'ileben_post_featured_image_classes');

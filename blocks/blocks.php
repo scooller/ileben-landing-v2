@@ -84,6 +84,7 @@ function bootstrap_theme_block_editor_assets()
         'bs-fa-icon',
         'bs-gallery',
         'bs-gallery-slider',
+        'bs-hero',
         'bs-list-group',
         'bs-list-group-item',
         'bs-menu',

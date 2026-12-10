@@ -18,6 +18,34 @@ function register_block_pattern($name, $properties) {
     $GLOBALS['registered_patterns'][$name] = $properties;
 }
 
+if (!class_exists('WP_HTML_Tag_Processor')) {
+    class WP_HTML_Tag_Processor {
+        private string $html;
+        private bool $matched = false;
+        private array $classes = [];
+
+        public function __construct($html) {
+            $this->html = (string) $html;
+        }
+        public function next_tag($tag) {
+            $this->matched = stripos($this->html, '<' . $tag) !== false;
+            return $this->matched;
+        }
+        public function add_class($class) {
+            if ($this->matched) {
+                $this->classes[] = $class;
+            }
+        }
+        public function get_updated_html() {
+            if (!$this->matched || empty($this->classes)) {
+                return $this->html;
+            }
+            $extra = implode(' ', $this->classes);
+            return preg_replace('/(<img\b[^>]*class="[^"]*)(")/i', '$1 ' . $extra . '$2', $this->html, 1);
+        }
+    }
+}
+
 require __DIR__ . '/../inc/block-patterns.php';
 
 ileben_register_block_patterns();
@@ -69,6 +97,13 @@ if (isset($page_args['template'])) {
 $custom_args = ileben_default_post_block_template(['template' => [['core/paragraph']]], 'post');
 if ($custom_args['template'] !== [['core/paragraph']]) {
     throw new RuntimeException('Existing post template must not be overwritten.');
+}
+
+// 4. Featured image block adds object-fit-cover and h-100 to inner <img>
+$html = '<figure class="wp-block-post-featured-image"><img src="a.jpg" class="attachment-post-thumbnail" alt=""></figure>';
+$filtered = ileben_post_featured_image_classes($html);
+if (strpos($filtered, 'object-fit-cover') === false || strpos($filtered, 'h-100') === false) {
+    throw new RuntimeException('Featured image <img> must receive object-fit-cover and h-100 classes.');
 }
 
 echo "All block-patterns tests passed successfully.\n";

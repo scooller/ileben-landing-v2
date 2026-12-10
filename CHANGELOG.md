@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
+### Added
+- **Bootstrap Hero (`blocks/bs-hero/`)**: Nuevo bloque Gutenberg dinámico con selector de contenedor (`container` / `container-fluid`), imagen destacada automática con fallback manual, `object-fit` (`cover`, `contain`, `fill`), `object-position` (9 posiciones), altura mínima libre CSS, overlay configurable (color y opacidad), título automático u override con tamaños `s`/`m`/`l`/`xl` (`h3`, `h1`, `display-5`, `display-3`), clase de color aplicada directo al heading (`text-white`/`text-dark`), alineación horizontal/vertical y soporte `InnerBlocks` (`blocks/bs-hero/block.php`, `blocks/bs-hero/editor.js`, `tests/bs-hero.php`).
+- **Imagen destacada (`core/post-featured-image`)**: Filtro `render_block_core/post-featured-image` con `WP_HTML_Tag_Processor` para agregar `object-fit-cover h-100` al `<img>` interno del `<figure>`.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added

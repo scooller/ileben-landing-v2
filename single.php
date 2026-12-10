@@ -13,7 +13,7 @@ get_header();
     <?php
     while (have_posts()) :
         the_post();
-        if (has_block('bootstrap-theme/bs-container')) :
+        if (has_block('bootstrap-theme/bs-container') || has_block('bootstrap-theme/bs-hero')) :
             ?>
             <div class="container-fluid g-0">
                 <?php the_content(); ?>
