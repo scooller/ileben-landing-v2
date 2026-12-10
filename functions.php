@@ -78,6 +78,7 @@ $theme_includes = [
     '/inc/api-sync.php',
     '/inc/github-updater.php',
     '/inc/showcase-generator.php',
+    '/inc/block-patterns.php',
     '/blocks/blocks.php',
 ];
 

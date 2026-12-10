@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
+### Added
+- **Block Patterns iniciales y template de entradas (`inc/block-patterns.php`)**: Registrada categoría `ileben-layouts` con Starter Patterns para `page` (`Landing Full-Width`, `Página en Container`, `Página con Hero`) y `post` (`Post Estándar`, `Post sin Imagen Destacada`) usando `bs-container` y bloques core de WordPress, más template inicial editable para nuevos `post` vía `register_post_type_args`.
+- **Templates dedicados (`single.php`, `page.php`)**: `single.php` respeta lienzo libre cuando el post usa `bs-container` (`has_block`) y aplica fallback `.container py-5` para posts antiguos; `page.php` mantiene lienzo `container-fluid g-0` para landings y starter patterns.
+
 ## [0.3.2] - 2026-12-10
 
 ### Changed
