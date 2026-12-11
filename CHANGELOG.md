@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
+### Added
+- **Últimas Entradas (`blocks/bs-latest-posts/`)**: Agregados ratios verticales (`3x4`, `2x3`, `9x16`), `imageFit` (`cover`/`contain`/`fill`), altura fija CSS opcional, posicionamiento independiente de categoría (`none`/`overlay-top`/`body`), título (`body`/`overlay-bottom`/`overlay-top` con soporte `<small>` vía `wp_kses`) y extracto (`body`/`overlay-bottom`), degradados automáticos de legibilidad (`_style.scss`), y auto-detección de campos ACF por `postType` para slots opcionales de meta superior (ej. dirección con ícono FA) y badge esquina superior derecha (imagen ACF o texto).
+
 ## [0.5.2] - 2026-12-11
 
 ### Changed

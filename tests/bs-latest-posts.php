@@ -7,11 +7,14 @@ if (!defined('ABSPATH')) {
 $GLOBALS['mock_posts'] = [];
 $GLOBALS['last_query_args'] = [];
 $GLOBALS['mock_terms'] = [];
+$GLOBALS['mock_acf'] = [];
 
 function add_action($hook, $callback) {}
 function esc_attr($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
 function esc_html($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
 function esc_url($value) { return esc_attr($value); }
+function wp_kses($string, $allowed_html) { return strip_tags((string) $string, '<small><br><span>'); }
+function get_field($name, $post_id) { return $GLOBALS['mock_acf'][$post_id][$name] ?? null; }
 function esc_attr_e($text, $domain = '') { echo esc_attr($text); }
 function esc_html_e($text, $domain = '') { echo esc_html($text); }
 function __($text, $domain = '') { return $text; }
@@ -154,6 +157,54 @@ $no_carousel_html = bootstrap_theme_render_bs_latest_posts_block([
 
 if (strpos($no_carousel_html, 'bs-latest-posts-swiper') !== false || strpos($no_carousel_html, 'row-cols-lg-3') === false) {
     throw new RuntimeException('Expected grid when enableCarousel is false.');
+}
+
+// 4. Overlay card layout + vertical ratio + <small> in title + optional ACF meta & badge
+$GLOBALS['mock_posts'] = [
+    $make_post(10, '<small>Edificio</small>ÍNDIGO', 'Últimos 2 departamentos', '', 1),
+    $make_post(11, 'BOLD', 'Entrega inmediata', '', 2),
+];
+$GLOBALS['mock_terms'] = [
+    10 => [(object) ['slug' => 'puerto-varas', 'name' => 'Puerto Varas']],
+    11 => [(object) ['slug' => 'valdivia', 'name' => 'Valdivia']],
+];
+$GLOBALS['mock_acf'] = [
+    10 => [
+        'direccion' => 'Imperial 645',
+        'sello'     => ['url' => 'https://example.com/icon.png', 'alt' => 'ICON'],
+    ],
+    // Post 11 intentionally has NO direccion and NO sello -> must not fail or render empty wrappers
+];
+
+$overlay_html = bootstrap_theme_render_bs_latest_posts_block([
+    'columnsDesktop'   => 5,
+    'enableCarousel'   => false,
+    'imageRatio'       => '2x3',
+    'imageFit'         => 'cover',
+    'categoryPosition' => 'overlay-top',
+    'titlePosition'    => 'overlay-bottom',
+    'excerptPosition'  => 'overlay-bottom',
+    'topMetaField'     => 'direccion',
+    'badgeMetaField'   => 'sello',
+], '', []);
+
+if (strpos($overlay_html, '--bs-aspect-ratio:150%;') === false) {
+    throw new RuntimeException('Vertical ratio 2x3 must emit --bs-aspect-ratio:150%.');
+}
+if (strpos($overlay_html, '<small>Edificio</small>ÍNDIGO') === false) {
+    throw new RuntimeException('Title must preserve <small> inline markup.');
+}
+if (strpos($overlay_html, 'bs-latest-posts-overlay-top') === false || strpos($overlay_html, 'Puerto Varas') === false) {
+    throw new RuntimeException('Category overlay-top must render.');
+}
+if (strpos($overlay_html, 'Imperial 645') === false || strpos($overlay_html, 'https://example.com/icon.png') === false) {
+    throw new RuntimeException('ACF topMetaField and badgeMetaField must render when present.');
+}
+if (substr_count($overlay_html, 'class="bs-latest-posts-top-meta ') !== 1 || substr_count($overlay_html, 'class="bs-latest-posts-badge ') !== 1) {
+    throw new RuntimeException('Missing ACF meta/badge on second post must be omitted cleanly.');
+}
+if (strpos($overlay_html, 'card-body') !== false) {
+    throw new RuntimeException('card-body must not render when all elements are placed inside overlay.');
 }
 
 echo "All bs-latest-posts tests passed successfully.\n";

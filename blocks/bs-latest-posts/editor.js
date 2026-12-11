@@ -5,12 +5,12 @@
     const { __ } = wp.i18n;
     const { registerBlockType } = wp.blocks;
     const { InspectorControls, useBlockProps } = wp.blockEditor;
-    const { PanelBody, SelectControl, RangeControl, ToggleControl, CheckboxControl } = wp.components;
+    const { PanelBody, SelectControl, RangeControl, ToggleControl, CheckboxControl, TextControl } = wp.components;
     const { createElement: h, Fragment } = wp.element;
 
     const getEditorData = () => (window.BOOTSTRAP_THEME_LATEST_POSTS && Array.isArray(window.BOOTSTRAP_THEME_LATEST_POSTS.postTypes))
         ? window.BOOTSTRAP_THEME_LATEST_POSTS.postTypes
-        : [{ slug: 'post', label: __('Entradas', 'ileben-landing'), taxonomy: 'category', terms: [] }];
+        : [{ slug: 'post', label: __('Entradas', 'ileben-landing'), taxonomy: 'category', terms: [], acfFields: [] }];
 
     registerBlockType('bootstrap-theme/bs-latest-posts', {
         apiVersion: 3,
@@ -34,11 +34,19 @@
             loop: { type: 'boolean', default: false },
             showImage: { type: 'boolean', default: true },
             imageRatio: { type: 'string', default: '1x1' },
+            imageFit: { type: 'string', default: 'cover' },
+            imageHeight: { type: 'string', default: '' },
+            categoryPosition: { type: 'string', default: 'none' },
             showTitle: { type: 'boolean', default: true },
+            titlePosition: { type: 'string', default: 'body' },
             linkPost: { type: 'boolean', default: true },
             showExcerpt: { type: 'boolean', default: true },
+            excerptPosition: { type: 'string', default: 'body' },
             excerptSource: { type: 'string', default: 'excerpt' },
             excerptWords: { type: 'number', default: 20 },
+            topMetaField: { type: 'string', default: '' },
+            topMetaIcon: { type: 'string', default: 'fa-solid fa-location-dot' },
+            badgeMetaField: { type: 'string', default: '' },
             showFrontCategoryFilter: { type: 'boolean', default: false },
             showFrontOrderFilter: { type: 'boolean', default: false }
         },
@@ -48,7 +56,12 @@
             const postTypes = getEditorData();
             const currentType = postTypes.find((t) => t.slug === attributes.postType) || postTypes[0];
             const terms = (currentType && Array.isArray(currentType.terms)) ? currentType.terms : [];
+            const acfFields = (currentType && Array.isArray(currentType.acfFields)) ? currentType.acfFields : [];
             const selectedCats = Array.isArray(attributes.categories) ? attributes.categories : [];
+
+            const acfOptions = [{ label: __('Ninguno', 'ileben-landing'), value: '' }].concat(
+                acfFields.map((f) => ({ label: `${f.label} (${f.name})`, value: f.name }))
+            );
 
             const toggleCategory = (termId, checked) => {
                 const next = checked
@@ -67,7 +80,7 @@
                             label: __('Tipo de entrada', 'ileben-landing'),
                             value: attributes.postType,
                             options: postTypes.map((pt) => ({ label: pt.label, value: pt.slug })),
-                            onChange: (v) => setAttributes({ postType: v, categories: [] })
+                            onChange: (v) => setAttributes({ postType: v, categories: [], topMetaField: '', badgeMetaField: '' })
                         }),
                         h(RangeControl, {
                             label: __('Cantidad de entradas (0 = todas)', 'ileben-landing'),
@@ -154,29 +167,73 @@
                         )
                     ),
 
-                    h(PanelBody, { title: __('Contenido', 'ileben-landing'), initialOpen: false },
+                    h(PanelBody, { title: __('Contenido y Posición', 'ileben-landing'), initialOpen: false },
                         h(ToggleControl, {
                             label: __('Mostrar imagen destacada', 'ileben-landing'),
                             checked: attributes.showImage,
                             onChange: (v) => setAttributes({ showImage: v })
                         }),
-                        attributes.showImage && h(SelectControl, {
+                        attributes.showImage && h(Fragment, {},
+                            h(SelectControl, {
+                                __next40pxDefaultSize: true,
+                                label: __('Proporción imagen', 'ileben-landing'),
+                                value: attributes.imageRatio,
+                                options: [
+                                    { label: '1:1 (Cuadrada)', value: '1x1' },
+                                    { label: '3:4 (Vertical)', value: '3x4' },
+                                    { label: '2:3 (Vertical alta)', value: '2x3' },
+                                    { label: '9:16 (Portrait)', value: '9x16' },
+                                    { label: '4:3', value: '4x3' },
+                                    { label: '16:9', value: '16x9' },
+                                    { label: '21:9', value: '21x9' },
+                                    { label: __('Sin recorte (auto)', 'ileben-landing'), value: 'none' }
+                                ],
+                                onChange: (v) => setAttributes({ imageRatio: v })
+                            }),
+                            h(SelectControl, {
+                                __next40pxDefaultSize: true,
+                                label: __('Ajuste de imagen (object-fit)', 'ileben-landing'),
+                                value: attributes.imageFit,
+                                options: [
+                                    { label: 'Cover', value: 'cover' },
+                                    { label: 'Contain', value: 'contain' },
+                                    { label: 'Fill', value: 'fill' }
+                                ],
+                                onChange: (v) => setAttributes({ imageFit: v })
+                            }),
+                            h(TextControl, {
+                                label: __('Altura fija opcional (CSS)', 'ileben-landing'),
+                                value: attributes.imageHeight,
+                                help: __('Ej: 460px, 55vh (vacío = usa proporción).', 'ileben-landing'),
+                                onChange: (v) => setAttributes({ imageHeight: v })
+                            })
+                        ),
+                        h(SelectControl, {
                             __next40pxDefaultSize: true,
-                            label: __('Proporción imagen (Bootstrap ratio)', 'ileben-landing'),
-                            value: attributes.imageRatio,
+                            label: __('Categoría', 'ileben-landing'),
+                            value: attributes.categoryPosition,
                             options: [
-                                { label: '1:1 (Cuadrada)', value: '1x1' },
-                                { label: '4:3', value: '4x3' },
-                                { label: '16:9', value: '16x9' },
-                                { label: '21:9', value: '21x9' },
-                                { label: __('Sin recorte (auto)', 'ileben-landing'), value: 'none' }
+                                { label: __('Ocultar', 'ileben-landing'), value: 'none' },
+                                { label: __('Encima de la imagen (arriba)', 'ileben-landing'), value: 'overlay-top' },
+                                { label: __('Fuera de la imagen (body)', 'ileben-landing'), value: 'body' }
                             ],
-                            onChange: (v) => setAttributes({ imageRatio: v })
+                            onChange: (v) => setAttributes({ categoryPosition: v })
                         }),
                         h(ToggleControl, {
                             label: __('Mostrar título', 'ileben-landing'),
                             checked: attributes.showTitle,
                             onChange: (v) => setAttributes({ showTitle: v })
+                        }),
+                        attributes.showTitle && h(SelectControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('Posición del título', 'ileben-landing'),
+                            value: attributes.titlePosition,
+                            options: [
+                                { label: __('Fuera de la imagen (body)', 'ileben-landing'), value: 'body' },
+                                { label: __('Dentro de la imagen (abajo)', 'ileben-landing'), value: 'overlay-bottom' },
+                                { label: __('Dentro de la imagen (arriba)', 'ileben-landing'), value: 'overlay-top' }
+                            ],
+                            onChange: (v) => setAttributes({ titlePosition: v })
                         }),
                         h(ToggleControl, {
                             label: __('Enlazar imagen y título a la entrada', 'ileben-landing'),
@@ -189,6 +246,16 @@
                             onChange: (v) => setAttributes({ showExcerpt: v })
                         }),
                         attributes.showExcerpt && h(Fragment, {},
+                            h(SelectControl, {
+                                __next40pxDefaultSize: true,
+                                label: __('Posición del extracto', 'ileben-landing'),
+                                value: attributes.excerptPosition,
+                                options: [
+                                    { label: __('Fuera de la imagen (body)', 'ileben-landing'), value: 'body' },
+                                    { label: __('Dentro de la imagen (abajo)', 'ileben-landing'), value: 'overlay-bottom' }
+                                ],
+                                onChange: (v) => setAttributes({ excerptPosition: v })
+                            }),
                             h(SelectControl, {
                                 __next40pxDefaultSize: true,
                                 label: __('Fuente del texto', 'ileben-landing'),
@@ -207,6 +274,43 @@
                                 max: 100
                             })
                         )
+                    ),
+
+                    h(PanelBody, { title: __('Campos ACF Opcionales', 'ileben-landing'), initialOpen: false },
+                        acfFields.length > 0
+                            ? h(SelectControl, {
+                                __next40pxDefaultSize: true,
+                                label: __('Meta superior (ej. dirección)', 'ileben-landing'),
+                                value: attributes.topMetaField,
+                                options: acfOptions,
+                                onChange: (v) => setAttributes({ topMetaField: v })
+                            })
+                            : h(TextControl, {
+                                label: __('Meta superior (ACF key)', 'ileben-landing'),
+                                value: attributes.topMetaField,
+                                help: __('Ej: direccion (vacío = ocultar).', 'ileben-landing'),
+                                onChange: (v) => setAttributes({ topMetaField: v })
+                            }),
+                        attributes.topMetaField && h(TextControl, {
+                            label: __('Ícono FontAwesome (opcional)', 'ileben-landing'),
+                            value: attributes.topMetaIcon,
+                            help: __('Ej: fa-solid fa-location-dot', 'ileben-landing'),
+                            onChange: (v) => setAttributes({ topMetaIcon: v })
+                        }),
+                        acfFields.length > 0
+                            ? h(SelectControl, {
+                                __next40pxDefaultSize: true,
+                                label: __('Badge esquina superior derecha (ej. ICON/BEST)', 'ileben-landing'),
+                                value: attributes.badgeMetaField,
+                                options: acfOptions,
+                                onChange: (v) => setAttributes({ badgeMetaField: v })
+                            })
+                            : h(TextControl, {
+                                label: __('Badge esquina superior derecha (ACF key)', 'ileben-landing'),
+                                value: attributes.badgeMetaField,
+                                help: __('Soporta imagen ACF o texto corto.', 'ileben-landing'),
+                                onChange: (v) => setAttributes({ badgeMetaField: v })
+                            })
                     ),
 
                     h(PanelBody, { title: __('Filtros en Frontend', 'ileben-landing'), initialOpen: false },
@@ -233,9 +337,10 @@
                     h('div', { className: 'small text-muted' },
                         `${currentType ? currentType.label : attributes.postType} · ` +
                         `${attributes.postsPerPage === 0 ? __('Todas', 'ileben-landing') : attributes.postsPerPage} ` +
-                        `· ${attributes.columnsDesktop} cols · ${attributes.orderBy} (${attributes.order})` +
+                        `· ${attributes.columnsDesktop} cols · ${attributes.imageHeight || attributes.imageRatio}` +
                         (selectedCats.length ? ` · ${selectedCats.length} cat.` : '') +
-                        (attributes.showFrontCategoryFilter || attributes.showFrontOrderFilter ? ' · Filtros front' : '')
+                        (attributes.topMetaField ? ` · ACF:${attributes.topMetaField}` : '') +
+                        (attributes.badgeMetaField ? ` · Badge:${attributes.badgeMetaField}` : '')
                     )
                 )
             );
