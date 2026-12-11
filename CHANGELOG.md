@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-11
+
+### Changed
+- **Paridad visual en editor (`assets/scss/editor.scss`)**: Importado `_backgrounds.scss` dentro de `.editor-styles-wrapper` (gradientes + patrones de fondo como única fuente de verdad), agregadas utilidades faltantes del frontend (`.object-fit-scale`, `.object-fit-none`, `.img-gradient`, `.bg-img`, `.black-gradient-carrousel`, `.text-color-invert`), variantes de listas/cards (`.list-group-unstyled`, `.list-group-vertical-border`, `.list-group-numbered.list-dots`, `.bs-card-group`) y resets de `.wp-block-image`/`.wp-block-cover`; eliminados duplicados de `.box-shadow-1..5`.
+
 ## [0.5.1] - 2026-12-10
 
 ### Changed
