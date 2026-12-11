@@ -1054,6 +1054,7 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
 
 .editor-styles-wrapper {
     @import "backgrounds";
+    @import "../../blocks/bs-latest-posts/style";
 
     .img-gradient {
         position: relative;

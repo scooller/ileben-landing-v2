@@ -347,7 +347,8 @@ function bootstrap_theme_render_bs_latest_posts_block($attributes, $content, $bl
     }
 
     $total_posts = count($posts);
-    $is_carousel = $enable_carousel && ($total_posts > $cols_desktop);
+    $is_editor_preview = defined('REST_REQUEST') && REST_REQUEST;
+    $is_carousel = $enable_carousel && ($total_posts > $cols_desktop) && !$is_editor_preview;
     $block_id = function_exists('wp_unique_id') ? wp_unique_id('bs-latest-posts-') : uniqid('bs-latest-posts-');
 
     // Collect terms present in rendered posts for front-end filter and card category labels

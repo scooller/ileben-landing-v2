@@ -137,10 +137,14 @@ function bootstrap_theme_block_editor_assets()
         if (file_exists($editor_file)) {
             $handle = "bootstrap-theme-{$block_name}-editor";
             $editor_version = filemtime($editor_file) ?: ILEBEN_THEME_VERSION; // cache-bust when files change
+            $deps = array('wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-data', 'wp-api-fetch');
+            if ($block_name === 'bs-latest-posts') {
+                $deps[] = 'wp-server-side-render';
+            }
             wp_enqueue_script(
                 $handle,
                 get_template_directory_uri() . "/blocks/{$block_name}/editor.js",
-                array('wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-data', 'wp-api-fetch'),
+                $deps,
                 $editor_version,
                 true
             );

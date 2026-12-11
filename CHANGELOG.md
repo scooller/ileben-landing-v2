@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-11
+
+### Added
+- **Preview en vivo para `bs-latest-posts`**: Agregado `wp.serverSideRender` en `blocks/bs-latest-posts/editor.js` (dependencia `wp-server-side-render` en `blocks/blocks.php`), renderizado en grilla durante `REST_REQUEST` para modo carousel en `blocks/bs-latest-posts/block.php`, e importado `blocks/bs-latest-posts/style` dentro de `assets/scss/editor.scss` para paridad visual 1:1 en Gutenberg.
+
 ## [0.6.0] - 2026-12-11
 
 ### Added

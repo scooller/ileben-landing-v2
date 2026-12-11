@@ -7,6 +7,7 @@
     const { InspectorControls, useBlockProps } = wp.blockEditor;
     const { PanelBody, SelectControl, RangeControl, ToggleControl, CheckboxControl, TextControl } = wp.components;
     const { createElement: h, Fragment } = wp.element;
+    const ServerSideRender = wp.serverSideRender;
 
     const getEditorData = () => (window.BOOTSTRAP_THEME_LATEST_POSTS && Array.isArray(window.BOOTSTRAP_THEME_LATEST_POSTS.postTypes))
         ? window.BOOTSTRAP_THEME_LATEST_POSTS.postTypes
@@ -52,7 +53,7 @@
         },
 
         edit: function ({ attributes, setAttributes }) {
-            const blockProps = useBlockProps({ className: 'p-3 border rounded bg-light' });
+            const blockProps = useBlockProps({ className: 'p-2 border rounded' });
             const postTypes = getEditorData();
             const currentType = postTypes.find((t) => t.slug === attributes.postType) || postTypes[0];
             const terms = (currentType && Array.isArray(currentType.terms)) ? currentType.terms : [];
@@ -328,20 +329,27 @@
                 ),
 
                 h('div', blockProps,
-                    h('div', { className: 'd-flex justify-content-between align-items-center mb-2' },
-                        h('strong', {}, __('Últimas Entradas', 'ileben-landing')),
+                    h('div', { className: 'd-flex justify-content-between align-items-center mb-2 px-1' },
+                        h('strong', { className: 'small' }, __('Últimas Entradas', 'ileben-landing')),
                         h('span', { className: 'badge bg-secondary' },
-                            willCarousel ? __('Auto-Carousel', 'ileben-landing') : __('Grilla Bootstrap', 'ileben-landing')
+                            willCarousel ? __('Auto-Carousel (preview grilla)', 'ileben-landing') : __('Grilla Bootstrap', 'ileben-landing')
                         )
                     ),
-                    h('div', { className: 'small text-muted' },
-                        `${currentType ? currentType.label : attributes.postType} · ` +
-                        `${attributes.postsPerPage === 0 ? __('Todas', 'ileben-landing') : attributes.postsPerPage} ` +
-                        `· ${attributes.columnsDesktop} cols · ${attributes.imageHeight || attributes.imageRatio}` +
-                        (selectedCats.length ? ` · ${selectedCats.length} cat.` : '') +
-                        (attributes.topMetaField ? ` · ACF:${attributes.topMetaField}` : '') +
-                        (attributes.badgeMetaField ? ` · Badge:${attributes.badgeMetaField}` : '')
-                    )
+                    ServerSideRender
+                        ? h('div', { style: { pointerEvents: 'none' } },
+                            h(ServerSideRender, {
+                                block: 'bootstrap-theme/bs-latest-posts',
+                                attributes: attributes,
+                                EmptyResponsePlaceholder: () => h('div', { className: 'small text-muted p-3 text-center' },
+                                    __('No hay entradas para esta selección.', 'ileben-landing')
+                                )
+                            })
+                        )
+                        : h('div', { className: 'small text-muted' },
+                            `${currentType ? currentType.label : attributes.postType} · ` +
+                            `${attributes.postsPerPage === 0 ? __('Todas', 'ileben-landing') : attributes.postsPerPage} ` +
+                            `· ${attributes.columnsDesktop} cols · ${attributes.imageHeight || attributes.imageRatio}`
+                        )
                 )
             );
         },
