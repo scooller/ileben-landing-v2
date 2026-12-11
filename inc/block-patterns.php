@@ -168,3 +168,45 @@ function ileben_post_featured_image_classes($block_content)
     return $block_content;
 }
 add_filter('render_block_core/post-featured-image', 'ileben_post_featured_image_classes');
+
+/**
+ * Move custom CSS classes (className) from outer .wp-block-group to .wp-block-group__inner-container.
+ *
+ * @param string               $block_content
+ * @param array<string, mixed> $block
+ * @return string
+ */
+function ileben_group_move_custom_classes_to_inner($block_content, $block)
+{
+    $custom_classes = trim((string) ($block['attrs']['className'] ?? ''));
+    if (!$block_content || $custom_classes === '' || !class_exists('WP_HTML_Tag_Processor')) {
+        return $block_content;
+    }
+
+    if (strpos($block_content, 'wp-block-group__inner-container') === false) {
+        return $block_content;
+    }
+
+    $classes = preg_split('/\s+/', $custom_classes, -1, PREG_SPLIT_NO_EMPTY);
+    if (empty($classes)) {
+        return $block_content;
+    }
+
+    $tags = new WP_HTML_Tag_Processor($block_content);
+
+    if ($tags->next_tag(['class_name' => 'wp-block-group'])) {
+        foreach ($classes as $cls) {
+            $tags->remove_class($cls);
+        }
+    }
+
+    if ($tags->next_tag(['class_name' => 'wp-block-group__inner-container'])) {
+        foreach ($classes as $cls) {
+            $tags->add_class($cls);
+        }
+        return $tags->get_updated_html();
+    }
+
+    return $block_content;
+}
+add_filter('render_block_core/group', 'ileben_group_move_custom_classes_to_inner', 10, 2);

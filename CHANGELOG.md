@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-10
+
+### Changed
+- **Bloque Grupo (`core/group`, `inc/block-patterns.php`)**: Agregado filtro `render_block_core/group` con `WP_HTML_Tag_Processor` para mover las clases CSS adicionales (`className`) desde el `.wp-block-group` externo hacia `.wp-block-group__inner-container`.
+
 ## [0.5.0] - 2026-12-10
 
 ### Added

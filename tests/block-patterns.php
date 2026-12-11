@@ -21,27 +21,68 @@ function register_block_pattern($name, $properties) {
 if (!class_exists('WP_HTML_Tag_Processor')) {
     class WP_HTML_Tag_Processor {
         private string $html;
-        private bool $matched = false;
-        private array $classes = [];
+        private ?int $current_offset = null;
+        private int $search_offset = 0;
 
         public function __construct($html) {
             $this->html = (string) $html;
         }
-        public function next_tag($tag) {
-            $this->matched = stripos($this->html, '<' . $tag) !== false;
-            return $this->matched;
+        public function next_tag($query = null) {
+            $pattern = '/<([a-zA-Z0-9]+)\b[^>]*>/';
+            while (preg_match($pattern, $this->html, $m, PREG_OFFSET_CAPTURE, $this->search_offset)) {
+                $tag_html = $m[0][0];
+                $tag_pos  = $m[0][1];
+                $tag_name = strtoupper($m[1][0]);
+                $this->search_offset = $tag_pos + strlen($tag_html);
+
+                if (is_string($query) && strtoupper($query) !== $tag_name) {
+                    continue;
+                }
+                if (is_array($query) && !empty($query['class_name'])) {
+                    if (!preg_match('/class="([^"]*)"/', $tag_html, $cm)) {
+                        continue;
+                    }
+                    $list = preg_split('/\s+/', trim($cm[1]), -1, PREG_SPLIT_NO_EMPTY);
+                    if (!in_array($query['class_name'], $list, true)) {
+                        continue;
+                    }
+                }
+                $this->current_offset = $tag_pos;
+                return true;
+            }
+            $this->current_offset = null;
+            return false;
+        }
+        private function update_classes(callable $mutator) {
+            if ($this->current_offset === null) {
+                return;
+            }
+            if (!preg_match('/<([a-zA-Z0-9]+)\b[^>]*>/', $this->html, $m, 0, $this->current_offset)) {
+                return;
+            }
+            $old_tag = $m[0];
+            $new_tag = preg_replace_callback('/class="([^"]*)"/', function ($cm) use ($mutator) {
+                $list = preg_split('/\s+/', trim($cm[1]), -1, PREG_SPLIT_NO_EMPTY);
+                $list = $mutator($list);
+                return 'class="' . implode(' ', array_values(array_unique($list))) . '"';
+            }, $old_tag, 1);
+            $delta = strlen($new_tag) - strlen($old_tag);
+            $this->html = substr_replace($this->html, $new_tag, $this->current_offset, strlen($old_tag));
+            $this->search_offset += $delta;
         }
         public function add_class($class) {
-            if ($this->matched) {
-                $this->classes[] = $class;
-            }
+            $this->update_classes(function ($list) use ($class) {
+                $list[] = $class;
+                return $list;
+            });
+        }
+        public function remove_class($class) {
+            $this->update_classes(function ($list) use ($class) {
+                return array_filter($list, fn($c) => $c !== $class);
+            });
         }
         public function get_updated_html() {
-            if (!$this->matched || empty($this->classes)) {
-                return $this->html;
-            }
-            $extra = implode(' ', $this->classes);
-            return preg_replace('/(<img\b[^>]*class="[^"]*)(")/i', '$1 ' . $extra . '$2', $this->html, 1);
+            return $this->html;
         }
     }
 }
@@ -104,6 +145,16 @@ $html = '<figure class="wp-block-post-featured-image"><img src="a.jpg" class="at
 $filtered = ileben_post_featured_image_classes($html);
 if (strpos($filtered, 'object-fit-cover') === false || strpos($filtered, 'h-100') === false) {
     throw new RuntimeException('Featured image <img> must receive object-fit-cover and h-100 classes.');
+}
+
+// 5. Group block moves custom className from outer .wp-block-group to .wp-block-group__inner-container
+$group_html = '<div class="wp-block-group d-flex flex-column"><div class="wp-block-group__inner-container is-layout-constrained"><p>A</p></div></div>';
+$group_out = ileben_group_move_custom_classes_to_inner($group_html, ['attrs' => ['className' => 'd-flex flex-column']]);
+if (strpos($group_out, '<div class="wp-block-group">') === false) {
+    throw new RuntimeException('Outer .wp-block-group must not keep moved custom classes.');
+}
+if (strpos($group_out, 'wp-block-group__inner-container is-layout-constrained d-flex flex-column') === false) {
+    throw new RuntimeException('Inner .wp-block-group__inner-container must receive custom classes.');
 }
 
 echo "All block-patterns tests passed successfully.\n";
