@@ -150,7 +150,7 @@ if (!class_exists('WP_Bootstrap_Navwalker')) {
 
 if (!function_exists('ileben_resolve_dynamic_menu_items')) {
     /**
-     * Resolve dynamic ACF URL tokens in nav menu items (#acf:field_name or {acf:field_name}).
+     * Resolve dynamic ACF URL tokens in nav menu items (#acf-field_name, #acf:field_name or {acf:field_name}).
      * Checks current queried post first, then ACF options page. Omits item if empty.
      *
      * @param array<int, object> $items
@@ -166,7 +166,7 @@ if (!function_exists('ileben_resolve_dynamic_menu_items')) {
 
         foreach ($items as $item) {
             $raw_url = rawurldecode((string) ($item->url ?? ''));
-            if (!preg_match('/^(?:https?:\/\/)?(?:#acf:|\{acf:)([a-zA-Z0-9_\-]+)\}?$/', trim($raw_url), $m)) {
+            if (!preg_match('/^(?:https?:\/\/)?(?:#acf[-:]|\{acf:)([a-zA-Z0-9_\-]+)\}?$/', trim($raw_url), $m)) {
                 $resolved[] = $item;
                 continue;
             }

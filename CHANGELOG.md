@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-14
+
+### Fixed
+- **Links dinámicos en menús (`inc/bootstrap-navwalker.php`)**: Agregado soporte para sintaxis `#acf-campo` (sin `:`) para evitar que `esc_url_raw()` de WordPress borre la URL al guardar el menú por detección de protocolo.
+
 ## [0.8.0] - 2026-12-14
 
 ### Added

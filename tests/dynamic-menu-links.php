@@ -28,10 +28,10 @@ require __DIR__ . '/../inc/bootstrap-navwalker.php';
 
 $items = [
     (object) ['ID' => 1, 'title' => 'Inicio', 'url' => 'https://example.com/', 'target' => ''],
-    (object) ['ID' => 2, 'title' => 'Brochure', 'url' => '#acf:url_brochure', 'target' => ''],
+    (object) ['ID' => 2, 'title' => 'Brochure', 'url' => '#acf-url_brochure', 'target' => ''],
     (object) ['ID' => 3, 'title' => 'Cotizar', 'url' => 'http://%7Bacf:link_cotizar%7D', 'target' => ''],
-    (object) ['ID' => 4, 'title' => 'WhatsApp', 'url' => '#acf:whatsapp_global', 'target' => ''],
-    (object) ['ID' => 5, 'title' => 'Faltante', 'url' => '#acf:no_existe', 'target' => ''],
+    (object) ['ID' => 4, 'title' => 'WhatsApp', 'url' => '#acf-whatsapp_global', 'target' => ''],
+    (object) ['ID' => 5, 'title' => 'Faltante', 'url' => '#acf-no_existe', 'target' => ''],
 ];
 
 $out = ileben_resolve_dynamic_menu_items($items);
