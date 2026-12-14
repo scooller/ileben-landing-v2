@@ -7,7 +7,13 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+$show_footer = function_exists('get_field') ? get_field('show_footer', 'option') : true;
+if ($show_footer === null) {
+    $show_footer = true;
+}
 ?>
+<?php if ($show_footer) : ?>
 <footer class="site-footer py-4">
     <div class="container">
         <div class="row mb-3">
@@ -71,6 +77,7 @@ if (!defined('ABSPATH')) {
         </div>
     </div>
 </footer>
+<?php endif; ?>
 
 <?php if (get_field('enable_glass_class', 'option')) : ?>
 <!-- BlurBar: progressive blur effect at bottom of screen -->

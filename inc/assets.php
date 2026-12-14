@@ -506,13 +506,18 @@ add_action('wp_enqueue_scripts', function () {
     --bs-link-color: var(--bs-primary-text-emphasis);
     --bs-link-hover-color: var(--bs-primary-text-emphasis);
     }
+    <?php
+    $light_body_color = $colors['body-colors']['body-color'] ?? '#212529';
+    $light_body_bg = $colors['body-colors']['body-bg'] ?? '#fff';
+    $light_emphasis_color = $colors['system-colors']['emphasis-color'] ?? '#000';
+    ?>
     [data-bs-theme=light]{
-    --bs-body-color: var(--bs-gray-900);
-    --bs-body-color-rgb: var(--bs-gray-900-rgb);
-    --bs-body-bg: var(--bs-white);
-    --bs-body-bg-rgb: var(--bs-white-rgb);
-    --bs-emphasis-color: var(--bs-black);
-    --bs-emphasis-color-rgb: var(--bs-black-rgb);
+    --bs-body-color: <?php echo $light_body_color; ?>;
+    --bs-body-color-rgb: <?php echo ileben_rgb_string($light_body_color); ?>;
+    --bs-body-bg: <?php echo $light_body_bg; ?>;
+    --bs-body-bg-rgb: <?php echo ileben_rgb_string($light_body_bg); ?>;
+    --bs-emphasis-color: <?php echo $light_emphasis_color; ?>;
+    --bs-emphasis-color-rgb: <?php echo ileben_rgb_string($light_emphasis_color); ?>;
     }
     @media (max-width:768px){html{font-size: <?php echo $font_size_mobile; ?>;}}
     <?php

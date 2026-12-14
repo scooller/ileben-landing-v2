@@ -162,6 +162,26 @@
             "selected": 0
         },
         {
+            "key": "field_show_footer",
+            "label": "Mostrar Footer",
+            "name": "show_footer",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Activado: muestra el footer del sitio. Desactivado: oculta el bloque <footer> manteniendo scripts y wp_footer().",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "Mostrar",
+            "ui_off_text": "Ocultar"
+        },
+        {
             "key": "field_footer_logo",
             "label": "Logo Footer Light",
             "name": "footer_logo",

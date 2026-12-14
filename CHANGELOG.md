@@ -4,6 +4,14 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-14
+
+### Added
+- **Mostrar/Ocultar Footer (`acf-json/group_ileben_options.json`, `footer.php`)**: Agregado toggle ACF `show_footer` ("Mostrar Footer", activado por defecto) en el tab **Footer** de Opciones del Tema para ocultar `<footer>` manteniendo `wp_footer()` y `extra_code`.
+
+### Fixed
+- **Body Background en modo claro (`inc/assets.php`)**: Corregido `[data-bs-theme=light]` que sobrescribía `--bs-body-bg`, `--bs-body-color` y `--bs-emphasis-color` con valores fijos (`var(--bs-white)` / `var(--bs-gray-900)`) en lugar de usar los colores configurados en ACF (`color_body_bg`, `color_body`, `color_emphasis`).
+
 ## [0.8.3] - 2026-12-14
 
 ### Changed
