@@ -34,6 +34,14 @@
                 type: 'boolean',
                 default: false
             },
+            showArrows: {
+                type: 'boolean',
+                default: false
+            },
+            loop: {
+                type: 'boolean',
+                default: true
+            },
             preview: {
                 type: 'boolean',
                 default: false
@@ -95,6 +103,18 @@
                             help: __('Stack tabs vertically', 'ileben-landing'),
                             checked: attributes.vertical,
                             onChange: (value) => setAttributes({ vertical: value })
+                        }),
+                        createElement(ToggleControl, {
+                            label: __('Mostrar flechas', 'ileben-landing'),
+                            help: __('Agrega botones anterior/siguiente a los costados del contenido', 'ileben-landing'),
+                            checked: !!attributes.showArrows,
+                            onChange: (value) => setAttributes({ showArrows: value })
+                        }),
+                        attributes.showArrows && createElement(ToggleControl, {
+                            label: __('Loop infinito', 'ileben-landing'),
+                            help: __('Al llegar al último tab vuelve al primero', 'ileben-landing'),
+                            checked: attributes.loop !== false,
+                            onChange: (value) => setAttributes({ loop: value })
                         })
                     )
                 ),

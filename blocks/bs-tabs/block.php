@@ -22,6 +22,8 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
     $variant    = $attributes['variant'] ?? 'tabs';
     $justified  = $attributes['justified'] ?? false;
     $vertical   = $attributes['vertical'] ?? false;
+    $showArrows = !empty($attributes['showArrows']);
+    $loop       = !isset($attributes['loop']) || !empty($attributes['loop']);
     $tabsId     = $attributes['tabsId'] ?? 'tabs-' . uniqid();
 
     // Build nav classes
@@ -61,18 +63,30 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
         }
     }
 
+    $render_arrows = $showArrows && count($tabs) > 1;
+    $wrapper_classes = 'bs-tabs-wrapper' . ($vertical ? ' d-flex align-items-start' : '');
+    $arrows_attrs = $render_arrows
+        ? ' data-tabs-arrows="true" data-tabs-loop="' . ($loop ? 'true' : 'false') . '"'
+        : '';
+
     ob_start();
 ?>
-    <div class="<?php echo $vertical ? 'd-flex align-items-start' : ''; ?>">
+    <div class="<?php echo esc_attr($wrapper_classes); ?>"<?php echo $arrows_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
         <?php if ($vertical) : ?>
             <div class="<?php echo esc_attr($nav_class_string); ?> flex-column me-3" id="<?php echo esc_attr($tabsId); ?>" role="tablist" aria-orientation="vertical">
                 <?php foreach ($tabs as $tab) : ?>
                     <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
                 <?php endforeach; ?>
             </div>
-            <div class="tab-content flex-grow-1" id="<?php echo esc_attr($tabsId); ?>-content">
-                <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
-                ?>
+            <div class="bs-tabs-stage position-relative flex-grow-1">
+                <?php if ($render_arrows) : ?>
+                    <button type="button" class="bs-tabs-arrow bs-tabs-prev" aria-label="<?php esc_attr_e('Anterior', 'ileben-landing'); ?>"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" class="bs-tabs-arrow bs-tabs-next" aria-label="<?php esc_attr_e('Siguiente', 'ileben-landing'); ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <?php endif; ?>
+                <div class="tab-content" id="<?php echo esc_attr($tabsId); ?>-content">
+                    <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
+                    ?>
+                </div>
             </div>
         <?php else : ?>
             <ul class="<?php echo esc_attr($nav_class_string); ?>" id="<?php echo esc_attr($tabsId); ?>" role="tablist">
@@ -82,9 +96,15 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
                     </li>
                 <?php endforeach; ?>
             </ul>
-            <div class="tab-content" id="<?php echo esc_attr($tabsId); ?>-content">
-                <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
-                ?>
+            <div class="bs-tabs-stage position-relative">
+                <?php if ($render_arrows) : ?>
+                    <button type="button" class="bs-tabs-arrow bs-tabs-prev" aria-label="<?php esc_attr_e('Anterior', 'ileben-landing'); ?>"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" class="bs-tabs-arrow bs-tabs-next" aria-label="<?php esc_attr_e('Siguiente', 'ileben-landing'); ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <?php endif; ?>
+                <div class="tab-content" id="<?php echo esc_attr($tabsId); ?>-content">
+                    <?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
+                    ?>
+                </div>
             </div>
         <?php endif; ?>
     </div>
@@ -119,6 +139,14 @@ function bootstrap_theme_register_bs_tabs_block()
             'vertical' => array(
                 'type'    => 'boolean',
                 'default' => false,
+            ),
+            'showArrows' => array(
+                'type'    => 'boolean',
+                'default' => false,
+            ),
+            'loop' => array(
+                'type'    => 'boolean',
+                'default' => true,
             ),
             'className' => array(
                 'type'    => 'string',

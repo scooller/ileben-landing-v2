@@ -110,4 +110,40 @@ export function initNav() {
   }
 
   initSmoothScrollAnchors();
+  initTabsArrows();
+}
+
+function initTabsArrows() {
+  document.querySelectorAll('[data-tabs-arrows="true"]').forEach((wrapper) => {
+    const tabs = Array.from(wrapper.querySelectorAll('[role="tab"]'));
+    const prevBtn = wrapper.querySelector('.bs-tabs-prev');
+    const nextBtn = wrapper.querySelector('.bs-tabs-next');
+    if (tabs.length < 2 || !prevBtn || !nextBtn) return;
+
+    const loop = wrapper.dataset.tabsLoop === 'true';
+    const getActiveIdx = () => Math.max(0, tabs.findIndex((t) => t.classList.contains('active')));
+
+    const syncButtons = () => {
+      if (loop) return;
+      const idx = getActiveIdx();
+      prevBtn.disabled = idx <= 0;
+      nextBtn.disabled = idx >= tabs.length - 1;
+    };
+
+    const go = (delta) => {
+      const idx = getActiveIdx();
+      let nextIdx = idx + delta;
+      if (loop) {
+        nextIdx = (nextIdx + tabs.length) % tabs.length;
+      } else if (nextIdx < 0 || nextIdx >= tabs.length) {
+        return;
+      }
+      tabs[nextIdx].click();
+    };
+
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+    wrapper.addEventListener('shown.bs.tab', syncButtons);
+    syncButtons();
+  });
 }

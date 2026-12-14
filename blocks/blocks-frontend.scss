@@ -685,3 +685,42 @@
         }
     }
 }
+
+/* Bootstrap Tabs lateral arrows */
+.bs-tabs-stage {
+    .bs-tabs-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 0;
+        border-radius: 50%;
+        background-color: rgba(var(--bs-dark-rgb), 0.14);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease, opacity 0.2s ease;
+
+        &:hover:not(:disabled) {
+            background-color: rgba(var(--bs-dark-rgb), 0.3);
+        }
+
+        &:disabled {
+            opacity: 0.35;
+            cursor: default;
+            pointer-events: none;
+        }
+    }
+
+    .bs-tabs-prev {
+        left: 1rem;
+    }
+
+    .bs-tabs-next {
+        right: 1rem;
+    }
+}

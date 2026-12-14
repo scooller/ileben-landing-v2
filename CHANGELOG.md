@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-14
+
+### Added
+- **Flechas de navegación en `bs-tabs` (`blocks/bs-tabs/`, `assets/js/nav.js`, `blocks/blocks-frontend.scss`)**: Agregados toggles `showArrows` ("Mostrar flechas") y `loop` ("Loop infinito", visible cuando `showArrows` está activo) para navegar entre tabs con flechas laterales sin depender de Swiper ni swipe táctil.
+
 ## [0.10.1] - 2026-12-14
 
 ### Fixed
