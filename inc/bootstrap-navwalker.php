@@ -147,3 +147,65 @@ if (!class_exists('WP_Bootstrap_Navwalker')) {
         }
     }
 }
+
+if (!function_exists('ileben_resolve_dynamic_menu_items')) {
+    /**
+     * Resolve dynamic ACF URL tokens in nav menu items (#acf:field_name or {acf:field_name}).
+     * Checks current queried post first, then ACF options page. Omits item if empty.
+     *
+     * @param array<int, object> $items
+     * @return array<int, object>
+     */
+    function ileben_resolve_dynamic_menu_items($items) {
+        if (empty($items) || !is_array($items)) {
+            return $items;
+        }
+
+        $object_id = function_exists('get_queried_object_id') ? (int) get_queried_object_id() : 0;
+        $resolved  = [];
+
+        foreach ($items as $item) {
+            $raw_url = rawurldecode((string) ($item->url ?? ''));
+            if (!preg_match('/^(?:https?:\/\/)?(?:#acf:|\{acf:)([a-zA-Z0-9_\-]+)\}?$/', trim($raw_url), $m)) {
+                $resolved[] = $item;
+                continue;
+            }
+
+            $field_name = sanitize_key($m[1]);
+            $value      = null;
+
+            if (function_exists('get_field')) {
+                if ($object_id > 0) {
+                    $value = get_field($field_name, $object_id);
+                }
+                if (empty($value)) {
+                    $value = get_field($field_name, 'option');
+                }
+            } elseif ($object_id > 0 && function_exists('get_post_meta')) {
+                $value = get_post_meta($object_id, $field_name, true);
+            }
+
+            $url    = '';
+            $target = '';
+            if (is_array($value) && !empty($value['url'])) {
+                $url    = (string) $value['url'];
+                $target = (string) ($value['target'] ?? '');
+            } elseif (is_scalar($value)) {
+                $url = trim((string) $value);
+            }
+
+            if ($url === '') {
+                continue;
+            }
+
+            $item->url = esc_url_raw($url);
+            if ($target !== '' && empty($item->target)) {
+                $item->target = sanitize_text_field($target);
+            }
+            $resolved[] = $item;
+        }
+
+        return $resolved;
+    }
+    add_filter('wp_nav_menu_objects', 'ileben_resolve_dynamic_menu_items', 10, 1);
+}

@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-14
+
+### Added
+- **Links dinámicos en menús vía ACF (`inc/bootstrap-navwalker.php`)**: Agregado filtro `wp_nav_menu_objects` (`ileben_resolve_dynamic_menu_items`) que resuelve tokens `#acf:campo` o `{acf:campo}` en la URL de cualquier ítem de menú leyendo el campo ACF del post/página actual (con fallback a `'option'`), soportando URL string, ACF Link (`url` + `target`) y ACF File, y ocultando el ítem automáticamente cuando el campo está vacío (`tests/dynamic-menu-links.php`).
+
 ## [0.7.0] - 2026-12-14
 
 ### Added
