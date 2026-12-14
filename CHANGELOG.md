@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-14
+
+### Changed
+- **Bootstrap List Group (`assets/scss/_components.scss`, `assets/scss/editor.scss`)**: Definido `--bs-list-group-bg: transparent` por defecto en `.list-group` para que `.list-group-item` sea transparente (respetando variantes `.list-group-item-*` y `.active`) tanto en frontend como en editor.
+- **Bootstrap Tabs en editor (`assets/scss/editor.scss`)**: Forzado `display: block !important` y `opacity: 1 !important` en `.editor-styles-wrapper .tab-content .tab-pane` para mostrar todos los tabs apilados uno debajo del otro y editables en Gutenberg (sin afectar el comportamiento en frontend).
+
 ## [0.6.1] - 2026-12-11
 
 ### Added

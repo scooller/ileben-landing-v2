@@ -344,6 +344,10 @@ body.glass-active[data-bs-theme="dark"] {
   }
 }
 
+.list-group {
+  --bs-list-group-bg: transparent;
+}
+
 .list-group-item {
   font-size: var(--bs-list-group-font-size);
 }

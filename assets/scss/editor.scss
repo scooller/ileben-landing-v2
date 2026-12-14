@@ -1451,6 +1451,10 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
 }
 
 /* List group & component parity (from _components.scss & _base.scss) */
+.editor-styles-wrapper .list-group {
+    --bs-list-group-bg: transparent;
+}
+
 .editor-styles-wrapper .list-group-borderless,
 .editor-styles-wrapper .list-group-borderless>.list-group-item {
     border: none !important;
@@ -1517,4 +1521,14 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
 .editor-styles-wrapper .wp-block-cover-image .wp-block-cover__inner-container {
     position: static !important;
     z-index: 1;
+}
+
+/* Tabs editor UX: stack all tab panes vertically and keep inactive panes visible */
+.editor-styles-wrapper .tab-content .tab-pane {
+    display: block !important;
+    opacity: 1 !important;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--ileben-editor-border);
+    border-radius: var(--ileben-editor-radius);
 }
