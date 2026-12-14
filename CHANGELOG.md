@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-14
+
+### Fixed
+- **Flechas carousel `bs-latest-posts` (`blocks/bs-latest-posts/block.php`, `blocks/blocks-frontend.scss`)**: Estandarizados `.swiper-button-prev` y `.swiper-button-next` como `<div>` y eliminados estilos circulares propios para que hereden exactamente el mismo diseño Swiper que `bs-gallery-slider`, `bs-plantas-slider` y `bs-container`.
+
 ## [0.10.0] - 2026-12-14
 
 ### Added

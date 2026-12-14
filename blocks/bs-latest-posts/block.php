@@ -600,8 +600,8 @@ function bootstrap_theme_render_bs_latest_posts_block($attributes, $content, $bl
                     </div>
                 </div>
                 <?php if ($show_arrows) : ?>
-                    <button type="button" class="swiper-button-prev swiper-button-prev-<?php echo esc_attr($block_id); ?>" aria-label="<?php esc_attr_e('Anterior', 'ileben-landing'); ?>"></button>
-                    <button type="button" class="swiper-button-next swiper-button-next-<?php echo esc_attr($block_id); ?>" aria-label="<?php esc_attr_e('Siguiente', 'ileben-landing'); ?>"></button>
+                    <div class="swiper-button-prev swiper-button-prev-<?php echo esc_attr($block_id); ?>"></div>
+                    <div class="swiper-button-next swiper-button-next-<?php echo esc_attr($block_id); ?>"></div>
                 <?php endif; ?>
                 <?php if ($show_pagination) : ?>
                     <div class="swiper-pagination swiper-pagination-<?php echo esc_attr($block_id); ?>"></div>
