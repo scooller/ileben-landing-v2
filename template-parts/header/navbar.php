@@ -14,8 +14,9 @@ if (!defined('ABSPATH')) {
         </button>
         <div class="collapse navbar-collapse" id="primaryMenu">
             <?php
+            $menu_location = (!is_front_page() && has_nav_menu('pages-menu')) ? 'pages-menu' : 'primary';
             wp_nav_menu([
-                'theme_location'  => 'primary',
+                'theme_location'  => $menu_location,
                 'menu_class'      => 'navbar-nav ms-auto text-center',
                 'container'       => false,
                 'fallback_cb'     => false,

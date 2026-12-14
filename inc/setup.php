@@ -25,6 +25,7 @@ add_action('after_setup_theme', function () {
 
     register_nav_menus([
         'primary' => __('Primary Menu', 'ileben-landing'),
+        'pages-menu' => __('Pages Menu (Internal)', 'ileben-landing'),
         'header-menu' => __('Header Menu', 'ileben-landing'),
         'footer-menu' => __('Footer Menu', 'ileben-landing'),
     ]);

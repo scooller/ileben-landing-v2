@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-14
+
+### Added
+- **Ubicación de menú para páginas interiores (`inc/setup.php`, `template-parts/header/navbar.php`)**: Registrada nueva ubicación `pages-menu` (`Pages Menu (Internal)`). En páginas y entradas distintas del Home (`!is_front_page()`), el navbar usa `pages-menu` si tiene menú asignado y hace fallback automático al menú general `primary`.
+
 ## [0.6.2] - 2026-12-14
 
 ### Changed
