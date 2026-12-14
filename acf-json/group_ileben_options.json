@@ -2922,6 +2922,48 @@
             "show_color_wheel": true
         },
         {
+            "key": "field_color_footer",
+            "label": "Footer Color",
+            "name": "color_footer",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Color de texto del footer (vacío = automático light/dark).",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
+            "key": "field_color_footer_bg",
+            "label": "Footer Background",
+            "name": "color_footer_bg",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Color de fondo del footer (vacío = automático light/dark).",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string",
+            "custom_palette_source": "",
+            "palette_colors": "",
+            "show_color_wheel": true
+        },
+        {
             "key": "field_tab_borders_radius",
             "label": "Borders y Radius",
             "name": "",

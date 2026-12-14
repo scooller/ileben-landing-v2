@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-14
+
+### Added
+- **Footer Color y Footer Background (`acf-json/group_ileben_options.json`, `inc/assets.php`, `assets/scss/_components.scss`)**: Agregados campos `color_footer` (`--bs-footer-color`) y `color_footer_bg` (`--bs-footer-bg`) al tab **Colores del Sistema**, aplicados a `footer` y sus `.nav-link` con fallback automático light/dark cuando están vacíos.
+
 ## [0.9.0] - 2026-12-14
 
 ### Added

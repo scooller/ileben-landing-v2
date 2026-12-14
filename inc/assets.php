@@ -319,6 +319,8 @@ add_action('wp_enqueue_scripts', function () {
             'code-color' => get_field('color_code', 'option') ?: '#d63384',
             'highlight-color' => get_field('color_highlight', 'option') ?: '#212529',
             'highlight-bg' => get_field('color_highlight_bg', 'option') ?: '#fff3cd',
+            'footer-color' => get_field('color_footer', 'option') ?: '',
+            'footer-bg' => get_field('color_footer_bg', 'option') ?: '',
         ],
     ];
 
