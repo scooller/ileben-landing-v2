@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-14
+
+### Changed
+- **Imágenes redondeadas (`assets/scss/_base.scss`, `assets/scss/editor.scss`)**: Agregado `overflow: hidden` a `figure.rounded` y `figure[class*="rounded-"]` (frontend y editor) para recortar el contenido interno al borde redondeado.
+
 ## [0.8.2] - 2026-12-14
 
 ### Fixed

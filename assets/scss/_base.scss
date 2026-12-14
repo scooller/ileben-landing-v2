@@ -52,6 +52,17 @@ strong {
 
 figure {
   margin: 0 !important;
+
+  &.rounded,
+  &[class*="rounded-"] {
+    overflow: hidden;
+  }
+}
+
+.img-fit img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 :root {

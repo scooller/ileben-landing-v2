@@ -1517,6 +1517,11 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
     height: auto;
 }
 
+.editor-styles-wrapper figure.rounded,
+.editor-styles-wrapper figure[class*="rounded-"] {
+    overflow: hidden;
+}
+
 .editor-styles-wrapper .wp-block-cover .wp-block-cover__inner-container,
 .editor-styles-wrapper .wp-block-cover-image .wp-block-cover__inner-container {
     position: static !important;
