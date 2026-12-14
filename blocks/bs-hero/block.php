@@ -101,7 +101,7 @@ function bootstrap_theme_render_bs_hero_block($attributes, $content, $block)
         $section_classes[] = $block->attributes['className'];
     }
 
-    $anchor = !empty($attributes['anchor']) ? sanitize_title($attributes['anchor']) : '';
+    $anchor = !empty($attributes['anchor']) ? preg_replace('/[^a-zA-Z0-9_\-:]/', '', trim((string) $attributes['anchor'])) : '';
     $id_attr = $anchor ? ' id="' . esc_attr($anchor) . '"' : '';
     $animation_attrs = function_exists('bootstrap_theme_get_animation_attributes')
         ? bootstrap_theme_get_animation_attributes($attributes, $block)

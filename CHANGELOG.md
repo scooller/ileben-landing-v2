@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-14
+
+### Fixed
+- **Anclajes HTML (`blocks/bs-container/block.php`, `blocks/bs-hero/block.php`, `assets/scss/_base.scss`)**: Reemplazado `sanitize_title()` por sanitización que preserva mayúsculas y guiones bajos (`MAS_DESTINOS` → `id="MAS_DESTINOS"`) para evitar fallos case-sensitive en links con hash; agregado `scroll-margin-top: var(--site-header-height, 100px)` en `[id]` para compensar el header fijo al navegar desde otras páginas.
+
 ## [0.8.1] - 2026-12-14
 
 ### Fixed

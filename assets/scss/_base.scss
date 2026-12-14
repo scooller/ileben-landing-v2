@@ -12,6 +12,10 @@ body.has-navbar-padding {
   padding-top: var(--site-header-height, 100px);
 }
 
+[id] {
+  scroll-margin-top: var(--site-header-height, 100px);
+}
+
 a {
   color: var(--color-primary);
   text-decoration: none;

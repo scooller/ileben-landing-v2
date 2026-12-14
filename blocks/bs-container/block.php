@@ -18,7 +18,7 @@ function bootstrap_theme_render_bs_container_block($attributes, $content, $block
     $type = $attributes['type'] ?? 'container';
     $fluid = $attributes['fluid'] ?? false;
     $breakpoint = $attributes['breakpoint'] ?? '';
-    $anchor = isset($attributes['anchor']) ? sanitize_title($attributes['anchor']) : '';
+    $anchor = isset($attributes['anchor']) ? preg_replace('/[^a-zA-Z0-9_\-:]/', '', trim((string) $attributes['anchor'])) : '';
     $backgroundColor = $attributes['backgroundColor'] ?? '';
     $textColor = $attributes['textColor'] ?? '';
     $padding = $attributes['padding'] ?? '';

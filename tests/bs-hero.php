@@ -80,4 +80,10 @@ if (bootstrap_theme_bs_hero_sanitize_height('expression(alert(1))') !== '420px')
     throw new RuntimeException('Unsafe height must fall back to 420px.');
 }
 
+// 4. Anchor preserves uppercase and underscore (e.g. MAS_DESTINOS)
+$anchored = bootstrap_theme_render_bs_hero_block(['anchor' => 'MAS_DESTINOS'], '', []);
+if (strpos($anchored, ' id="MAS_DESTINOS"') === false) {
+    throw new RuntimeException('Anchor must preserve uppercase and underscore characters.');
+}
+
 echo "All bs-hero tests passed successfully.\n";
