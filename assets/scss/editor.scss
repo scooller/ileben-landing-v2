@@ -1432,7 +1432,8 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
     @for $i from 10 through 100 {
         @if $i % 5==0 {
             .dvh-#{$i} {
-                height: #{$i}dvh;
+                min-height: #{$i}dvh;
+                height: auto;
             }
         }
     }
@@ -1529,6 +1530,11 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
 }
 
 /* Tabs editor UX: stack all tab panes vertically and keep inactive panes visible */
+.editor-styles-wrapper .tab-content,
+.editor-styles-wrapper .tab-content .tab-pane {
+    height: auto !important;
+}
+
 .editor-styles-wrapper .tab-content .tab-pane {
     display: block !important;
     opacity: 1 !important;
@@ -1536,4 +1542,9 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
     padding: 0.75rem;
     border: 1px dashed var(--ileben-editor-border);
     border-radius: var(--ileben-editor-radius);
+
+    .block-editor-inner-blocks,
+    .block-editor-block-list__layout {
+        height: auto;
+    }
 }

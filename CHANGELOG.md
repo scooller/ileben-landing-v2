@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-15
+
+### Fixed
+- **Altura de tabs en el editor (`assets/scss/editor.scss`, `dist/assets/editor.css`)**: Cambiado `.dvh-*` a `min-height` + `height: auto` y forzado `height: auto` en `.tab-content`, `.tab-pane` y sus `InnerBlocks` para que el contenido de cada tab ajuste la altura del contenedor y no se desborde sobre el siguiente tab.
+
 ## [0.11.0] - 2026-12-14
 
 ### Added
