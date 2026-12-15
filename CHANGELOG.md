@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-15
+
+### Added
+- **Tamaño de fuente Mobile en `core/paragraph` (`blocks/core-blocks-extension.js`, `inc/core-blocks-animation.php`, `assets/scss/_base.scss`)**: Agregado panel *Tamaño de fuente (Mobile)* con `FontSizePicker` que inyecta `.has-mobile-font-size` y `--ileben-mobile-font-size` vía `WP_HTML_Tag_Processor` para sobrescribir el tamaño en `< 768px`.
+
 ## [0.15.0] - 2026-12-15
 
 ### Added

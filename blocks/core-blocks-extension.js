@@ -7,8 +7,15 @@
     const { addFilter } = wp.hooks;
     const { Fragment, createElement: el } = wp.element;
     const { InspectorControls } = wp.blockEditor;
-    const { PanelBody, SelectControl, RangeControl, ToggleControl, TextControl } = wp.components;
+    const { PanelBody, SelectControl, RangeControl, ToggleControl, TextControl, FontSizePicker } = wp.components;
     const { createHigherOrderComponent } = wp.compose;
+
+    const FALLBACK_FONT_SIZES = [
+        { name: 'Small', slug: 'small', size: '0.875rem' },
+        { name: 'Medium', slug: 'medium', size: '1rem' },
+        { name: 'Large', slug: 'large', size: '1.25rem' },
+        { name: 'Extra Large', slug: 'x-large', size: '1.5rem' }
+    ];
 
     // Bloques que extenderemos
     const allowedBlocks = ['core/heading', 'core/paragraph', 'core/image'];
@@ -86,6 +93,7 @@
                 ...settings.attributes,
                 // Animation attributes
                 animationType: { type: 'string' },
+                ...(name === 'core/paragraph' ? { mobileFontSize: { type: 'string' } } : {}),
                 animationTrigger: { type: 'string' },
                 animationDuration: { type: 'number' },
                 animationDelay: { type: 'number' },
@@ -349,6 +357,22 @@
                                 onChange: (value) => setAttributes({ splitTextStagger: value })
                             })
                         )
+                    ),
+
+                    props.name === 'core/paragraph' &&
+                    el(
+                        PanelBody,
+                        {
+                            title: __('Tamaño de fuente (Mobile)', 'ileben-landing'),
+                            initialOpen: false
+                        },
+                        el(FontSizePicker, {
+                            __next40pxDefaultSize: true,
+                            fontSizes: (wp.data && wp.data.select('core/block-editor') && wp.data.select('core/block-editor').getSettings()?.fontSizes) || FALLBACK_FONT_SIZES,
+                            value: attributes.mobileFontSize || undefined,
+                            onChange: (value) => setAttributes({ mobileFontSize: value ? String(value) : '' }),
+                            withReset: true
+                        })
                     )
                 )
             );

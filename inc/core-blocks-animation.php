@@ -160,3 +160,33 @@ function ileben_add_animation_to_core_blocks($block_content, $block) {
 }
 
 add_filter('render_block', 'ileben_add_animation_to_core_blocks', 10, 2);
+
+/**
+ * Apply responsive mobile font size to core/paragraph when mobileFontSize is set.
+ */
+function ileben_add_mobile_font_size_to_paragraph($block_content, $block)
+{
+    if (empty($block['attrs']['mobileFontSize'])) {
+        return $block_content;
+    }
+
+    $val = trim((string) $block['attrs']['mobileFontSize']);
+    if (!preg_match('/^(\d+(\.\d+)?(px|rem|em|vw|vh|%)|var\(--wp--preset--font-size--[a-z0-9-]+\))$/i', $val)) {
+        return $block_content;
+    }
+
+    if (class_exists('WP_HTML_Tag_Processor')) {
+        $processor = new WP_HTML_Tag_Processor($block_content);
+        if ($processor->next_tag('P')) {
+            $processor->add_class('has-mobile-font-size');
+            $existing_style = (string) $processor->get_attribute('style');
+            $existing_style = rtrim(trim($existing_style), ';');
+            $new_style = ($existing_style !== '' ? $existing_style . '; ' : '') . '--ileben-mobile-font-size: ' . $val;
+            $processor->set_attribute('style', $new_style);
+            return $processor->get_updated_html();
+        }
+    }
+
+    return $block_content;
+}
+add_filter('render_block_core/paragraph', 'ileben_add_mobile_font_size_to_paragraph', 10, 2);
