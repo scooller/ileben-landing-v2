@@ -1456,6 +1456,14 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
     --bs-list-group-bg: transparent;
 }
 
+.editor-styles-wrapper .list-group-item {
+    font-size: var(--bs-list-group-font-size, inherit);
+
+    @media (max-width: 767.98px) {
+        font-size: var(--bs-list-group-font-size-mobile, var(--bs-list-group-font-size, inherit));
+    }
+}
+
 .editor-styles-wrapper .list-group-borderless,
 .editor-styles-wrapper .list-group-borderless>.list-group-item {
     border: none !important;

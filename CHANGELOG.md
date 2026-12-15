@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-15
+
+### Added
+- **Tamaño de fuente Desktop y Mobile en `bs-list-group` (`blocks/bs-list-group/`, `assets/scss/_components.scss`)**: Agregado panel *Tipografía* con controles nativos `FontSizePicker` para `fontSizeDesktop` (`--bs-list-group-font-size`) y `fontSizeMobile` (`--bs-list-group-font-size-mobile` bajo `< 768px` con fallback automático al valor desktop).
+
 ## [0.14.1] - 2026-12-15
 
 ### Fixed

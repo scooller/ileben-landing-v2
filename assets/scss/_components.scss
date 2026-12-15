@@ -364,6 +364,10 @@ body.glass-active[data-bs-theme="dark"] {
 
 .list-group-item {
   font-size: var(--bs-list-group-font-size, inherit);
+
+  @include media-breakpoint-down(md) {
+    font-size: var(--bs-list-group-font-size-mobile, var(--bs-list-group-font-size, inherit));
+  }
 }
 
 .carousel-control-prev,

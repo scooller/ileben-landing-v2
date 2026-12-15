@@ -6,8 +6,15 @@
     const { __ } = wp.i18n;
     const { registerBlockType } = wp.blocks;
     const { InspectorControls, InnerBlocks, useBlockProps } = wp.blockEditor;
-    const { PanelBody, ToggleControl, SelectControl } = wp.components;
+    const { PanelBody, ToggleControl, SelectControl, FontSizePicker } = wp.components;
     const { createElement, Fragment } = wp.element;
+
+    const FALLBACK_FONT_SIZES = [
+        { name: 'Small', slug: 'small', size: '0.875rem' },
+        { name: 'Medium', slug: 'medium', size: '1rem' },
+        { name: 'Large', slug: 'large', size: '1.25rem' },
+        { name: 'Extra Large', slug: 'x-large', size: '1.5rem' }
+    ];
 
     registerBlockType('bootstrap-theme/bs-list-group', {
         apiVersion: 3,
@@ -37,6 +44,14 @@
             mobileGrid2: {
                 type: 'boolean',
                 default: false
+            },
+            fontSizeDesktop: {
+                type: 'string',
+                default: ''
+            },
+            fontSizeMobile: {
+                type: 'string',
+                default: ''
             },
             numbered: {
                 type: 'boolean',
@@ -82,6 +97,16 @@
                 attributes.numbered ? 'list-group-numbered' : ''
             ].filter(Boolean).join(' ');
 
+            const editorFontSizes = (wp.data && wp.data.select('core/block-editor') && wp.data.select('core/block-editor').getSettings()?.fontSizes) || [];
+            const fontSizes = editorFontSizes.length ? editorFontSizes : FALLBACK_FONT_SIZES;
+
+            const previewStyle = Object.assign(
+                {},
+                blockProps.style || {},
+                attributes.fontSizeDesktop ? { '--bs-list-group-font-size': attributes.fontSizeDesktop } : {},
+                attributes.fontSizeMobile ? { '--bs-list-group-font-size-mobile': attributes.fontSizeMobile } : {}
+            );
+
             const tagName = attributes.numbered ? 'ol' : 'ul';
             return createElement(Fragment, {},
                 createElement(InspectorControls, {},
@@ -124,11 +149,30 @@
                             checked: attributes.numbered,
                             onChange: (value) => setAttributes({ numbered: value })
                         })
+                    ),
+                    createElement(PanelBody, { title: __('Tipografía', 'ileben-landing'), initialOpen: false },
+                        createElement('p', { style: { fontWeight: 600, marginBottom: '6px' } }, __('Tamaño de fuente (Desktop)', 'ileben-landing')),
+                        createElement(FontSizePicker, {
+                            __next40pxDefaultSize: true,
+                            fontSizes: fontSizes,
+                            value: attributes.fontSizeDesktop || undefined,
+                            onChange: (value) => setAttributes({ fontSizeDesktop: value ? String(value) : '' }),
+                            withReset: true
+                        }),
+                        createElement('p', { style: { fontWeight: 600, margin: '16px 0 6px' } }, __('Tamaño de fuente (Mobile < 768px)', 'ileben-landing')),
+                        createElement(FontSizePicker, {
+                            __next40pxDefaultSize: true,
+                            fontSizes: fontSizes,
+                            value: attributes.fontSizeMobile || undefined,
+                            onChange: (value) => setAttributes({ fontSizeMobile: value ? String(value) : '' }),
+                            withReset: true
+                        })
                     )
                 ),
                 createElement(tagName, 
                     Object.assign({}, blockProps, { 
-                        className: `${listClasses} ${blockProps.className || ''}`.trim()
+                        className: `${listClasses} ${blockProps.className || ''}`.trim(),
+                        style: previewStyle
                     }),
                     createElement(InnerBlocks, {
                         allowedBlocks: ['bootstrap-theme/bs-list-group-item'],
