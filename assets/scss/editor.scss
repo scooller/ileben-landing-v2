@@ -1462,6 +1462,11 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
     @media (max-width: 767.98px) {
         font-size: var(--bs-list-group-font-size-mobile, var(--bs-list-group-font-size, inherit));
     }
+
+    &.d-flex>.wp-block-image,
+    &.d-flex>figure {
+        flex-shrink: 0;
+    }
 }
 
 .editor-styles-wrapper .list-group-borderless,

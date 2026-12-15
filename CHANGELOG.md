@@ -4,6 +4,14 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-15
+
+### Changed
+- **Bootstrap 5.3.9 (`package.json`, `functions.php`)**: Actualizado Bootstrap de `5.3.8` (npm) / `5.3.3` (CDN) a `5.3.9` en ambos lados.
+
+### Fixed
+- **Íconos/imágenes en `.list-group-item.d-flex` (`assets/scss/_components.scss`, `assets/scss/editor.scss`)**: Agregado `flex-shrink: 0` a `> .wp-block-image` / `> figure` para evitar que Flexbox comprima los íconos cuando el texto adyacente salta a varias líneas.
+
 ## [0.16.0] - 2026-12-15
 
 ### Added

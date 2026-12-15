@@ -16,7 +16,7 @@ define('ILEBEN_THEME_URI', get_template_directory_uri());
 define('ILEBEN_FA_VERSION', '7.2.0');
 define('ILEBEN_FA_URL', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@' . ILEBEN_FA_VERSION . '/css/all.min.css');
 
-define('ILEBEN_BS_VERSION', '5.3.3');
+define('ILEBEN_BS_VERSION', '5.3.9');
 define('ILEBEN_BS_CSS_URL', 'https://cdn.jsdelivr.net/npm/bootstrap@' . ILEBEN_BS_VERSION . '/dist/css/bootstrap.min.css');
 
 define('ILEBEN_SELECT2_VERSION', '4.1.0-rc.0');

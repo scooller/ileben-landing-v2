@@ -368,6 +368,11 @@ body.glass-active[data-bs-theme="dark"] {
   @include media-breakpoint-down(md) {
     font-size: var(--bs-list-group-font-size-mobile, var(--bs-list-group-font-size, inherit));
   }
+
+  &.d-flex > .wp-block-image,
+  &.d-flex > figure {
+    flex-shrink: 0;
+  }
 }
 
 .carousel-control-prev,

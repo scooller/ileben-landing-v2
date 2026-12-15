@@ -1,6 +1,6 @@
 {
   "name": "ileben-landing-v2",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@fancyapps/ui": "^6.1",
-    "bootstrap": "^5.3",
+    "bootstrap": "^5.3.9",
     "gsap": "^3.14",
     "swiper": "^12.0"
   },
