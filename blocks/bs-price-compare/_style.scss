@@ -1,0 +1,112 @@
+.bs-price-compare {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: var(--bs-price-fs, 2.25rem);
+    line-height: 1.1;
+
+    .bs-price-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.15em;
+    }
+
+    .bs-price-label {
+        font-size: 0.36em;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1.2;
+    }
+
+    .bs-price-value {
+        font-size: 1em;
+        font-weight: 300;
+        white-space: nowrap;
+
+        strong,
+        b {
+            font-weight: 700;
+        }
+
+        sup {
+            font-size: 0.55em;
+            top: -0.45em;
+        }
+    }
+
+    .bs-price-striked {
+        position: relative;
+        display: inline-block;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: -4%;
+            right: -4%;
+            top: 50%;
+            height: 0.09em;
+            min-height: 2px;
+            background-color: var(--bs-price-strike, #e51937);
+            transform: translateY(-50%) rotate(11deg);
+            pointer-events: none;
+        }
+    }
+
+    .bs-price-divider {
+        background-color: currentColor;
+        opacity: 0.45;
+        flex-shrink: 0;
+    }
+
+    &.bs-price-desktop-horizontal {
+        flex-direction: row;
+
+        > .bs-price-divider {
+            width: 1px;
+            align-self: stretch;
+            min-height: 1.5em;
+        }
+    }
+
+    &.bs-price-desktop-vertical {
+        flex-direction: column;
+        gap: 0.75rem;
+
+        > .bs-price-divider {
+            height: 1px;
+            width: 60%;
+            min-height: 0;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        font-size: var(--bs-price-fs-mobile, var(--bs-price-fs, 1.75rem));
+
+        &.bs-price-mobile-horizontal {
+            flex-direction: row;
+            gap: 1rem;
+
+            > .bs-price-divider {
+                width: 1px;
+                height: auto;
+                align-self: stretch;
+                min-height: 1.5em;
+            }
+        }
+
+        &.bs-price-mobile-vertical {
+            flex-direction: column;
+            gap: 0.75rem;
+
+            > .bs-price-divider {
+                height: 1px;
+                width: 60%;
+                min-height: 0;
+                align-self: center;
+            }
+        }
+    }
+}

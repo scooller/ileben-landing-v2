@@ -121,7 +121,8 @@ function bootstrap_theme_block_editor_assets()
         'bs-construction-stage',
         'bs-counter-card',
         'bs-card-group',
-        'bs-latest-posts'
+        'bs-latest-posts',
+        'bs-price-compare'
     ];
 
     // Add WooCommerce blocks only if WooCommerce is active

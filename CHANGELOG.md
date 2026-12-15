@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-15
+
+### Added
+- **Nuevo bloque `bs-price-compare` (`blocks/bs-price-compare/`)**: Bloque Gutenberg "Precio Antes / Después" con textos editables inline (`RichText`), tachado diagonal personalizable (`strikeColor`), orientación independiente para desktop y mobile (`horizontal` / `vertical`) y tamaño de fuente responsive (`fontSizeDesktop` / `fontSizeMobile`).
+
 ## [0.16.1] - 2026-12-15
 
 ### Changed
