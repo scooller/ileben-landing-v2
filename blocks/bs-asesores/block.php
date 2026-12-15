@@ -68,11 +68,13 @@ function bootstrap_theme_render_bs_asesores_block($attributes, $content, $block)
             // Build hrefs
             $wa_href = '';
             $wa_number = '';
+            $tel_href = '';
             if ($phone !== '') {
                 $digits = preg_replace('/\D+/', '', $phone);
                 if ($digits !== '') {
                     $wa_number = function_exists('str_starts_with') && str_starts_with($digits, '56') ? $digits : '56' . $digits;
                     $wa_href = 'https://wa.me/' . $wa_number;
+                    $tel_href = 'tel:+' . $wa_number;
                 }
             }
             $mailto_href = $email !== '' ? 'mailto:' . sanitize_email($email) : '';
@@ -120,20 +122,28 @@ function bootstrap_theme_render_bs_asesores_block($attributes, $content, $block)
                             <?php endif; ?>
                             <div class="card-text">
                                 <?php if ($show_text && $show_phone && $phone !== '') : ?>
-                                    <div class="small mb-1"><?php echo esc_html($phone); ?></div>
+                                    <div class="small mb-1">
+                                        <?php if ($tel_href !== '') : ?>
+                                            <a class="link_telefono text-reset text-decoration-none" href="<?php echo esc_url($tel_href); ?>"><?php echo esc_html($phone); ?></a>
+                                        <?php else : ?>
+                                            <?php echo esc_html($phone); ?>
+                                        <?php endif; ?>
+                                    </div>
                                 <?php endif; ?>
                                 <?php if ($show_text && $show_email && $email !== '') : ?>
-                                    <div class="small mb-2"><?php echo esc_html($email); ?></div>
+                                    <div class="small mb-2">
+                                        <a class="link_email text-reset text-decoration-none" href="<?php echo esc_url($mailto_href); ?>"><?php echo esc_html($email); ?></a>
+                                    </div>
                                 <?php endif; ?>
                                 <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
                                     <?php if ($show_actions && $show_phone && $wa_href !== '') : ?>
-                                        <a class="btn btn-success btn-sm" href="<?php echo esc_url($wa_href); ?>" target="_blank" rel="noopener noreferrer">
+                                        <a class="btn btn-success btn-sm link_whatsapp" href="<?php echo esc_url($wa_href); ?>" target="_blank" rel="noopener noreferrer">
                                             <i class="fa-brands fa-whatsapp"></i>
                                             <?php esc_html_e('WhatsApp', 'bootstrap-theme'); ?>
                                         </a>
                                     <?php endif; ?>
                                     <?php if ($show_actions && $show_email && $mailto_href !== '') : ?>
-                                        <a class="btn btn-danger btn-sm" href="<?php echo esc_url($mailto_href); ?>">
+                                        <a class="btn btn-danger btn-sm link_email" href="<?php echo esc_url($mailto_href); ?>">
                                             <i class="fa-solid fa-at"></i>
                                             <?php esc_html_e('Escríbeme', 'bootstrap-theme'); ?>
                                         </a>
@@ -167,20 +177,28 @@ function bootstrap_theme_render_bs_asesores_block($attributes, $content, $block)
                                         <?php endif; ?>
                                         <div class="card-text">
                                             <?php if ($show_text && $show_phone && $phone !== '') : ?>
-                                                <div class="small mb-1"><?php echo esc_html($phone); ?></div>
+                                                <div class="small mb-1">
+                                                    <?php if ($tel_href !== '') : ?>
+                                                        <a class="link_telefono text-reset text-decoration-none" href="<?php echo esc_url($tel_href); ?>"><?php echo esc_html($phone); ?></a>
+                                                    <?php else : ?>
+                                                        <?php echo esc_html($phone); ?>
+                                                    <?php endif; ?>
+                                                </div>
                                             <?php endif; ?>
                                             <?php if ($show_text && $show_email && $email !== '') : ?>
-                                                <div class="small mb-2"><?php echo esc_html($email); ?></div>
+                                                <div class="small mb-2">
+                                                    <a class="link_email text-reset text-decoration-none" href="<?php echo esc_url($mailto_href); ?>"><?php echo esc_html($email); ?></a>
+                                                </div>
                                             <?php endif; ?>
                                             <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
                                                 <?php if ($show_actions && $show_phone && $wa_href !== '') : ?>
-                                                    <a class="btn btn-success btn-sm" href="<?php echo esc_url($wa_href); ?>" target="_blank" rel="noopener noreferrer">
+                                                    <a class="btn btn-success btn-sm link_whatsapp" href="<?php echo esc_url($wa_href); ?>" target="_blank" rel="noopener noreferrer">
                                                         <i class="fa-brands fa-whatsapp"></i>
                                                         <?php esc_html_e('WhatsApp', 'bootstrap-theme'); ?>
                                                     </a>
                                                 <?php endif; ?>
                                                 <?php if ($show_actions && $show_email && $mailto_href !== '') : ?>
-                                                    <a class="btn btn-danger btn-sm" href="<?php echo esc_url($mailto_href); ?>">
+                                                    <a class="btn btn-danger btn-sm link_email" href="<?php echo esc_url($mailto_href); ?>">
                                                         <i class="fa-solid fa-at"></i>
                                                         <?php esc_html_e('Escríbeme', 'bootstrap-theme'); ?>
                                                     </a>

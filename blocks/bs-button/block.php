@@ -23,6 +23,7 @@ function bootstrap_theme_render_bs_button_block($attributes, $content, $block) {
     $text          = $attributes['text'] ?? __('Button', 'ileben-landing');
     $icon          = $attributes['icon'] ?? '';
     $iconPosition  = $attributes['iconPosition'] ?? 'left'; // 'left' | 'right'
+    $utmEvent      = sanitize_key((string) ($attributes['utmEvent'] ?? ''));
     
     // Build button classes
     $classes = array('btn');
@@ -66,21 +67,25 @@ function bootstrap_theme_render_bs_button_block($attributes, $content, $block) {
         $button_content = esc_html($text);
     }
     
+    $utm_attr = $utmEvent !== '' ? ' data-utm-event="' . esc_attr($utmEvent) . '"' : '';
+
     // Render button
     if (!empty($link)) {
         $output = sprintf(
-            '<a href="%s" class="%s" target="%s"%s>%s</a>',
+            '<a href="%s" class="%s" target="%s"%s%s>%s</a>',
             esc_url($link),
             esc_attr($class_string),
             esc_attr($target),
             $disabled ? ' aria-disabled="true"' : '',
+            $utm_attr,
             $button_content
         );
     } else {
         $output = sprintf(
-            '<button type="button" class="%s"%s>%s</button>',
+            '<button type="button" class="%s"%s%s>%s</button>',
             esc_attr($class_string),
             $disabled ? ' disabled' : '',
+            $utm_attr,
             $button_content
         );
     }
@@ -136,6 +141,10 @@ function bootstrap_theme_register_bs_button_block() {
             'iconPosition' => array(
                 'type' => 'string',
                 'default' => 'left'
+            ),
+            'utmEvent' => array(
+                'type' => 'string',
+                'default' => ''
             ),
             'className' => array(
                 'type' => 'string',

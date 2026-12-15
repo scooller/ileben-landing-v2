@@ -26,6 +26,7 @@
             disabled: { type: 'boolean', default: false },
             icon: { type: 'string', default: '' },
             iconPosition: { type: 'string', default: 'left' },
+            utmEvent: { type: 'string', default: '' },
             preview: { type: 'boolean', default: false },
             className: { type: 'string', default: '' }
         },
@@ -97,6 +98,25 @@
                     label: __('Disabled', 'ileben-landing'),
                     checked: attributes.disabled,
                     onChange: (value) => setAttributes({ disabled: value })
+                }),
+                createElement(SelectControl, {
+                    __next40pxDefaultSize: true,
+                    label: __('Evento UTM / Analytics', 'ileben-landing'),
+                    value: attributes.utmEvent || '',
+                    options: [
+                        { label: __('Ninguno', 'ileben-landing'), value: '' },
+                        { label: 'brochure_download', value: 'brochure_download' },
+                        { label: 'tour_virtual_click', value: 'tour_virtual_click' },
+                        { label: 'cotizar_click', value: 'cotizar_click' },
+                        { label: 'schedule_visit', value: 'schedule_visit' },
+                        { label: 'map_click', value: 'map_click' },
+                        { label: 'wa_link', value: 'wa_link' },
+                        { label: 'click_email', value: 'click_email' },
+                        { label: 'click_phone', value: 'click_phone' },
+                        { label: 'reserve_click', value: 'reserve_click' },
+                        { label: 'checkout_start', value: 'checkout_start' }
+                    ],
+                    onChange: (value) => setAttributes({ utmEvent: value })
                 })
             );
 

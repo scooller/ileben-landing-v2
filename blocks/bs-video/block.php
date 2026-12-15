@@ -30,7 +30,7 @@ function bootstrap_theme_render_bs_video_block($attributes, $content, $block)
         return '';
     }
 
-    $classes = array('bs-video-wrapper', 'position-relative');
+    $classes = array('bs-video-wrapper', 'bs-video', 'position-relative');
     if (function_exists('bootstrap_theme_add_custom_classes')) {
         $classes = bootstrap_theme_add_custom_classes($classes, $attributes, $block);
     }

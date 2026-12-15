@@ -18,6 +18,7 @@ export function initPlantasFilter() {
     selects.forEach((select) => {
       select.addEventListener('change', () => {
         filterSlides();
+        window.utmTagLeben?.track('plant_filter');
       });
     });
 

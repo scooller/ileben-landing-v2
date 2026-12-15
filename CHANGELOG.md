@@ -4,6 +4,18 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-15
+
+### Added
+- **Integración de marcajes `utm-tag-leben` en bloques**:
+  - `bs-button`: agregado selector `utmEvent` que emite `data-utm-event` (`brochure_download`, `tour_virtual_click`, `cotizar_click`, `schedule_visit`, `map_click`, `wa_link`, `click_email`, `click_phone`, `reserve_click`, `checkout_start`).
+  - `bs-asesores`: teléfono y email de texto convertidos en enlaces `<a class="link_telefono" href="tel:...">` y `<a class="link_email" href="mailto:...">`.
+  - `bs-plantas-slider` (`assets/js/plantas-filter.js`): dispara `window.utmTagLeben?.track('plant_filter')` al cambiar filtros.
+  - `bs-cart`: agregado `data-utm-event="checkout_start"` al botón de Checkout.
+
+### Fixed
+- **Marcaje `video_play` en `bs-video` (`blocks/bs-video/block.php`)**: Agregada clase `bs-video` al wrapper para que el evento dispare incluso sin máscara ni overlay.
+
 ## [0.12.1] - 2026-12-15
 
 ### Changed

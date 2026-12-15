@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Bootstrap Cart Block
  * 
@@ -309,7 +309,7 @@ function bootstrap_theme_render_bs_cart_block($attributes, $content, $block) {
                 <a href="<?php echo esc_url(wc_get_cart_url()); ?>" class="btn btn-outline-primary flex-grow-1">
                     <?php esc_html_e('View Cart', 'ileben-landing'); ?>
                 </a>
-                <a href="<?php echo esc_url(wc_get_checkout_url()); ?>" class="btn btn-primary flex-grow-1">
+                <a href="<?php echo esc_url(wc_get_checkout_url()); ?>" class="btn btn-primary flex-grow-1" data-utm-event="checkout_start">
                     <?php esc_html_e('Checkout', 'ileben-landing'); ?>
                 </a>
             </div>
