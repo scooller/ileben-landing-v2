@@ -348,6 +348,20 @@ body.glass-active[data-bs-theme="dark"] {
   --bs-list-group-bg: transparent;
 }
 
+.list-group-mobile-grid-2 {
+  @include media-breakpoint-down(md) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+
+    > .list-group-item {
+      width: auto;
+      margin: 0;
+      border-top-width: var(--bs-list-group-border-width);
+    }
+  }
+}
+
 .list-group-item {
   font-size: var(--bs-list-group-font-size);
 }

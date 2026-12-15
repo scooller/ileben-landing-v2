@@ -34,6 +34,10 @@
                 type: 'string',
                 default: ''
             },
+            mobileGrid2: {
+                type: 'boolean',
+                default: false
+            },
             numbered: {
                 type: 'boolean',
                 default: false
@@ -74,6 +78,7 @@
                 attributes.border === false ? 'list-group-borderless' : '',
                 attributes.verticalBorder ? 'list-group-vertical-border' : '',
                 attributes.horizontal ? `list-group-${attributes.horizontal}` : '',
+                attributes.mobileGrid2 ? 'list-group-mobile-grid-2' : '',
                 attributes.numbered ? 'list-group-numbered' : ''
             ].filter(Boolean).join(' ');
 
@@ -106,6 +111,12 @@
                             value: attributes.horizontal,
                             options: horizontalOptions,
                             onChange: (value) => setAttributes({ horizontal: value })
+                        }),
+                        createElement(ToggleControl, {
+                            label: __('Grid 2 columnas en mobile', 'ileben-landing'),
+                            help: __('Muestra los elementos de 2 en 2 en pantallas pequeñas (< 768px)', 'ileben-landing'),
+                            checked: !!attributes.mobileGrid2,
+                            onChange: (value) => setAttributes({ mobileGrid2: value })
                         }),
                         createElement(ToggleControl, {
                             label: __('Numbered', 'ileben-landing'),

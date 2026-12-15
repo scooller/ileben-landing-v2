@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-15
+
+### Added
+- **Grid de 2 columnas en mobile para `bs-list-group` (`blocks/bs-list-group/`, `assets/scss/_components.scss`)**: Agregado toggle `mobileGrid2` ("Grid 2 columnas en mobile") que aplica `.list-group-mobile-grid-2` (`display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))` bajo `md` / `< 768px`).
+
 ## [0.13.0] - 2026-12-15
 
 ### Added

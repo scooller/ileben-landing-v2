@@ -20,6 +20,7 @@ function bootstrap_theme_render_bs_list_group_block($attributes, $content, $bloc
     $vertical_border = $attributes['verticalBorder'] ?? false;
     $numbered = $attributes['numbered'] ?? false;
     $horizontal = $attributes['horizontal'] ?? '';
+    $mobile_grid_2 = !empty($attributes['mobileGrid2']);
 
     // Build list group classes
     $classes = array('list-group');
@@ -42,6 +43,10 @@ function bootstrap_theme_render_bs_list_group_block($attributes, $content, $bloc
 
     if (!empty($horizontal)) {
         $classes[] = 'list-group-' . $horizontal;
+    }
+
+    if ($mobile_grid_2) {
+        $classes[] = 'list-group-mobile-grid-2';
     }
 
     // Add custom CSS classes from Advanced panel
@@ -99,6 +104,10 @@ function bootstrap_theme_register_bs_list_group_block()
             'horizontal' => array(
                 'type' => 'string',
                 'default' => ''
+            ),
+            'mobileGrid2' => array(
+                'type' => 'boolean',
+                'default' => false
             ),
             'className' => array(
                 'type' => 'string',
