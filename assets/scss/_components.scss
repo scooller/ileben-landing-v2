@@ -354,7 +354,7 @@ body.glass-active[data-bs-theme="dark"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
 
-    > .list-group-item {
+    >.list-group-item {
       width: auto;
       margin: 0;
       border-top-width: var(--bs-list-group-border-width);
@@ -369,9 +369,10 @@ body.glass-active[data-bs-theme="dark"] {
     font-size: var(--bs-list-group-font-size-mobile, var(--bs-list-group-font-size, inherit));
   }
 
-  &.d-flex > .wp-block-image,
-  &.d-flex > figure {
+  &.d-flex>.wp-block-image,
+  &.d-flex>figure {
     flex-shrink: 0;
+    display: flex;
   }
 }
 
