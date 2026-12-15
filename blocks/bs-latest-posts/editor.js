@@ -29,6 +29,7 @@
             columnsMobile: { type: 'number', default: 1 },
             columnsTablet: { type: 'number', default: 2 },
             columnsDesktop: { type: 'number', default: 3 },
+            gutter: { type: 'number', default: 4 },
             enableCarousel: { type: 'boolean', default: true },
             showArrows: { type: 'boolean', default: true },
             showPagination: { type: 'boolean', default: false },
@@ -143,6 +144,20 @@
                             onChange: (v) => setAttributes({ columnsDesktop: v }),
                             min: 1,
                             max: 6
+                        }),
+                        h(SelectControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('Espaciado entre elementos', 'ileben-landing'),
+                            value: String(attributes.gutter ?? 4),
+                            options: [
+                                { label: __('Sin espacio (0)', 'ileben-landing'), value: '0' },
+                                { label: '0.25rem (g-1)', value: '1' },
+                                { label: '0.5rem (g-2)', value: '2' },
+                                { label: '1rem (g-3)', value: '3' },
+                                { label: '1.5rem (g-4)', value: '4' },
+                                { label: '3rem (g-5)', value: '5' }
+                            ],
+                            onChange: (v) => setAttributes({ gutter: Number(v) })
                         }),
                         h(ToggleControl, {
                             label: __('Activar carousel si supera columnas desktop', 'ileben-landing'),

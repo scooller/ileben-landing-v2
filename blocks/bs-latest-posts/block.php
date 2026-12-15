@@ -271,6 +271,8 @@ function bootstrap_theme_render_bs_latest_posts_block($attributes, $content, $bl
     $cols_mobile  = max(1, min(6, (int) ($attributes['columnsMobile'] ?? 1)));
     $cols_tablet  = max(1, min(6, (int) ($attributes['columnsTablet'] ?? 2)));
     $cols_desktop = max(1, min(6, (int) ($attributes['columnsDesktop'] ?? 3)));
+    $gutter       = max(0, min(5, isset($attributes['gutter']) ? (int) $attributes['gutter'] : 4));
+    $space_between = [0 => 0, 1 => 4, 2 => 8, 3 => 16, 4 => 24, 5 => 48][$gutter];
 
     $enable_carousel = !isset($attributes['enableCarousel']) || !empty($attributes['enableCarousel']);
     $show_arrows     = !isset($attributes['showArrows']) || !empty($attributes['showArrows']);
@@ -423,12 +425,13 @@ function bootstrap_theme_render_bs_latest_posts_block($attributes, $content, $bl
                     data-slides-mobile="<?php echo esc_attr((string) $cols_mobile); ?>"
                     data-slides-tablet="<?php echo esc_attr((string) $cols_tablet); ?>"
                     data-slides-desktop="<?php echo esc_attr((string) $cols_desktop); ?>"
+                    data-space-between="<?php echo esc_attr((string) $space_between); ?>"
                     data-loop="<?php echo $loop ? 'true' : 'false'; ?>"
                     data-nav="<?php echo $show_arrows ? 'true' : 'false'; ?>"
                     data-pagination="<?php echo $show_pagination ? 'true' : 'false'; ?>">
                     <div class="swiper-wrapper bs-latest-posts-list">
         <?php else : ?>
-            <div class="row row-cols-<?php echo esc_attr((string) $cols_mobile); ?> row-cols-md-<?php echo esc_attr((string) $cols_tablet); ?> row-cols-lg-<?php echo esc_attr((string) $cols_desktop); ?> g-4 bs-latest-posts-list">
+            <div class="row row-cols-<?php echo esc_attr((string) $cols_mobile); ?> row-cols-md-<?php echo esc_attr((string) $cols_tablet); ?> row-cols-lg-<?php echo esc_attr((string) $cols_desktop); ?> g-<?php echo esc_attr((string) $gutter); ?> bs-latest-posts-list">
         <?php endif; ?>
 
         <?php foreach ($posts as $index => $post_obj) :
@@ -638,6 +641,7 @@ function bootstrap_theme_register_bs_latest_posts_block()
             'columnsMobile'           => ['type' => 'number', 'default' => 1],
             'columnsTablet'           => ['type' => 'number', 'default' => 2],
             'columnsDesktop'          => ['type' => 'number', 'default' => 3],
+            'gutter'                  => ['type' => 'number', 'default' => 4],
             'enableCarousel'          => ['type' => 'boolean', 'default' => true],
             'showArrows'              => ['type' => 'boolean', 'default' => true],
             'showPagination'          => ['type' => 'boolean', 'default' => false],

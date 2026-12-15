@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-15
+
+### Added
+- **Espaciado configurable en `bs-latest-posts` (`blocks/bs-latest-posts/`)**: Agregado selector `gutter` (`0`–`5`, default `4`) en el panel *Layout y Carousel* que aplica `g-{n}` en modo grilla y `data-space-between` (`0/4/8/16/24/48` px) en modo carrusel Swiper.
+
 ## [0.11.1] - 2026-12-15
 
 ### Fixed

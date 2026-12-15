@@ -41,7 +41,7 @@ export function initLatestPosts() {
       swiper = new Swiper(swiperEl, {
         modules: [Navigation, Pagination],
         slidesPerView: Number(ds.slidesMobile) || 1,
-        spaceBetween: 24,
+        spaceBetween: ds.spaceBetween !== undefined ? Number(ds.spaceBetween) : 24,
         loop: ds.loop === 'true',
         speed: 450,
         breakpoints: {
