@@ -271,8 +271,8 @@ function bootstrap_theme_render_bs_latest_posts_block($attributes, $content, $bl
     $cols_mobile  = max(1, min(6, (int) ($attributes['columnsMobile'] ?? 1)));
     $cols_tablet  = max(1, min(6, (int) ($attributes['columnsTablet'] ?? 2)));
     $cols_desktop = max(1, min(6, (int) ($attributes['columnsDesktop'] ?? 3)));
-    $gutter       = max(0, min(5, isset($attributes['gutter']) ? (int) $attributes['gutter'] : 4));
-    $space_between = [0 => 0, 1 => 4, 2 => 8, 3 => 16, 4 => 24, 5 => 48][$gutter];
+    $gutter            = max(0, min(5, isset($attributes['gutter']) ? (int) $attributes['gutter'] : 4));
+    $space_between_rem = [0 => '0', 1 => '0.25', 2 => '0.5', 3 => '1', 4 => '1.5', 5 => '3'][$gutter];
 
     $enable_carousel = !isset($attributes['enableCarousel']) || !empty($attributes['enableCarousel']);
     $show_arrows     = !isset($attributes['showArrows']) || !empty($attributes['showArrows']);
@@ -425,7 +425,7 @@ function bootstrap_theme_render_bs_latest_posts_block($attributes, $content, $bl
                     data-slides-mobile="<?php echo esc_attr((string) $cols_mobile); ?>"
                     data-slides-tablet="<?php echo esc_attr((string) $cols_tablet); ?>"
                     data-slides-desktop="<?php echo esc_attr((string) $cols_desktop); ?>"
-                    data-space-between="<?php echo esc_attr((string) $space_between); ?>"
+                    data-space-between-rem="<?php echo esc_attr($space_between_rem); ?>"
                     data-loop="<?php echo $loop ? 'true' : 'false'; ?>"
                     data-nav="<?php echo $show_arrows ? 'true' : 'false'; ?>"
                     data-pagination="<?php echo $show_pagination ? 'true' : 'false'; ?>">

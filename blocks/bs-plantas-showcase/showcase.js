@@ -129,7 +129,7 @@
 
         // ── Render carousel slides ──
         function renderCarousel(items) {
-            inner.innerHTML = '';
+            inner.replaceChildren();
             updateShownPlants(items.length);
 
             if (!items.length) {

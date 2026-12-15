@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-15
+
+### Changed
+- **Espaciado en `rem` reales en `bs-latest-posts` (`blocks/bs-latest-posts/block.php`, `blocks/bs-latest-posts/latest-posts.js`)**: Reemplazado `data-space-between` en `px` fijos por `data-space-between-rem` convertido en cliente según `getComputedStyle(document.documentElement).fontSize` para respetar la escala `rem` en mobile y accesibilidad.
+- **Limpieza DOM moderna en `bs-plantas-showcase` (`blocks/bs-plantas-showcase/showcase.js`)**: Reemplazado `inner.innerHTML = ''` por `inner.replaceChildren()` para evitar HTML parsing innecesario y compatibilidad con Trusted Types.
+
 ## [0.12.0] - 2026-12-15
 
 ### Added

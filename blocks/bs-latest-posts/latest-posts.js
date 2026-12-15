@@ -37,11 +37,13 @@ export function initLatestPosts() {
       const id = ds.sliderId;
       const nav = ds.nav === 'true';
       const pagination = ds.pagination === 'true';
+      const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const spaceBetweenRem = ds.spaceBetweenRem !== undefined ? Number(ds.spaceBetweenRem) : 1.5;
 
       swiper = new Swiper(swiperEl, {
         modules: [Navigation, Pagination],
         slidesPerView: Number(ds.slidesMobile) || 1,
-        spaceBetween: ds.spaceBetween !== undefined ? Number(ds.spaceBetween) : 24,
+        spaceBetween: spaceBetweenRem * rootFontSize,
         loop: ds.loop === 'true',
         speed: 450,
         breakpoints: {
