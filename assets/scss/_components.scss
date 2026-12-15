@@ -363,7 +363,7 @@ body.glass-active[data-bs-theme="dark"] {
 }
 
 .list-group-item {
-  font-size: var(--bs-list-group-font-size);
+  font-size: var(--bs-list-group-font-size, inherit);
 }
 
 .carousel-control-prev,

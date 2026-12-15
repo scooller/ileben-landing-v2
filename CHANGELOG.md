@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-15
+
+### Fixed
+- **Variable CSS indefinida en `.list-group-item` (`assets/scss/_components.scss`)**: Agregado fallback `inherit` en `font-size: var(--bs-list-group-font-size, inherit)` para evitar valores indefinidos en listas sin `.list-group-unstyled` ni `.list-dots`.
+
 ## [0.14.0] - 2026-12-15
 
 ### Added
