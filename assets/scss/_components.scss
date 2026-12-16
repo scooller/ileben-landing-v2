@@ -316,13 +316,15 @@ body.glass-active[data-bs-theme="dark"] {
       width: 1px;
       right: 0;
       top: 0;
+    }
+  }
 
-      @include media-breakpoint-down(md) {
-        top: auto;
-        height: 1px;
-        width: 100%;
-        bottom: -7px;
-      }
+  &:not(.list-group-horizontal) .list-group-item:not(:last-child)::before {
+    @include media-breakpoint-down(md) {
+      top: auto;
+      height: 1px;
+      width: 100%;
+      bottom: -7px;
     }
   }
 }

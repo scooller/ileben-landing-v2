@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-16
+
+### Fixed
+- **Divisor vertical en `bs-list-group` con `Always Horizontal` (`assets/scss/_components.scss`)**: Excluido `.list-group-horizontal` del quiebre mobile (`< 768px`) para que el divisor vertical se mantenga al costado derecho en lugar de pasar abajo.
+
 ## [0.20.0] - 2026-12-16
 
 ### Added
