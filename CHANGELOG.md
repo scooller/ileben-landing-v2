@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-16
+
+### Added
+- **Trigger padre `.parallax-trigger` (`assets/scss/_parallax.scss`, `assets/js/parallax.js`)**: Permite enlazar `bs-parallax` al scroll de cualquier contenedor padre agregando la clase `parallax-trigger` al ancestro (`view-timeline: --bs-parallax-parent` en CSS Scroll-Driven + `el.closest('.parallax-trigger')` en el fallback GSAP).
+
 ## [0.23.0] - 2026-12-16
 
 ### Changed

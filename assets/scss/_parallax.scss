@@ -131,6 +131,21 @@
             animation-timeline: --bs-parallax-view;
             animation-range: cover;
         }
+
+        /* Optional parent trigger: add class "parallax-trigger" to any ancestor container */
+        .parallax-trigger {
+            view-timeline-name: --bs-parallax-parent;
+            view-timeline-axis: block;
+        }
+
+        .parallax-trigger [data-parallax="true"] > [data-parallax-bg="true"],
+        .parallax-trigger [data-parallax="true"] > [data-parallax-content-move="true"] {
+            animation-timeline: --bs-parallax-parent;
+        }
+
+        .parallax-trigger [data-parallax="true"][data-parallax-blur="true"] > [data-parallax-bg="true"] {
+            animation-timeline: --bs-parallax-parent, --bs-parallax-parent;
+        }
     }
 }
 

@@ -44,6 +44,7 @@ async function init() {
 
     elements.forEach((el) => {
         const speed = parseFloat(el.getAttribute('data-parallax-speed')) || 0.5;
+        const trigger = el.closest('.parallax-trigger') || el;
         const start = el.getAttribute('data-parallax-start') || 'top bottom';
         const end = el.getAttribute('data-parallax-end') || 'bottom top';
         const markers = el.getAttribute('data-parallax-markers') === 'true';
@@ -52,7 +53,7 @@ async function init() {
         const bg = el.querySelector(':scope > [data-parallax-bg="true"]');
         if (bg) {
             const maxBg = Math.min(18, 24 * speed);
-            const st = { trigger: el, start, end, scrub: true, markers };
+            const st = { trigger, start, end, scrub: true, markers };
 
             const moveTween = gsap.fromTo(bg, { yPercent: -maxBg }, { yPercent: maxBg, ease: 'none', scrollTrigger: st });
             if (moveTween.scrollTrigger) triggers.push(moveTween.scrollTrigger);
@@ -60,7 +61,7 @@ async function init() {
             if (hasBlur) {
                 const blurImg = bg.querySelector('.bs-parallax-image.has-blur');
                 if (blurImg) blurImg.style.filter = 'none';
-                const blurTl = gsap.timeline({ scrollTrigger: { trigger: el, start, end, scrub: true } });
+                const blurTl = gsap.timeline({ scrollTrigger: { trigger, start, end, scrub: true } });
                 blurTl.fromTo(bg, { filter: 'blur(8px)' }, { filter: 'blur(0px)', ease: 'none' })
                     .to(bg, { filter: 'blur(8px)', ease: 'none' });
                 if (blurTl.scrollTrigger) triggers.push(blurTl.scrollTrigger);
@@ -73,7 +74,7 @@ async function init() {
             const contentTween = gsap.fromTo(content, { yPercent: maxContent }, {
                 yPercent: -maxContent,
                 ease: 'none',
-                scrollTrigger: { trigger: el, start, end, scrub: true }
+                scrollTrigger: { trigger, start, end, scrub: true }
             });
             if (contentTween.scrollTrigger) triggers.push(contentTween.scrollTrigger);
         }
