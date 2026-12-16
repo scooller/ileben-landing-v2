@@ -68,7 +68,7 @@
             },
             height: {
                 type: 'number',
-                default: 25
+                default: 0
             },
             heightMobile: {
                 type: 'number',
@@ -155,11 +155,12 @@
 
                         createElement(RangeControl, {
                             __next40pxDefaultSize: true, label: __('Height Desktop (dvh)', 'ileben-landing'),
-                            value: attributes.height,
-                            min: 1,
+                            help: __('0 = auto (se ajusta al contenido)', 'ileben-landing'),
+                            value: attributes.height || 0,
+                            min: 0,
                             max: 100,
                             step: 0.5,
-                            onChange: (value) => setAttributes({ height: value })
+                            onChange: (value) => setAttributes({ height: value || 0 })
                         }),
 
                         createElement(RangeControl, {
@@ -302,7 +303,8 @@
                             ...blockProps.style,
                             position: 'relative',
                             overflow: 'hidden',
-                            height: attributes.height + 'dvh'
+                            height: attributes.height > 0 ? attributes.height + 'dvh' : 'auto',
+                            minHeight: attributes.height > 0 ? undefined : '160px'
                         }
                     }),
                     // Background layer — video or image
@@ -352,7 +354,7 @@
                         'data-parallax-content': 'true',
                         'data-parallax-content-move': attributes.parallaxContent ? 'true' : 'false',
                         className: 'bs-parallax-content',
-                        style: { position: 'relative', zIndex: 2, padding: '20px', height: attributes.height + 'dvh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }
+                        style: { position: 'relative', zIndex: 2, padding: '20px', height: attributes.height > 0 ? attributes.height + 'dvh' : 'auto', display: 'flex', flexDirection: 'column', justifyContent: 'center' }
                     },
                         createElement('div', { style: { fontSize: '11px', color: '#0073aa', marginBottom: '8px', opacity: 0.7 } },
                             attributes.enableParallax ?

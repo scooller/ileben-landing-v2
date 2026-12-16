@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-16
+
+### Changed
+- **Altura `auto` por defecto en `bs-parallax` (`blocks/bs-parallax/`, `assets/scss/_parallax.scss`)**: Cambiado el valor por defecto de `height` de `25dvh` a `0` (`auto`, se ajusta al contenido), manteniendo soporte de `dvh` en Desktop y Mobile cuando se configura un valor `> 0`.
+
 ## [0.22.1] - 2026-12-16
 
 ### Fixed

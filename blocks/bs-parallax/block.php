@@ -33,7 +33,7 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
     $bg_video_url = $attributes['bgVideoUrl'] ?? '';
     $overlay_color = $attributes['overlayColor'] ?? '';
     $overlay_opacity = isset($attributes['overlayOpacity']) ? floatval($attributes['overlayOpacity']) : 0;
-    $min_height = $attributes['height'] ?? 25;
+    $min_height = isset($attributes['height']) ? floatval($attributes['height']) : 0;
     $height_mobile = isset($attributes['heightMobile']) ? floatval($attributes['heightMobile']) : 0;
     $enable_blur = $to_bool($attributes['enableBlur'] ?? null, true);
     $bg_size = $attributes['bgSize'] ?? 'cover';
@@ -59,7 +59,10 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
     }
 
     // Build inline height CSS custom properties and speed for scroll-driven animations
-    $container_style = '--parallax-height:' . esc_attr((string) floatval($min_height)) . 'dvh;';
+    $container_style = '';
+    if ($min_height > 0) {
+        $container_style .= '--parallax-height:' . esc_attr((string) $min_height) . 'dvh;';
+    }
     if ($height_mobile > 0) {
         $container_style .= '--parallax-height-mobile:' . esc_attr((string) $height_mobile) . 'dvh;';
     }
@@ -90,7 +93,7 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
         <?php if ($overlay_color && $overlay_opacity > 0) : ?>
             <div class="bs-parallax-overlay" style="background-color:<?php echo esc_attr($overlay_color); ?>;opacity:<?php echo esc_attr($overlay_opacity / 100); ?>;"></div>
         <?php endif; ?>
-        <div class="bs-parallax-content d-flex justify-content-center align-items-center w-100 h-100" <?php echo $enable_parallax ? ' data-parallax-content="true"' : ''; ?> <?php echo $parallax_content ? ' data-parallax-content-move="true"' : ''; ?>>
+        <div class="bs-parallax-content d-flex flex-column justify-content-center align-items-center w-100 h-100" <?php echo $enable_parallax ? ' data-parallax-content="true"' : ''; ?> <?php echo $parallax_content ? ' data-parallax-content-move="true"' : ''; ?>>
             <?php echo $content; ?>
         </div>
     </div>
@@ -157,7 +160,7 @@ function bootstrap_theme_register_bs_parallax_block()
             ),
             'height' => array(
                 'type' => 'number',
-                'default' => 25
+                'default' => 0
             ),
             'heightMobile' => array(
                 'type' => 'number',

@@ -11,10 +11,10 @@
 }
 
 .bs-parallax-container {
-    height: var(--parallax-height, 25dvh);
+    height: var(--parallax-height, auto);
 
     @include media-breakpoint-down(md) {
-        height: var(--parallax-height-mobile, var(--parallax-height, 25dvh));
+        height: var(--parallax-height-mobile, var(--parallax-height, auto));
     }
 }
 
