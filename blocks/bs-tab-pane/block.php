@@ -82,6 +82,14 @@ function bootstrap_theme_register_bs_tab_pane_block()
                 'type'    => 'boolean',
                 'default' => false,
             ),
+            'icon' => array(
+                'type'    => 'string',
+                'default' => '',
+            ),
+            'iconPosition' => array(
+                'type'    => 'string',
+                'default' => 'left',
+            ),
             'className' => array(
                 'type'    => 'string',
                 'default' => '',

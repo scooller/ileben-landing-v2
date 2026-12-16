@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-16
+
+### Added
+- **Ícono Font Awesome en `bs-tabs` / `bs-tab-pane` (`blocks/bs-tabs/block.php`, `blocks/bs-tab-pane/`)**: Agregado panel *Icon* (`icon` + `iconPosition` `left`/`right`, igual que `bs-button`) para tabs normales y tabs con URL.
+
 ## [0.18.0] - 2026-12-16
 
 ### Added

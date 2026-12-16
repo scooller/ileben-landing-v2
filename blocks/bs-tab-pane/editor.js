@@ -6,7 +6,7 @@
     const { __ } = wp.i18n;
     const { registerBlockType } = wp.blocks;
     const { InspectorControls, InnerBlocks, useBlockProps, RichText } = wp.blockEditor;
-    const { PanelBody, ToggleControl, TextControl } = wp.components;
+    const { PanelBody, ToggleControl, TextControl, SelectControl } = wp.components;
     const { createElement, Fragment } = wp.element;
 
     registerBlockType('bootstrap-theme/bs-tab-pane', {
@@ -42,6 +42,14 @@
             openInNewTab: {
                 type: 'boolean',
                 default: false
+            },
+            icon: {
+                type: 'string',
+                default: ''
+            },
+            iconPosition: {
+                type: 'string',
+                default: 'left'
             },
             preview: {
                 type: 'boolean',
@@ -110,6 +118,25 @@
                             value: attributes.paneId,
                             onChange: (value) => setAttributes({ paneId: value })
                         })
+                    ),
+                    createElement(PanelBody, { title: __('Icon', 'ileben-landing'), initialOpen: false },
+                        createElement(TextControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('Font Awesome classes', 'ileben-landing'),
+                            help: __('Ejemplo: fa-solid fa-car (solo clases del icono)', 'ileben-landing'),
+                            value: attributes.icon || '',
+                            onChange: (value) => setAttributes({ icon: value })
+                        }),
+                        createElement(SelectControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('Icon position', 'ileben-landing'),
+                            value: attributes.iconPosition || 'left',
+                            options: [
+                                { label: __('Before text', 'ileben-landing'), value: 'left' },
+                                { label: __('After text', 'ileben-landing'), value: 'right' }
+                            ],
+                            onChange: (value) => setAttributes({ iconPosition: value })
+                        })
                     )
                 ),
                 createElement('div', 
@@ -120,6 +147,7 @@
                     }),
                     createElement('div', { className: 'tab-title-editor mb-3 p-2 bg-light border' },
                         createElement('strong', {}, isLink ? __('Tab Enlace: ', 'ileben-landing') : __('Tab Title: ', 'ileben-landing')),
+                        attributes.icon && (attributes.iconPosition || 'left') === 'left' && createElement('i', { className: `${attributes.icon.trim()} me-2` }),
                         createElement(RichText, {
                             tagName: 'span',
                             value: attributes.title,
@@ -127,6 +155,7 @@
                             placeholder: __('Tab title...', 'ileben-landing'),
                             style: { display: 'inline' }
                         }),
+                        attributes.icon && attributes.iconPosition === 'right' && createElement('i', { className: `${attributes.icon.trim()} ms-2` }),
                         isLink && createElement('span', { className: 'ms-2 text-muted small' }, `→ ${attributes.linkUrl}`)
                     ),
                     !isLink && createElement(InnerBlocks, {

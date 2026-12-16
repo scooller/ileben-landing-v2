@@ -46,6 +46,8 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
                     'active'       => $attrs['active'] ?? false,
                     'linkUrl'      => trim((string) ($attrs['linkUrl'] ?? '')),
                     'openInNewTab' => !empty($attrs['openInNewTab']),
+                    'icon'         => (string) ($attrs['icon'] ?? ''),
+                    'iconPosition' => ($attrs['iconPosition'] ?? 'left') === 'right' ? 'right' : 'left',
                 );
             }
         }
@@ -65,6 +67,25 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
         }
     }
 
+    $render_tab_label = static function ($tab) {
+        $title = esc_html($tab['title']);
+        $icon  = trim((string) ($tab['icon'] ?? ''));
+        if ($icon === '') {
+            return $title;
+        }
+        $tokens = array_filter(
+            preg_split('/\s+/', $icon, -1, PREG_SPLIT_NO_EMPTY),
+            static fn($t) => (bool) preg_match('/^fa[\-a-z0-9]+$/i', $t)
+        );
+        if (empty($tokens)) {
+            return $title;
+        }
+        $pos = ($tab['iconPosition'] ?? 'left') === 'right' ? 'right' : 'left';
+        $space = ($tab['title'] !== '') ? ($pos === 'left' ? ' me-2' : ' ms-2') : '';
+        $icon_html = '<i class="' . esc_attr(implode(' ', $tokens) . $space) . '" aria-hidden="true"></i>';
+        return $pos === 'left' ? $icon_html . $title : $title . $icon_html;
+    };
+
     $real_tabs_count = count(array_filter($tabs, static fn($t) => empty($t['linkUrl'])));
     $render_arrows = $showArrows && $real_tabs_count > 1;
     $wrapper_classes = 'bs-tabs-wrapper' . ($vertical ? ' d-flex align-items-start' : '');
@@ -79,9 +100,9 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
             <div class="<?php echo esc_attr($nav_class_string); ?> flex-column me-3" id="<?php echo esc_attr($tabsId); ?>" role="tablist" aria-orientation="vertical">
                 <?php foreach ($tabs as $tab) : ?>
                     <?php if (!empty($tab['linkUrl'])) : ?>
-                        <a class="nav-link" href="<?php echo esc_url($tab['linkUrl']); ?>"<?php echo !empty($tab['openInNewTab']) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($tab['title']); ?></a>
+                        <a class="nav-link" href="<?php echo esc_url($tab['linkUrl']); ?>"<?php echo !empty($tab['openInNewTab']) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo $render_tab_label($tab); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
                     <?php else : ?>
-                        <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
+                        <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo $render_tab_label($tab); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
@@ -100,9 +121,9 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
                 <?php foreach ($tabs as $tab) : ?>
                     <li class="nav-item" role="presentation">
                         <?php if (!empty($tab['linkUrl'])) : ?>
-                            <a class="nav-link" href="<?php echo esc_url($tab['linkUrl']); ?>"<?php echo !empty($tab['openInNewTab']) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($tab['title']); ?></a>
+                            <a class="nav-link" href="<?php echo esc_url($tab['linkUrl']); ?>"<?php echo !empty($tab['openInNewTab']) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo $render_tab_label($tab); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
                         <?php else : ?>
-                            <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
+                            <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo $render_tab_label($tab); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
