@@ -4,6 +4,16 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-16
+
+### Added
+- **Selector visual de íconos Font Awesome (`blocks/fa-icon-picker.js`, `blocks/blocks.php`)**: Componente compartido `IlebenFaIconPicker` que carga el catálogo completo free de `ILEBEN_FA_VERSION` (`7.3.1`, ~2.883 íconos Solid/Regular/Brands) desde jsDelivr con caché en `sessionStorage`, buscador, filtro de estilo y fallback offline; integrado en los 8 bloques con ícono (`bs-tab-pane`, `bs-button`, `bs-fa-icon`, `bs-amenity-item`, `bs-entorno-poi`, `bs-masterplan-hotspot`, `bs-divider`, `bs-latest-posts`).
+
+## [0.19.1] - 2026-12-16
+
+### Changed
+- **Font Awesome 7.3.1 (`functions.php`)**: Actualizado `ILEBEN_FA_VERSION` de `7.2.0` a `7.3.1`.
+
 ## [0.19.0] - 2026-12-16
 
 ### Added

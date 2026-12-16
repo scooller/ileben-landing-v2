@@ -40,11 +40,10 @@
                             ],
                             onChange: (val) => setAttributes({ iconType: val })
                         }),
-                        attributes.iconType === 'icon' && createElement(TextControl, {
-                            __next40pxDefaultSize: true, label: __('Ícono (FontAwesome)', 'ileben-landing'),
-                            value: attributes.icon,
-                            onChange: (val) => setAttributes({ icon: val }),
-                            help: 'Ej: fa-solid fa-swimming-pool'
+                        attributes.iconType === 'icon' && createElement(window.IlebenFaIconPicker, {
+                            label: __('Ícono (FontAwesome)', 'ileben-landing'),
+                            value: attributes.icon || '',
+                            onChange: (val) => setAttributes({ icon: val })
                         }),
                         attributes.iconType === 'image' && createElement('div', { className: 'mb-3' },
                             createElement('p', { className: 'components-base-control__label' }, __('Imagen / SVG', 'ileben-landing')),

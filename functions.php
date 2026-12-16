@@ -13,7 +13,7 @@ define('ILEBEN_THEME_DIR', get_template_directory());
 define('ILEBEN_THEME_URI', get_template_directory_uri());
 
 // Centralized library versions — single source of truth
-define('ILEBEN_FA_VERSION', '7.2.0');
+define('ILEBEN_FA_VERSION', '7.3.1');
 define('ILEBEN_FA_URL', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@' . ILEBEN_FA_VERSION . '/css/all.min.css');
 
 define('ILEBEN_BS_VERSION', '5.3.9');

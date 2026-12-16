@@ -171,11 +171,10 @@
                             onChange: (value) => setAttributes({ text: value }),
                             help: __('Optional text to display.', 'ileben-landing')
                         }),
-                        createElement(TextControl, {
-                            __next40pxDefaultSize: true, label: __('Icon Class (FontAwesome)', 'ileben-landing'),
-                            value: attributes.icon,
-                            onChange: (value) => setAttributes({ icon: value }),
-                            help: __('e.g., fa-solid fa-star', 'ileben-landing')
+                        createElement(window.IlebenFaIconPicker, {
+                            label: __('Ícono (FontAwesome)', 'ileben-landing'),
+                            value: attributes.icon || '',
+                            onChange: (value) => setAttributes({ icon: value })
                         }),
                         createElement(SelectControl, {
                             __next40pxDefaultSize: true, label: __('Alignment', 'ileben-landing'),

@@ -108,10 +108,9 @@
                             ],
                             onChange: (val) => setAttributes({ status: val })
                         }),
-                        createElement(TextControl, {
-                            __next40pxDefaultSize: true, label: __('Clase de Icono (FontAwesome)', 'ileben-landing'),
-                            value: attributes.iconClass,
-                            help: __('Ej: fa-solid fa-plus, fa-solid fa-location-dot', 'ileben-landing'),
+                        createElement(window.IlebenFaIconPicker, {
+                            label: __('Ícono (FontAwesome)', 'ileben-landing'),
+                            value: attributes.iconClass || '',
                             onChange: (val) => setAttributes({ iconClass: val })
                         }),
                         createElement(SelectControl, {

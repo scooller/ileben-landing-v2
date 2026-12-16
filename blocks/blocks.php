@@ -132,13 +132,32 @@ function bootstrap_theme_block_editor_assets()
         $blocks_with_editors[] = 'bs-shipping-methods';
     }
 
+    // Shared Font Awesome icon picker for block editors
+    $fa_picker_file = get_template_directory() . '/blocks/fa-icon-picker.js';
+    $fa_picker_dep = [];
+    if (file_exists($fa_picker_file)) {
+        wp_enqueue_script(
+            'bootstrap-theme-fa-icon-picker',
+            get_template_directory_uri() . '/blocks/fa-icon-picker.js',
+            ['wp-element', 'wp-components', 'wp-i18n'],
+            filemtime($fa_picker_file) ?: ILEBEN_THEME_VERSION,
+            true
+        );
+        wp_add_inline_script(
+            'bootstrap-theme-fa-icon-picker',
+            'window.ILEBEN_FA_VERSION = ' . wp_json_encode(ILEBEN_FA_VERSION) . ';',
+            'before'
+        );
+        $fa_picker_dep[] = 'bootstrap-theme-fa-icon-picker';
+    }
+
     // Load editor.js for each block
     foreach ($blocks_with_editors as $block_name) {
         $editor_file = get_template_directory() . "/blocks/{$block_name}/editor.js";
         if (file_exists($editor_file)) {
             $handle = "bootstrap-theme-{$block_name}-editor";
             $editor_version = filemtime($editor_file) ?: ILEBEN_THEME_VERSION; // cache-bust when files change
-            $deps = array('wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-data', 'wp-api-fetch');
+            $deps = array_merge(array('wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-data', 'wp-api-fetch'), $fa_picker_dep);
             if ($block_name === 'bs-latest-posts') {
                 $deps[] = 'wp-server-side-render';
             }

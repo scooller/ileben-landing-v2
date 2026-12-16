@@ -307,10 +307,9 @@
                                 help: __('Ej: direccion (vacío = ocultar).', 'ileben-landing'),
                                 onChange: (v) => setAttributes({ topMetaField: v })
                             }),
-                        attributes.topMetaField && h(TextControl, {
+                        attributes.topMetaField && h(window.IlebenFaIconPicker, {
                             label: __('Ícono FontAwesome (opcional)', 'ileben-landing'),
-                            value: attributes.topMetaIcon,
-                            help: __('Ej: fa-solid fa-location-dot', 'ileben-landing'),
+                            value: attributes.topMetaIcon || '',
                             onChange: (v) => setAttributes({ topMetaIcon: v })
                         }),
                         acfFields.length > 0

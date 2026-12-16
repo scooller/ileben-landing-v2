@@ -211,11 +211,12 @@
                             ...NEXT_SELECT_PROPS,
                             onChange: (value) => setAttributes({ iconStyle: value })
                         }),
-                        el(TextControl, {
-                            label: __('Nombre de ícono (ej: fa-house)', 'ileben-landing'),
-                            help: __('Solo íconos free: https://fontawesome.com/search?ic=free-collection', 'ileben-landing'),
+                        el(window.IlebenFaIconPicker, {
+                            label: __('Ícono Font Awesome', 'ileben-landing'),
                             value: attributes.iconName,
-                            ...NEXT_TEXT_PROPS,
+                            nameOnly: true,
+                            styleFilter: attributes.iconStyle || 'fa-solid',
+                            allowEmpty: false,
                             onChange: (value) => setAttributes({ iconName: value })
                         }),
                         el(SelectControl, {

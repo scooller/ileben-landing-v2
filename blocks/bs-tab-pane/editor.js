@@ -120,10 +120,8 @@
                         })
                     ),
                     createElement(PanelBody, { title: __('Icon', 'ileben-landing'), initialOpen: false },
-                        createElement(TextControl, {
-                            __next40pxDefaultSize: true,
-                            label: __('Font Awesome classes', 'ileben-landing'),
-                            help: __('Ejemplo: fa-solid fa-car (solo clases del icono)', 'ileben-landing'),
+                        createElement(window.IlebenFaIconPicker, {
+                            label: __('Ícono Font Awesome', 'ileben-landing'),
                             value: attributes.icon || '',
                             onChange: (value) => setAttributes({ icon: value })
                         }),
