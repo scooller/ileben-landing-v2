@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-16
+
+### Fixed
+- **Legibilidad de `bs-row` anidados en el editor (`assets/scss/editor.scss`, `dist/assets/editor.css`)**: Corregidos márgenes horizontales positivos en `.row`/`bs-row`, reducido padding de bloques anidados dentro de `bs-column` y agregado `min-width: 180px; flex-grow: 1` en columnas dentro de `bs-row` anidados para que hagan wrap automático a ancho editable.
+
 ## [0.17.0] - 2026-12-15
 
 ### Added

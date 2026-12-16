@@ -29,8 +29,8 @@
     display: flex;
     flex-wrap: wrap;
     margin-top: calc(1 * var(--bs-gutter-y));
-    margin-right: calc(0.5 * var(--bs-gutter-x));
-    margin-left: calc(0.5 * var(--bs-gutter-x));
+    margin-right: 0;
+    margin-left: 0;
 }
 
 .editor-styles-wrapper .row>* {
@@ -1200,8 +1200,19 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
     display: flex !important;
     flex-wrap: wrap !important;
     margin-top: calc(1 * var(--bs-gutter-y));
-    margin-right: calc(0.5 * var(--bs-gutter-x));
-    margin-left: calc(0.5 * var(--bs-gutter-x));
+    margin-right: 0;
+    margin-left: 0;
+}
+
+/* Nested row inside column: keep columns wide enough to edit text */
+.editor-styles-wrapper .wp-block[data-type="bootstrap-theme/bs-column"] .wp-block[data-type="bootstrap-theme/bs-row"] .wp-block[data-type="bootstrap-theme/bs-column"] {
+    min-width: 180px;
+    flex-grow: 1;
+}
+
+.editor-styles-wrapper .wp-block[data-type="bootstrap-theme/bs-column"] .wp-block[data-type*="bootstrap-theme"],
+.editor-styles-wrapper .wp-block[data-type="bootstrap-theme/bs-column"] .wp-block[data-type*="bootstrap-theme"]>.block-editor-block-list__block-edit {
+    padding: 0.35rem 0.45rem;
 }
 
 /* Column wrappers from Gutenberg participate in flex */
