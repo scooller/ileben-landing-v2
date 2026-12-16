@@ -35,6 +35,14 @@
                 type: 'boolean',
                 default: true
             },
+            linkUrl: {
+                type: 'string',
+                default: ''
+            },
+            openInNewTab: {
+                type: 'boolean',
+                default: false
+            },
             preview: {
                 type: 'boolean',
                 default: false
@@ -59,6 +67,7 @@
             if (!attributes.paneId) {
                 setAttributes({ paneId: `pane-${clientId}` });
             }
+            const isLink = !!(attributes.linkUrl && attributes.linkUrl.trim());
             const paneClasses = [
                 'tab-pane',
                 attributes.fade ? 'fade' : '',
@@ -72,19 +81,31 @@
                             value: attributes.title,
                             onChange: (value) => setAttributes({ title: value })
                         }),
-                        createElement(ToggleControl, {
+                        createElement(TextControl, {
+                            __next40pxDefaultSize: true,
+                            label: __('URL de enlace (opcional)', 'ileben-landing'),
+                            help: __('Si se ingresa una URL, este tab funcionará como enlace en lugar de abrir contenido.', 'ileben-landing'),
+                            value: attributes.linkUrl || '',
+                            onChange: (value) => setAttributes({ linkUrl: value })
+                        }),
+                        isLink && createElement(ToggleControl, {
+                            label: __('Abrir en nueva pestaña', 'ileben-landing'),
+                            checked: !!attributes.openInNewTab,
+                            onChange: (value) => setAttributes({ openInNewTab: value })
+                        }),
+                        !isLink && createElement(ToggleControl, {
                             label: __('Active Tab', 'ileben-landing'),
                             help: __('Set as the default active tab', 'ileben-landing'),
                             checked: attributes.active,
                             onChange: (value) => setAttributes({ active: value })
                         }),
-                        createElement(ToggleControl, {
+                        !isLink && createElement(ToggleControl, {
                             label: __('Fade Effect', 'ileben-landing'),
                             help: __('Enable fade transition effect', 'ileben-landing'),
                             checked: attributes.fade,
                             onChange: (value) => setAttributes({ fade: value })
                         }),
-                        createElement(TextControl, {
+                        !isLink && createElement(TextControl, {
                             __next40pxDefaultSize: true, label: __('Pane ID', 'ileben-landing'),
                             value: attributes.paneId,
                             onChange: (value) => setAttributes({ paneId: value })
@@ -98,16 +119,17 @@
                         role: 'tabpanel'
                     }),
                     createElement('div', { className: 'tab-title-editor mb-3 p-2 bg-light border' },
-                        createElement('strong', {}, __('Tab Title: ', 'ileben-landing')),
+                        createElement('strong', {}, isLink ? __('Tab Enlace: ', 'ileben-landing') : __('Tab Title: ', 'ileben-landing')),
                         createElement(RichText, {
                             tagName: 'span',
                             value: attributes.title,
                             onChange: (value) => setAttributes({ title: value }),
                             placeholder: __('Tab title...', 'ileben-landing'),
                             style: { display: 'inline' }
-                        })
+                        }),
+                        isLink && createElement('span', { className: 'ms-2 text-muted small' }, `→ ${attributes.linkUrl}`)
                     ),
-                    createElement(InnerBlocks, {
+                    !isLink && createElement(InnerBlocks, {
                         placeholder: __('Add tab content...', 'ileben-landing')
                     })
                 )

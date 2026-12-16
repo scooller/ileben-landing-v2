@@ -41,9 +41,11 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
             if ($inner_block->name === 'bootstrap-theme/bs-tab-pane') {
                 $attrs      = $inner_block->attributes;
                 $tabs[] = array(
-                    'title'  => $attrs['title'] ?? __('Tab', 'ileben-landing'),
-                    'paneId' => $attrs['paneId'] ?? '',
-                    'active' => $attrs['active'] ?? false,
+                    'title'        => $attrs['title'] ?? __('Tab', 'ileben-landing'),
+                    'paneId'       => $attrs['paneId'] ?? '',
+                    'active'       => $attrs['active'] ?? false,
+                    'linkUrl'      => trim((string) ($attrs['linkUrl'] ?? '')),
+                    'openInNewTab' => !empty($attrs['openInNewTab']),
                 );
             }
         }
@@ -63,7 +65,8 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
         }
     }
 
-    $render_arrows = $showArrows && count($tabs) > 1;
+    $real_tabs_count = count(array_filter($tabs, static fn($t) => empty($t['linkUrl'])));
+    $render_arrows = $showArrows && $real_tabs_count > 1;
     $wrapper_classes = 'bs-tabs-wrapper' . ($vertical ? ' d-flex align-items-start' : '');
     $arrows_attrs = $render_arrows
         ? ' data-tabs-arrows="true" data-tabs-loop="' . ($loop ? 'true' : 'false') . '"'
@@ -75,7 +78,11 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
         <?php if ($vertical) : ?>
             <div class="<?php echo esc_attr($nav_class_string); ?> flex-column me-3" id="<?php echo esc_attr($tabsId); ?>" role="tablist" aria-orientation="vertical">
                 <?php foreach ($tabs as $tab) : ?>
-                    <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
+                    <?php if (!empty($tab['linkUrl'])) : ?>
+                        <a class="nav-link" href="<?php echo esc_url($tab['linkUrl']); ?>"<?php echo !empty($tab['openInNewTab']) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($tab['title']); ?></a>
+                    <?php else : ?>
+                        <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
+                    <?php endif; ?>
                 <?php endforeach; ?>
             </div>
             <div class="bs-tabs-stage position-relative flex-grow-1">
@@ -92,7 +99,11 @@ function bootstrap_theme_render_bs_tabs_block($attributes, $content, $block)
             <ul class="<?php echo esc_attr($nav_class_string); ?>" id="<?php echo esc_attr($tabsId); ?>" role="tablist">
                 <?php foreach ($tabs as $tab) : ?>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
+                        <?php if (!empty($tab['linkUrl'])) : ?>
+                            <a class="nav-link" href="<?php echo esc_url($tab['linkUrl']); ?>"<?php echo !empty($tab['openInNewTab']) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($tab['title']); ?></a>
+                        <?php else : ?>
+                            <button class="nav-link<?php echo $tab['active'] ? ' active' : ''; ?>" type="button" data-bs-toggle="tab" data-bs-target="#<?php echo esc_attr($tab['paneId']); ?>" role="tab" aria-selected="<?php echo $tab['active'] ? 'true' : 'false'; ?>"><?php echo esc_html($tab['title']); ?></button>
+                        <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
             </ul>

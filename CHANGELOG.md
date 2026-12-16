@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-16
+
+### Added
+- **Tab como enlace URL en `bs-tabs` / `bs-tab-pane` (`blocks/bs-tabs/block.php`, `blocks/bs-tab-pane/`)**: Agregados campos opcionales `linkUrl` y `openInNewTab` en `bs-tab-pane`; cuando se ingresa una URL, el tab se renderiza como `<a class="nav-link" href="...">` (sin panel vacío y omitido por las flechas laterales).
+
 ## [0.17.1] - 2026-12-16
 
 ### Fixed

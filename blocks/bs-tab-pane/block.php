@@ -15,6 +15,10 @@ if (!defined('ABSPATH')) {
  */
 function bootstrap_theme_render_bs_tab_pane_block($attributes, $content, $block)
 {
+    if (!empty(trim((string) ($attributes['linkUrl'] ?? '')))) {
+        return '';
+    }
+
     $title  = $attributes['title'] ?? __('Tab', 'ileben-landing');
     $active = $attributes['active'] ?? false;
     $paneId = $attributes['paneId'] ?? 'pane-' . uniqid();
@@ -69,6 +73,14 @@ function bootstrap_theme_register_bs_tab_pane_block()
             'fade' => array(
                 'type'    => 'boolean',
                 'default' => true,
+            ),
+            'linkUrl' => array(
+                'type'    => 'string',
+                'default' => '',
+            ),
+            'openInNewTab' => array(
+                'type'    => 'boolean',
+                'default' => false,
             ),
             'className' => array(
                 'type'    => 'string',
