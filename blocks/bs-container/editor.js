@@ -33,6 +33,10 @@
                 type: 'boolean',
                 default: false
             },
+            parallaxTrigger: {
+                type: 'boolean',
+                default: false
+            },
             breakpoint: {
                 type: 'string',
                 default: ''
@@ -313,6 +317,12 @@
                             label: __('Fluid Container', 'ileben-landing'),
                             checked: attributes.fluid,
                             onChange: (value) => setAttributes({ fluid: value })
+                        }),
+                        createElement(ToggleControl, {
+                            label: __('Usar como Parallax Trigger', 'ileben-landing'),
+                            help: __('Los bloques Parallax internos seguirán el scroll de este contenedor (.parallax-trigger)', 'ileben-landing'),
+                            checked: !!attributes.parallaxTrigger,
+                            onChange: (value) => setAttributes({ parallaxTrigger: value })
                         }),
                         !attributes.fluid && createElement(SelectControl, {
                             __next40pxDefaultSize: true, label: __('Container Type', 'ileben-landing'),
@@ -611,7 +621,7 @@
                 ),
                 createElement('div', 
                     Object.assign({}, blockProps, { 
-                        className: `${attributes.fluid ? 'container-fluid' : attributes.type} ${attributes.isSwiper ? 'swiper js-swiper' : ''} ${blockProps.className || ''}`,
+                        className: `${attributes.fluid ? 'container-fluid' : attributes.type} ${attributes.isSwiper ? 'swiper js-swiper' : ''} ${attributes.parallaxTrigger ? 'parallax-trigger' : ''} ${blockProps.className || ''}`,
                         style: Object.assign({}, blockProps.style || {}, buildStyle())
                     }),
                     createElement(InnerBlocks, {

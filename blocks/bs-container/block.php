@@ -17,6 +17,7 @@ function bootstrap_theme_render_bs_container_block($attributes, $content, $block
 {
     $type = $attributes['type'] ?? 'container';
     $fluid = $attributes['fluid'] ?? false;
+    $parallaxTrigger = !empty($attributes['parallaxTrigger']);
     $breakpoint = $attributes['breakpoint'] ?? '';
     $anchor = isset($attributes['anchor']) ? preg_replace('/[^a-zA-Z0-9_\-:]/', '', trim((string) $attributes['anchor'])) : '';
     $backgroundColor = $attributes['backgroundColor'] ?? '';
@@ -49,6 +50,10 @@ function bootstrap_theme_render_bs_container_block($attributes, $content, $block
         $classes[] = 'container-' . $breakpoint;
     } else {
         $classes[] = 'container';
+    }
+
+    if ($parallaxTrigger) {
+        $classes[] = 'parallax-trigger';
     }
 
     // Add utility classes
@@ -278,6 +283,10 @@ function bootstrap_theme_register_bs_container_block()
             'bgImageAttachment' => array(
                 'type' => 'string',
                 'default' => 'scroll'
+            ),
+            'parallaxTrigger' => array(
+                'type' => 'boolean',
+                'default' => false
             ),
             // Swiper per-instance attributes
             'swiperSlidesPerView' => array(

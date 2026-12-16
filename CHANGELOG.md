@@ -4,6 +4,11 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-16
+
+### Added
+- **Toggle `Usar como Parallax Trigger` en `bs-container` (`blocks/bs-container/`)**: Agregado atributo booleano `parallaxTrigger` en *Container Settings* que añade automáticamente la clase `.parallax-trigger`.
+
 ## [0.24.0] - 2026-12-16
 
 ### Added
