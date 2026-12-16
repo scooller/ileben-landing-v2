@@ -50,6 +50,10 @@
                 type: 'string',
                 default: ''
             },
+            bgVideoId: {
+                type: 'number',
+                default: 0
+            },
             bgVideoUrl: {
                 type: 'string',
                 default: ''
@@ -187,24 +191,47 @@
                                 ) : createElement('button', { type: 'button', className: 'components-button is-secondary', onClick: open }, __('Select Background Image', 'ileben-landing'))
                             )
                         }),
-                        createElement(TextControl, {
-                            __next40pxDefaultSize: true, label: __('Background Video URL', 'ileben-landing'),
-                            help: __('URL de video MP4. Sobrescribe la imagen si ambos existen.', 'ileben-landing'),
-                            value: attributes.bgVideoUrl,
-                            onChange: (value) => setAttributes({ bgVideoUrl: value })
-                        }),
-                        attributes.bgImageUrl && createElement(SelectControl, {
-                            __next40pxDefaultSize: true, label: __('Background Size', 'ileben-landing'),
+                        createElement('div', { style: { marginTop: '12px', marginBottom: '12px' } },
+                            createElement(MediaUpload, {
+                                label: __('Background Video', 'ileben-landing'),
+                                onSelect: (media) => setAttributes({ bgVideoId: media.id, bgVideoUrl: media.url }),
+                                allowedTypes: ['video'],
+                                value: attributes.bgVideoId,
+                                render: ({ open }) => createElement('div', {},
+                                    attributes.bgVideoUrl ? createElement('div', { style: { marginBottom: '10px' } },
+                                        createElement('video', {
+                                            src: attributes.bgVideoUrl,
+                                            muted: true,
+                                            playsInline: true,
+                                            controls: true,
+                                            style: { maxWidth: '100%', height: 'auto', borderRadius: '4px', display: 'block', marginBottom: '5px' }
+                                        }),
+                                        createElement('div', null,
+                                            createElement('button', { type: 'button', className: 'components-button is-secondary is-small', onClick: open }, __('Replace Video', 'ileben-landing')),
+                                            createElement('button', {
+                                                type: 'button',
+                                                className: 'components-button is-link is-destructive is-small',
+                                                style: { marginLeft: '10px' },
+                                                onClick: () => setAttributes({ bgVideoId: 0, bgVideoUrl: '' })
+                                            }, __('Remove', 'ileben-landing'))
+                                        )
+                                    ) : createElement('button', { type: 'button', className: 'components-button is-secondary', onClick: open }, __('Select Background Video', 'ileben-landing'))
+                                )
+                            }),
+                            createElement('p', { className: 'components-base-control__help', style: { marginTop: '4px' } }, __('Video MP4/WebM. Sobrescribe la imagen si ambos existen.', 'ileben-landing'))
+                        ),
+                        (attributes.bgImageUrl || attributes.bgVideoUrl) && createElement(SelectControl, {
+                            __next40pxDefaultSize: true, label: __('Background Size (Fit)', 'ileben-landing'),
                             value: attributes.bgSize || 'cover',
                             options: [
                                 { label: __('Cover', 'ileben-landing'), value: 'cover' },
                                 { label: __('Contain', 'ileben-landing'), value: 'contain' },
                                 { label: __('Auto', 'ileben-landing'), value: 'auto' },
-                                { label: __('100% 100%', 'ileben-landing'), value: '100% 100%' }
+                                { label: __('100% 100% (Fill)', 'ileben-landing'), value: '100% 100%' }
                             ],
                             onChange: (value) => setAttributes({ bgSize: value })
                         }),
-                        attributes.bgImageUrl && createElement(SelectControl, {
+                        (attributes.bgImageUrl || attributes.bgVideoUrl) && createElement(SelectControl, {
                             __next40pxDefaultSize: true, label: __('Background Position', 'ileben-landing'),
                             value: attributes.bgPosition || 'center center',
                             options: [
@@ -274,7 +301,13 @@
                             createElement('video', {
                                 className: 'bs-parallax-video',
                                 autoPlay: true, muted: true, loop: true, playsInline: true,
-                                style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }
+                                style: {
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: ({ '100% 100%': 'fill', auto: 'none', contain: 'contain', cover: 'cover' }[attributes.bgSize || 'cover'] || 'cover'),
+                                    objectPosition: attributes.bgPosition || 'center center',
+                                    display: 'block'
+                                }
                             }, createElement('source', { src: attributes.bgVideoUrl }))
                         : attributes.bgImageUrl ?
                             createElement('div', {

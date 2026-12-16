@@ -1,138 +1,97 @@
 /**
- * Parallax Fallback Handler — Vanilla JS (IntersectionObserver + passive scroll)
- * Runs only when CSS Scroll-Driven Animations are unsupported.
+ * Parallax Fallback Handler — GSAP ScrollTrigger
+ * Runs ONLY when native CSS Scroll-Driven Animations are unsupported.
  */
 
-const desktopQuery = window.matchMedia('(min-width: 768px)');
 const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
-
-const visibleElements = new Set();
-let observer = null;
-let rafId = 0;
-let scrollBound = false;
+let triggers = [];
 
 function supportsCssScrollDriven() {
     return typeof CSS !== 'undefined' &&
         CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
 }
 
-function updateElement(element) {
-    const rect = element.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const total = vh + rect.height;
-    if (total <= 0) return;
-
-    const progress = Math.min(1, Math.max(0, (vh - rect.top) / total));
-    const speed = parseFloat(element.getAttribute('data-parallax-speed')) || 0.5;
-    const bgElement = element.querySelector(':scope > [data-parallax-bg="true"]');
-
-    if (bgElement) {
-        const maxBg = Math.min(14, 14 * speed);
-        const bgY = (progress * 2 - 1) * maxBg;
-        bgElement.style.transform = `translateY(${bgY.toFixed(3)}%)`;
-
-        if (element.getAttribute('data-parallax-blur') !== 'false') {
-            const blurPx = Math.abs(progress - 0.5) * 2 * 8;
-            bgElement.style.filter = `blur(${blurPx.toFixed(2)}px)`;
-            const blurImg = bgElement.querySelector('.bs-parallax-image.has-blur');
-            if (blurImg && blurImg.style.filter !== 'none') {
-                blurImg.style.filter = 'none';
-            }
-        }
+async function ensureGsap() {
+    if (window.gsap && window.ScrollTrigger) {
+        return { gsap: window.gsap, ScrollTrigger: window.ScrollTrigger };
     }
-
-    const contentElement = element.querySelector(':scope > [data-parallax-content-move="true"]');
-    if (contentElement) {
-        const maxContent = Math.min(15, 10 * speed);
-        const contentY = (progress * 2 - 1) * maxContent;
-        contentElement.style.transform = `translateY(${contentY.toFixed(3)}%)`;
-    }
-}
-
-function resetElement(element) {
-    const bgElement = element.querySelector(':scope > [data-parallax-bg="true"]');
-    if (bgElement) {
-        bgElement.style.transform = '';
-        bgElement.style.filter = '';
-        const blurImg = bgElement.querySelector('.bs-parallax-image.has-blur');
-        if (blurImg) blurImg.style.filter = '';
-    }
-    const contentElement = element.querySelector(':scope > [data-parallax-content-move="true"]');
-    if (contentElement) {
-        contentElement.style.transform = '';
-    }
-}
-
-function flushUpdates() {
-    rafId = 0;
-    visibleElements.forEach(updateElement);
-}
-
-function scheduleUpdate() {
-    if (!rafId && visibleElements.size > 0) {
-        rafId = requestAnimationFrame(flushUpdates);
-    }
-}
-
-function toggleScrollListener(enable) {
-    if (enable && !scrollBound) {
-        window.addEventListener('scroll', scheduleUpdate, { passive: true });
-        scrollBound = true;
-    } else if (!enable && scrollBound) {
-        window.removeEventListener('scroll', scheduleUpdate);
-        scrollBound = false;
-    }
+    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger')
+    ]);
+    gsap.registerPlugin(ScrollTrigger);
+    window.gsap = gsap;
+    window.ScrollTrigger = ScrollTrigger;
+    return { gsap, ScrollTrigger };
 }
 
 function teardown() {
-    if (observer) {
-        observer.disconnect();
-        observer = null;
-    }
-    toggleScrollListener(false);
-    if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-    }
-    visibleElements.clear();
-    document.querySelectorAll('[data-parallax="true"]').forEach(resetElement);
+    triggers.forEach((t) => t.kill());
+    triggers = [];
 }
 
-function init() {
+async function init() {
     teardown();
 
-    if (supportsCssScrollDriven() || !motionQuery.matches || !desktopQuery.matches) {
+    if (supportsCssScrollDriven() || !motionQuery.matches) {
         return;
     }
 
-    const parallaxElements = document.querySelectorAll('[data-parallax="true"]');
-    if (parallaxElements.length === 0) return;
+    const elements = document.querySelectorAll('[data-parallax="true"]');
+    if (!elements.length) return;
 
-    observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                visibleElements.add(entry.target);
-                updateElement(entry.target);
-            } else {
-                visibleElements.delete(entry.target);
+    const { gsap, ScrollTrigger } = await ensureGsap();
+
+    elements.forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-parallax-speed')) || 0.5;
+        const start = el.getAttribute('data-parallax-start') || 'top bottom';
+        const end = el.getAttribute('data-parallax-end') || 'bottom top';
+        const markers = el.getAttribute('data-parallax-markers') === 'true';
+        const hasBlur = el.getAttribute('data-parallax-blur') !== 'false';
+
+        const bg = el.querySelector(':scope > [data-parallax-bg="true"]');
+        if (bg) {
+            const maxBg = Math.min(14, 14 * speed);
+            const st = { trigger: el, start, end, scrub: true, markers };
+
+            const moveTween = gsap.fromTo(bg, { yPercent: -maxBg }, { yPercent: maxBg, ease: 'none', scrollTrigger: st });
+            if (moveTween.scrollTrigger) triggers.push(moveTween.scrollTrigger);
+
+            if (hasBlur) {
+                const blurImg = bg.querySelector('.bs-parallax-image.has-blur');
+                if (blurImg) blurImg.style.filter = 'none';
+                const blurTl = gsap.timeline({ scrollTrigger: { trigger: el, start, end, scrub: true } });
+                blurTl.fromTo(bg, { filter: 'blur(8px)' }, { filter: 'blur(0px)', ease: 'none' })
+                    .to(bg, { filter: 'blur(8px)', ease: 'none' });
+                if (blurTl.scrollTrigger) triggers.push(blurTl.scrollTrigger);
             }
-        });
-        toggleScrollListener(visibleElements.size > 0);
-    }, { threshold: 0 });
+        }
 
-    parallaxElements.forEach((el) => observer.observe(el));
+        const content = el.querySelector(':scope > [data-parallax-content-move="true"]');
+        if (content) {
+            const maxContent = Math.min(15, 10 * speed);
+            const contentTween = gsap.fromTo(content, { yPercent: -maxContent }, {
+                yPercent: maxContent,
+                ease: 'none',
+                scrollTrigger: { trigger: el, start, end, scrub: true }
+            });
+            if (contentTween.scrollTrigger) triggers.push(contentTween.scrollTrigger);
+        }
+    });
+
+    ScrollTrigger.refresh();
 }
 
 function refresh() {
-    if (!desktopQuery.matches || !motionQuery.matches || supportsCssScrollDriven()) {
+    if (supportsCssScrollDriven() || !motionQuery.matches) {
         teardown();
         return;
     }
-    if (!observer) {
+    if (window.ScrollTrigger) {
+        window.ScrollTrigger.refresh();
+    } else {
         init();
-        return;
     }
-    visibleElements.forEach(updateElement);
 }
 
 if (document.readyState === 'loading') {
@@ -141,18 +100,7 @@ if (document.readyState === 'loading') {
     init();
 }
 
-desktopQuery.addEventListener('change', init);
 motionQuery.addEventListener('change', init);
 
-let resizeTimer;
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(refresh, 150);
-});
-
-export const IlebenParallax = {
-    init,
-    refresh
-};
-
+export const IlebenParallax = { init, refresh };
 window.IlebenParallax = IlebenParallax;

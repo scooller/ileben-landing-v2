@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-16
+
+### Changed
+- **Selector de medios y fit (`cover`/`contain`) para imagen y video en `bs-parallax` (`blocks/bs-parallax/editor.js`, `blocks/bs-parallax/block.php`)**: Reemplazado `Background Video URL` por `MediaUpload` (`allowedTypes: ['video']`) con vista previa y atributo `bgVideoId`; habilitados `Background Size (Fit)` (`cover`, `contain`, `auto`, `100% 100%`) y `Background Position` tanto para imagen como para video (`object-fit` + `object-position`).
+- **Parallax CSS Scroll-Driven siempre activo + fallback GSAP ScrollTrigger (`assets/scss/_parallax.scss`, `assets/js/parallax.js`)**: Habilitado CSS Scroll-Driven Animations también en mobile (`prefers-reduced-motion: no-preference`) y reemplazado el fallback JS manual por GSAP ScrollTrigger (cargado únicamente cuando el navegador no soporta `animation-timeline: view()` y `animation-range: entry`).
+
 ## [0.20.1] - 2026-12-16
 
 ### Fixed

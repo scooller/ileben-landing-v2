@@ -58,8 +58,8 @@
     z-index: 2;
 }
 
-/* Native CSS Scroll-Driven Animations (desktop + reduced-motion safe) */
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+/* Native CSS Scroll-Driven Animations (desktop + mobile, reduced-motion safe) */
+@media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
         @keyframes bs-parallax-bg-move {
             from {

@@ -63,8 +63,11 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
         $container_style .= '--parallax-speed:' . esc_attr((string) floatval($parallax_speed)) . ';';
     }
 
-    // Background image inline style
+    // Background image & video inline styles
     $bg_image_style = 'background-image:url(\'' . esc_url($bg_image_url) . '\');background-size:' . esc_attr($bg_size) . ';background-position:' . esc_attr($bg_position) . ';background-repeat:no-repeat;';
+    $video_fit_map = array('cover' => 'cover', 'contain' => 'contain', '100% 100%' => 'fill', 'auto' => 'none');
+    $video_fit = $video_fit_map[$bg_size] ?? 'cover';
+    $bg_video_style = 'object-fit:' . $video_fit . ';object-position:' . esc_attr($bg_position) . ';';
 
     ob_start();
 ?>
@@ -72,7 +75,7 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
         <?php if ($bg_image_url || $bg_video_url) : ?>
             <div class="bs-parallax-bg" <?php echo $enable_parallax ? ' data-parallax-bg="true"' : ''; ?>>
                 <?php if ($bg_video_url) : ?>
-                    <video class="bs-parallax-video" autoplay muted loop playsinline preload="metadata">
+                    <video class="bs-parallax-video" style="<?php echo esc_attr($bg_video_style); ?>" autoplay muted loop playsinline preload="metadata">
                         <source src="<?php echo esc_url($bg_video_url); ?>" type="video/mp4">
                     </video>
                 <?php elseif ($bg_image_url) : ?>
@@ -131,6 +134,10 @@ function bootstrap_theme_register_bs_parallax_block()
             'bgImageUrl' => array(
                 'type' => 'string',
                 'default' => ''
+            ),
+            'bgVideoId' => array(
+                'type' => 'number',
+                'default' => 0
             ),
             'bgVideoUrl' => array(
                 'type' => 'string',
