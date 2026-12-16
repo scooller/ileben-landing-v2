@@ -4,6 +4,14 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-16
+
+### Added
+- **Altura Mobile en `bs-parallax` (`blocks/bs-parallax/`, `assets/scss/_parallax.scss`)**: Agregado control `heightMobile` (`dvh`, `0` = igual a desktop) aplicado bajo `< 768px` vía `--parallax-height-mobile`.
+
+### Fixed
+- **CSS Scroll-Driven Parallax bloqueado por `overflow-x: hidden` (`assets/scss/_base.scss`, `assets/scss/_parallax.scss`)**: Cambiado `html, body { overflow-x: hidden; }` a `overflow-x: clip;` y eliminado `overflow: hidden` redundante en `.bs-parallax-container` para evitar que `body` cree un scroll container que desconecta `view-timeline` / `animation-timeline: view()`.
+
 ## [0.21.0] - 2026-12-16
 
 ### Changed

@@ -7,8 +7,15 @@
 .bs-parallax-container,
 [data-parallax="true"] {
     position: relative;
-    overflow: hidden;
     overflow: clip;
+}
+
+.bs-parallax-container {
+    height: var(--parallax-height, 25dvh);
+
+    @include media-breakpoint-down(md) {
+        height: var(--parallax-height-mobile, var(--parallax-height, 25dvh));
+    }
 }
 
 /* Background layer — oversized top/bottom for parallax movement room */

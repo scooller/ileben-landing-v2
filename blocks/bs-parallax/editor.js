@@ -69,6 +69,10 @@
             height: {
                 type: 'number',
                 default: 25
+            },
+            heightMobile: {
+                type: 'number',
+                default: 0
             },            
             showMarkers: {
                 type: 'boolean',
@@ -150,12 +154,22 @@
                         }),
 
                         createElement(RangeControl, {
-                            __next40pxDefaultSize: true, label: __('Height (dvh)', 'ileben-landing'),
+                            __next40pxDefaultSize: true, label: __('Height Desktop (dvh)', 'ileben-landing'),
                             value: attributes.height,
                             min: 1,
                             max: 100,
                             step: 0.5,
                             onChange: (value) => setAttributes({ height: value })
+                        }),
+
+                        createElement(RangeControl, {
+                            __next40pxDefaultSize: true, label: __('Height Mobile (dvh)', 'ileben-landing'),
+                            help: __('0 = usa la misma altura que Desktop (< 768px)', 'ileben-landing'),
+                            value: attributes.heightMobile || 0,
+                            min: 0,
+                            max: 100,
+                            step: 0.5,
+                            onChange: (value) => setAttributes({ heightMobile: value || 0 })
                         }),                        
 
                         attributes.enableParallax && createElement(ToggleControl, {

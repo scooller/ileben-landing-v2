@@ -34,6 +34,7 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
     $overlay_color = $attributes['overlayColor'] ?? '';
     $overlay_opacity = isset($attributes['overlayOpacity']) ? floatval($attributes['overlayOpacity']) : 0;
     $min_height = $attributes['height'] ?? 25;
+    $height_mobile = isset($attributes['heightMobile']) ? floatval($attributes['heightMobile']) : 0;
     $enable_blur = $to_bool($attributes['enableBlur'] ?? null, true);
     $bg_size = $attributes['bgSize'] ?? 'cover';
     $bg_position = $attributes['bgPosition'] ?? 'center center';
@@ -57,8 +58,11 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
         $classes[] = $attributes['className'];
     }
 
-    // Build inline height style and CSS speed custom property for scroll-driven animations
-    $container_style = 'height:' . esc_attr($min_height) . 'dvh;';
+    // Build inline height CSS custom properties and speed for scroll-driven animations
+    $container_style = '--parallax-height:' . esc_attr((string) floatval($min_height)) . 'dvh;';
+    if ($height_mobile > 0) {
+        $container_style .= '--parallax-height-mobile:' . esc_attr((string) $height_mobile) . 'dvh;';
+    }
     if ($enable_parallax) {
         $container_style .= '--parallax-speed:' . esc_attr((string) floatval($parallax_speed)) . ';';
     }
@@ -154,6 +158,10 @@ function bootstrap_theme_register_bs_parallax_block()
             'height' => array(
                 'type' => 'number',
                 'default' => 25
+            ),
+            'heightMobile' => array(
+                'type' => 'number',
+                'default' => 0
             ),
             'showMarkers' => array(
                 'type' => 'boolean',
