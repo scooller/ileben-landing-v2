@@ -1,6 +1,6 @@
 /**
- * Parallax Styles — CSS Scroll-Driven Animations (with JS fallback)
- * Background layer moves at different speed than content layer.
+ * Parallax Styles — CSS Scroll-Driven Animations (with GSAP ScrollTrigger fallback)
+ * Background layer moves slower than scroll (-Y -> +Y); optional content layer moves opposite (+Y -> -Y).
  */
 
 /* Container — clips overflow without creating a scroll container (overflow: clip) */
@@ -18,14 +18,14 @@
     }
 }
 
-/* Background layer — oversized top/bottom for parallax movement room */
+/* Background layer — oversized top/bottom (160% height = 18.75% safe bleed each side) */
 .bs-parallax-bg,
 [data-parallax-bg="true"] {
     position: absolute;
-    top: -20%;
+    top: -30%;
     left: 0;
     right: 0;
-    bottom: -20%;
+    bottom: -30%;
     width: 100%;
     z-index: 0;
     will-change: transform;
@@ -37,7 +37,7 @@
 .bs-parallax-image {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
     background-position: center;
     background-repeat: no-repeat;
@@ -70,19 +70,19 @@
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
         @keyframes bs-parallax-bg-move {
             from {
-                transform: translateY(clamp(-14%, calc(-14% * var(--parallax-speed, 0.5)), 0%));
+                transform: translateY(clamp(-18%, calc(-24% * var(--parallax-speed, 0.5)), 0%));
             }
             to {
-                transform: translateY(clamp(0%, calc(14% * var(--parallax-speed, 0.5)), 14%));
+                transform: translateY(clamp(0%, calc(24% * var(--parallax-speed, 0.5)), 18%));
             }
         }
 
         @keyframes bs-parallax-content-move {
             from {
-                transform: translateY(clamp(-15%, calc(-10% * var(--parallax-speed, 0.5)), 0%));
+                transform: translateY(clamp(0%, calc(16% * var(--parallax-speed, 0.5)), 20%));
             }
             to {
-                transform: translateY(clamp(0%, calc(10% * var(--parallax-speed, 0.5)), 15%));
+                transform: translateY(clamp(-20%, calc(-16% * var(--parallax-speed, 0.5)), 0%));
             }
         }
 
@@ -97,21 +97,26 @@
         }
 
         [data-parallax="true"] {
-            view-timeline: --bs-parallax-view block;
+            view-timeline-name: --bs-parallax-view;
+            view-timeline-axis: block;
         }
 
         [data-parallax="true"] > [data-parallax-bg="true"] {
-            animation: bs-parallax-bg-move linear both;
+            animation-name: bs-parallax-bg-move;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
             animation-timeline: --bs-parallax-view;
             animation-range: cover;
         }
 
         [data-parallax="true"][data-parallax-blur="true"] > [data-parallax-bg="true"] {
-            animation:
-                bs-parallax-bg-move linear both,
-                bs-parallax-blur linear both;
-            animation-timeline: --bs-parallax-view;
-            animation-range: cover;
+            animation-name: bs-parallax-bg-move, bs-parallax-blur;
+            animation-duration: auto, auto;
+            animation-timing-function: linear, linear;
+            animation-fill-mode: both, both;
+            animation-timeline: --bs-parallax-view, --bs-parallax-view;
+            animation-range: cover, cover;
         }
 
         [data-parallax="true"][data-parallax-blur="true"] .bs-parallax-image.has-blur {
@@ -119,7 +124,10 @@
         }
 
         [data-parallax="true"] > [data-parallax-content-move="true"] {
-            animation: bs-parallax-content-move linear both;
+            animation-name: bs-parallax-content-move;
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
             animation-timeline: --bs-parallax-view;
             animation-range: cover;
         }

@@ -51,7 +51,7 @@ async function init() {
 
         const bg = el.querySelector(':scope > [data-parallax-bg="true"]');
         if (bg) {
-            const maxBg = Math.min(14, 14 * speed);
+            const maxBg = Math.min(18, 24 * speed);
             const st = { trigger: el, start, end, scrub: true, markers };
 
             const moveTween = gsap.fromTo(bg, { yPercent: -maxBg }, { yPercent: maxBg, ease: 'none', scrollTrigger: st });
@@ -69,9 +69,9 @@ async function init() {
 
         const content = el.querySelector(':scope > [data-parallax-content-move="true"]');
         if (content) {
-            const maxContent = Math.min(15, 10 * speed);
-            const contentTween = gsap.fromTo(content, { yPercent: -maxContent }, {
-                yPercent: maxContent,
+            const maxContent = Math.min(20, 16 * speed);
+            const contentTween = gsap.fromTo(content, { yPercent: maxContent }, {
+                yPercent: -maxContent,
                 ease: 'none',
                 scrollTrigger: { trigger: el, start, end, scrub: true }
             });

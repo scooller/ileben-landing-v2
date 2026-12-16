@@ -4,6 +4,12 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-16
+
+### Fixed
+- **Movimiento parallax visible y propiedades longhand (`assets/scss/_parallax.scss`, `assets/js/parallax.js`)**: Reemplazado el shorthand `animation:` por propiedades explícitas (`animation-name`, `animation-duration: auto`, `animation-timeline`, `animation-range`), ampliado el recorrido del fondo (`top/bottom: -30%`, `±18%`) e invertida la dirección de `bs-parallax-content-move` (`+Y → -Y`) para que el fondo y el contenido generen profundidad real en vez de anularse.
+- **Bloques permitidos en `bs-parallax` (`blocks/bs-parallax/editor.js`)**: Eliminada la restricción `allowedBlocks` en `InnerBlocks` para que acepte cualquier bloque (igual que `bs-container`).
+
 ## [0.22.0] - 2026-12-16
 
 ### Added

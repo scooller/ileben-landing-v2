@@ -360,18 +360,6 @@
                             : '○ Parallax off'
                         ),
                         createElement(InnerBlocks, {
-                            allowedBlocks: [
-                                'bootstrap-theme/bs-row',
-                                'bootstrap-theme/bs-column',
-                                'bootstrap-theme/bs-container',
-                                'bootstrap-theme/bs-carousel',
-                                'bootstrap-theme/bs-card',
-                                'bootstrap-theme/bs-fa-icon',
-                                'core/paragraph',
-                                'core/heading',
-                                'core/image',
-                                'core/group'
-                            ],
                             placeholder: __('Add content inside parallax container...', 'ileben-landing')
                         })
                     )
