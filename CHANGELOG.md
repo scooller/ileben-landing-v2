@@ -4,6 +4,9 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+### Fixed
+- **Menú móvil fuera de ancho y cierre (`assets/scss/_components.scss`, `assets/js/nav.js`, `template-parts/header/navbar.php`)**: Aplicado posicionamiento `position: fixed` full-width bajo `< 992px` (`lg`) tanto a headers sólidos como `.glass` usando `--site-header-height`, alineado el botón toggler con `justify-content-end`, y agregado cierre automático al hacer clic fuera del menú, presionar `Escape` o pulsar enlaces (sin cerrar dropdowns).
+
 ## [0.25.0] - 2026-12-16
 
 ### Added

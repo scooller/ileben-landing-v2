@@ -97,14 +97,29 @@ export function initNav() {
   const toggler = document.querySelector('[data-bs-toggle="collapse"][data-bs-target="#primaryMenu"]');
   const menu = document.getElementById('primaryMenu');
   if (toggler && menu) {
-    Collapse.getOrCreateInstance(menu, { toggle: false });
+    const collapse = Collapse.getOrCreateInstance(menu, { toggle: false });
+    const hideMenu = () => {
+      if (window.innerWidth < 992 && menu.classList.contains('show')) {
+        collapse.hide();
+      }
+    };
+
     menu.addEventListener('click', (event) => {
-      const target = event.target;
-      if (target && target.closest('a')) {
-        const instance = Collapse.getInstance(menu);
-        if (instance && window.innerWidth < 992) {
-          instance.hide();
-        }
+      const link = event.target?.closest('a');
+      if (link && !link.hasAttribute('data-bs-toggle')) {
+        hideMenu();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target) && !toggler.contains(event.target)) {
+        hideMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        hideMenu();
       }
     });
   }
