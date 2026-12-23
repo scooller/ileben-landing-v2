@@ -130,6 +130,16 @@ $sizes: 1rem, 2rem, 3rem, 4rem, 5rem, 6rem, 7rem, 8rem, 9rem, 10rem;
   }
 }
 
+@for $i from 1 through 20 {
+  .w-#{$i * 5} {
+    width: ($i * 5%) !important;
+  }
+}
+
+.w-auto {
+  width: auto !important;
+}
+
 // only desktop
 @include media-breakpoint-up(md) {
   @for $i from 1 through 20 {
