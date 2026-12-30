@@ -31,6 +31,10 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
     $parallax_end = $attributes['parallaxEnd'] ?? 'bottom top';
     $bg_image_url = $attributes['bgImageUrl'] ?? '';
     $bg_video_url = $attributes['bgVideoUrl'] ?? '';
+    $bg_image_mobile_url = $attributes['bgImageMobileUrl'] ?? '';
+    $bg_video_mobile_url = $attributes['bgVideoMobileUrl'] ?? '';
+    $has_desktop = (bool) ($bg_image_url || $bg_video_url);
+    $has_mobile = (bool) ($bg_image_mobile_url || $bg_video_mobile_url);
     $overlay_color = $attributes['overlayColor'] ?? '';
     $overlay_opacity = isset($attributes['overlayOpacity']) ? floatval($attributes['overlayOpacity']) : 0;
     $min_height = isset($attributes['height']) ? floatval($attributes['height']) : 0;
@@ -51,7 +55,7 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
 
     // Get custom classes
     $classes = array('bs-parallax-container');
-    if ($bg_image_url || $bg_video_url) {
+    if ($has_desktop || $has_mobile) {
         $classes[] = 'has-background';
     }
     if (!empty($attributes['className'])) {
@@ -71,23 +75,37 @@ function bootstrap_theme_render_bs_parallax_block($attributes, $content, $block)
     }
 
     // Background image & video inline styles
-    $bg_image_style = 'background-image:url(\'' . esc_url($bg_image_url) . '\');background-size:' . esc_attr($bg_size) . ';background-position:' . esc_attr($bg_position) . ';background-repeat:no-repeat;';
     $video_fit_map = array('cover' => 'cover', 'contain' => 'contain', '100% 100%' => 'fill', 'auto' => 'none');
     $video_fit = $video_fit_map[$bg_size] ?? 'cover';
     $bg_video_style = 'object-fit:' . $video_fit . ';object-position:' . esc_attr($bg_position) . ';';
 
+    $render_media = function ($video_url, $image_url, $extra_class = '') use ($bg_video_style, $bg_size, $bg_position, $enable_blur) {
+        $cls = $extra_class ? ' ' . $extra_class : '';
+        if ($video_url) {
+            return '<video class="bs-parallax-video' . esc_attr($cls) . '" style="' . esc_attr($bg_video_style) . '" autoplay muted loop playsinline preload="metadata"><source src="' . esc_url($video_url) . '" type="video/mp4"></video>';
+        }
+        if ($image_url) {
+            $img_style = 'background-image:url(\'' . esc_url($image_url) . '\');background-size:' . esc_attr($bg_size) . ';background-position:' . esc_attr($bg_position) . ';background-repeat:no-repeat;';
+            return '<div class="bs-parallax-image' . ($enable_blur ? ' has-blur' : '') . esc_attr($cls) . '" style="' . esc_attr($img_style) . '"></div>';
+        }
+        return '';
+    };
+
     ob_start();
 ?>
     <div class="<?php echo esc_attr(implode(' ', $classes)); ?>" style="<?php echo esc_attr($container_style); ?>" <?php echo $parallax_attrs; ?>>
-        <?php if ($bg_image_url || $bg_video_url) : ?>
+        <?php if ($has_desktop || $has_mobile) : ?>
             <div class="bs-parallax-bg" <?php echo $enable_parallax ? ' data-parallax-bg="true"' : ''; ?>>
-                <?php if ($bg_video_url) : ?>
-                    <video class="bs-parallax-video" style="<?php echo esc_attr($bg_video_style); ?>" autoplay muted loop playsinline preload="metadata">
-                        <source src="<?php echo esc_url($bg_video_url); ?>" type="video/mp4">
-                    </video>
-                <?php elseif ($bg_image_url) : ?>
-                    <div class="bs-parallax-image<?php echo $enable_blur ? ' has-blur' : ''; ?>" style="<?php echo esc_attr($bg_image_style); ?>"></div>
-                <?php endif; ?>
+                <?php
+                if ($has_desktop && $has_mobile) {
+                    echo $render_media($bg_video_url, $bg_image_url, 'd-none d-md-block');
+                    echo $render_media($bg_video_mobile_url, $bg_image_mobile_url, 'd-md-none');
+                } elseif ($has_desktop) {
+                    echo $render_media($bg_video_url, $bg_image_url);
+                } else {
+                    echo $render_media($bg_video_mobile_url, $bg_image_mobile_url, 'd-md-none');
+                }
+                ?>
             </div>
         <?php endif; ?>
         <?php if ($overlay_color && $overlay_opacity > 0) : ?>
@@ -147,6 +165,22 @@ function bootstrap_theme_register_bs_parallax_block()
                 'default' => 0
             ),
             'bgVideoUrl' => array(
+                'type' => 'string',
+                'default' => ''
+            ),
+            'bgImageMobileId' => array(
+                'type' => 'number',
+                'default' => 0
+            ),
+            'bgImageMobileUrl' => array(
+                'type' => 'string',
+                'default' => ''
+            ),
+            'bgVideoMobileId' => array(
+                'type' => 'number',
+                'default' => 0
+            ),
+            'bgVideoMobileUrl' => array(
                 'type' => 'string',
                 'default' => ''
             ),

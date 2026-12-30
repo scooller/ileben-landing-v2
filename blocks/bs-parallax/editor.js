@@ -7,7 +7,7 @@
     const { registerBlockType } = wp.blocks;
     const { InspectorControls, InnerBlocks, useBlockProps, MediaUpload } = wp.blockEditor;
     const { PanelBody, RangeControl, ToggleControl, TextControl, SelectControl } = wp.components;
-    const { createElement, Fragment } = wp.element;
+    const { createElement, Fragment, useState } = wp.element;
 
     registerBlockType('bootstrap-theme/bs-parallax', {
         apiVersion: 3,
@@ -58,6 +58,22 @@
                 type: 'string',
                 default: ''
             },
+            bgImageMobileId: {
+                type: 'number',
+                default: 0
+            },
+            bgImageMobileUrl: {
+                type: 'string',
+                default: ''
+            },
+            bgVideoMobileId: {
+                type: 'number',
+                default: 0
+            },
+            bgVideoMobileUrl: {
+                type: 'string',
+                default: ''
+            },
             overlayColor: {
                 type: 'string',
                 default: '#000000'
@@ -99,6 +115,7 @@
         
         edit: function(props) {
             const { attributes, setAttributes } = props;
+            const [mediaTab, setMediaTab] = useState('desktop');
             const blockProps = useBlockProps({
                 className: 'bs-parallax-container'
             });
@@ -110,6 +127,29 @@
                     style: { width: '100%', height: 'auto', display: 'block' }
                 });
             }
+
+            const isMobileTab = mediaTab === 'mobile';
+            const hasMobileMedia = Boolean(attributes.bgImageMobileUrl || attributes.bgVideoMobileUrl);
+            const hasAnyMedia = Boolean(attributes.bgImageUrl || attributes.bgVideoUrl || hasMobileMedia);
+            const activeImageId = isMobileTab ? attributes.bgImageMobileId : attributes.bgImageId;
+            const activeImageUrl = isMobileTab ? attributes.bgImageMobileUrl : attributes.bgImageUrl;
+            const activeVideoId = isMobileTab ? attributes.bgVideoMobileId : attributes.bgVideoId;
+            const activeVideoUrl = isMobileTab ? attributes.bgVideoMobileUrl : attributes.bgVideoUrl;
+            const previewVideoUrl = (isMobileTab && hasMobileMedia) ? attributes.bgVideoMobileUrl : attributes.bgVideoUrl;
+            const previewImageUrl = (isMobileTab && hasMobileMedia) ? attributes.bgImageMobileUrl : attributes.bgImageUrl;
+            const setMedia = (type, media) => {
+                if (type === 'image') {
+                    setAttributes(isMobileTab
+                        ? { bgImageMobileId: media ? media.id : 0, bgImageMobileUrl: media ? media.url : '' }
+                        : { bgImageId: media ? media.id : 0, bgImageUrl: media ? media.url : '' }
+                    );
+                } else {
+                    setAttributes(isMobileTab
+                        ? { bgVideoMobileId: media ? media.id : 0, bgVideoMobileUrl: media ? media.url : '' }
+                        : { bgVideoId: media ? media.id : 0, bgVideoUrl: media ? media.url : '' }
+                    );
+                }
+            };
 
             return createElement(Fragment, {},
                 createElement(InspectorControls, {},
@@ -183,15 +223,30 @@
 
                     createElement(PanelBody,
                         { title: __('Background Media', 'ileben-landing'), initialOpen: false },
+                        createElement('div', { style: { display: 'flex', gap: '6px', marginBottom: '12px' } },
+                            createElement('button', {
+                                type: 'button',
+                                className: 'components-button is-small ' + (!isMobileTab ? 'is-primary' : 'is-secondary'),
+                                onClick: () => setMediaTab('desktop')
+                            }, __('Desktop', 'ileben-landing')),
+                            createElement('button', {
+                                type: 'button',
+                                className: 'components-button is-small ' + (isMobileTab ? 'is-primary' : 'is-secondary'),
+                                onClick: () => setMediaTab('mobile')
+                            }, __('Mobile (< 768px)', 'ileben-landing') + (hasMobileMedia ? ' •' : ''))
+                        ),
+                        isMobileTab && createElement('p', { className: 'components-base-control__help', style: { marginTop: 0, marginBottom: '10px' } },
+                            __('Opcional. Si está vacío, usa el fondo de Desktop.', 'ileben-landing')
+                        ),
                         createElement(MediaUpload, {
                             label: __('Background Image', 'ileben-landing'),
-                            onSelect: (media) => setAttributes({ bgImageId: media.id, bgImageUrl: media.url }),
+                            onSelect: (media) => setMedia('image', media),
                             allowedTypes: ['image'],
-                            value: attributes.bgImageId,
+                            value: activeImageId,
                             render: ({ open }) => createElement('div', {},
-                                attributes.bgImageUrl ? createElement('div', { style: { marginBottom: '10px' } },
+                                activeImageUrl ? createElement('div', { style: { marginBottom: '10px' } },
                                     createElement('img', {
-                                        src: attributes.bgImageUrl,
+                                        src: activeImageUrl,
                                         style: { maxWidth: '100%', height: 'auto', borderRadius: '4px', display: 'block', marginBottom: '5px' }
                                     }),
                                     createElement('div', null,
@@ -200,7 +255,7 @@
                                             type: 'button',
                                             className: 'components-button is-link is-destructive is-small',
                                             style: { marginLeft: '10px' },
-                                            onClick: () => setAttributes({ bgImageId: 0, bgImageUrl: '' })
+                                            onClick: () => setMedia('image', null)
                                         }, __('Remove', 'ileben-landing'))
                                     )
                                 ) : createElement('button', { type: 'button', className: 'components-button is-secondary', onClick: open }, __('Select Background Image', 'ileben-landing'))
@@ -209,13 +264,14 @@
                         createElement('div', { style: { marginTop: '12px', marginBottom: '12px' } },
                             createElement(MediaUpload, {
                                 label: __('Background Video', 'ileben-landing'),
-                                onSelect: (media) => setAttributes({ bgVideoId: media.id, bgVideoUrl: media.url }),
+                                onSelect: (media) => setMedia('video', media),
                                 allowedTypes: ['video'],
-                                value: attributes.bgVideoId,
+                                value: activeVideoId,
                                 render: ({ open }) => createElement('div', {},
-                                    attributes.bgVideoUrl ? createElement('div', { style: { marginBottom: '10px' } },
+                                    activeVideoUrl ? createElement('div', { style: { marginBottom: '10px' } },
                                         createElement('video', {
-                                            src: attributes.bgVideoUrl,
+                                            key: activeVideoUrl,
+                                            src: activeVideoUrl,
                                             muted: true,
                                             playsInline: true,
                                             controls: true,
@@ -227,7 +283,7 @@
                                                 type: 'button',
                                                 className: 'components-button is-link is-destructive is-small',
                                                 style: { marginLeft: '10px' },
-                                                onClick: () => setAttributes({ bgVideoId: 0, bgVideoUrl: '' })
+                                                onClick: () => setMedia('video', null)
                                             }, __('Remove', 'ileben-landing'))
                                         )
                                     ) : createElement('button', { type: 'button', className: 'components-button is-secondary', onClick: open }, __('Select Background Video', 'ileben-landing'))
@@ -235,7 +291,7 @@
                             }),
                             createElement('p', { className: 'components-base-control__help', style: { marginTop: '4px' } }, __('Video MP4/WebM. Sobrescribe la imagen si ambos existen.', 'ileben-landing'))
                         ),
-                        (attributes.bgImageUrl || attributes.bgVideoUrl) && createElement(SelectControl, {
+                        hasAnyMedia && createElement(SelectControl, {
                             __next40pxDefaultSize: true, label: __('Background Size (Fit)', 'ileben-landing'),
                             value: attributes.bgSize || 'cover',
                             options: [
@@ -246,7 +302,7 @@
                             ],
                             onChange: (value) => setAttributes({ bgSize: value })
                         }),
-                        (attributes.bgImageUrl || attributes.bgVideoUrl) && createElement(SelectControl, {
+                        hasAnyMedia && createElement(SelectControl, {
                             __next40pxDefaultSize: true, label: __('Background Position', 'ileben-landing'),
                             value: attributes.bgPosition || 'center center',
                             options: [
@@ -313,8 +369,9 @@
                         className: 'bs-parallax-bg',
                         style: { position: 'absolute', top: '-10%', left: 0, right: 0, bottom: '-10%', width: '100%', height: '120%', zIndex: 0, pointerEvents: 'none' }
                     },
-                        attributes.bgVideoUrl ?
+                        previewVideoUrl ?
                             createElement('video', {
+                                key: previewVideoUrl,
                                 className: 'bs-parallax-video',
                                 autoPlay: true, muted: true, loop: true, playsInline: true,
                                 style: {
@@ -324,14 +381,14 @@
                                     objectPosition: attributes.bgPosition || 'center center',
                                     display: 'block'
                                 }
-                            }, createElement('source', { src: attributes.bgVideoUrl }))
-                        : attributes.bgImageUrl ?
+                            }, createElement('source', { src: previewVideoUrl }))
+                        : previewImageUrl ?
                             createElement('div', {
                                 className: 'bs-parallax-image' + (attributes.enableBlur ? ' has-blur' : ''),
                                 style: {
                                     width: '100%',
                                     height: '100%',
-                                    backgroundImage: 'url(' + attributes.bgImageUrl + ')',
+                                    backgroundImage: 'url(' + previewImageUrl + ')',
                                     backgroundSize: attributes.bgSize || 'cover',
                                     backgroundPosition: attributes.bgPosition || 'center center',
                                     backgroundRepeat: 'no-repeat'
