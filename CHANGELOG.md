@@ -4,6 +4,8 @@ Todos los cambios relevantes en el tema ileben-landing-v2 se documentan aquí.
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-30
+
 ### Added
 - **Background Media Desktop/Mobile en `bs-parallax` (`blocks/bs-parallax/editor.js`, `blocks/bs-parallax/block.php`)**: Agregado selector Desktop / Mobile (`< 768px`) en el panel *Background Media* para elegir imagen o video independiente para mobile (`bgImageMobileId/Url`, `bgVideoMobileId/Url`), con vista previa por pestaña en el editor y renderizado responsivo usando clases nativas de Bootstrap (`d-none d-md-block` / `d-md-none`) con fallback automático a Desktop.
 
